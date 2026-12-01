@@ -1,7 +1,7 @@
 ---
 title: "Daily Tech Digest: December 01, 2026"
 date: 2026-12-01
-description: "Today's digest: 3 Hacker News articles, 3 GitHub trending repos, 2 fast-moving projects, 3 YouTube videos, 0 Hugging Face models. 今日精选：3篇黑客新闻，3个热门项目，2个快速崛起项目，3个YouTube视频，0个Hugging Face模型。"
+description: "Today's digest: 6 Hacker News articles, 6 GitHub trending repos, 4 fast-moving projects, 6 YouTube videos, 5 Hugging Face models. 今日精选：6篇黑客新闻，6个热门项目，4个快速崛起项目，6个YouTube视频，5个Hugging Face模型。"
 categories: [Daily Digest]
 tags: [HackerNews, GitHub, YouTube, HuggingFace]
 pin: false
@@ -53,6 +53,43 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[Read Original / 阅读原文](https://media4k.pages.dev/best-buy-will-officially-sell-physical-media-in-stores-again/)**
 
+### Squashfs: Fix a lot of AI issues and AI style issues
+* On the Linux Kernel Mailing List, Squashfs author and maintainer Dr. Phillip Lougher responded angrily after Andrew Morton ran Lougher's 23-patch series—already written in response to AI-generated code reports like Sashiko—through Claude Fable, which built and booted test kernels inside a VM sandbox.
+* While Claude Fable caught a real `pr_debug` NULL pointer bug in `squashfs_lookup()` (patch 08/23), Lougher pushed back on other findings—such as strict metadata-padding checks (10/23) and rejecting compressed blocks equal to block size (15/23)—arguing that AI reviewers lack context and trap maintainers in endless, contradictory cycles where one AI demands a check and another complains about it.
+* Calling the four weeks of review friction exhausting and accusing Morton of bullying, Lougher stated he no longer wants Morton handling Squashfs, noted he came close to resigning as maintainer, and CC'd LKML and Phoronix.
+
+### Squashfs：修复大量 AI 报告的问题与风格问题（内核邮件列表争议）
+* 在 Linux 内核邮件列表（LKML）上，Squashfs 作者兼维护者 Phillip Lougher 针对 Andrew Morton 的评审回复表达了强烈不满：Lougher 原本为回应近期 Sashiko 等 AI 代码审查报告提交了 23 个补丁，而 Morton 又将该补丁集交给能在沙盒虚拟机中编译并运行内核的 Claude Fable 进行复查。
+* 尽管 Claude Fable 确实在补丁 08/23 中找出了开启 `pr_debug` 时 `squashfs_lookup()` 的真实空指针错误，但 Lougher 反驳了多项关于元数据填充校验（10/23）、压缩块大小限制（15/23）及命名细节的意见，指出 AI 缺乏上下文洞察，会导致维护者陷入“一个 AI 要求加上检查、另一个 AI 又抱怨该检查”的矛盾死循环。
+* Lougher 表示过去四周的评审摩擦令人精疲力竭，明确要求 Morton 今后不再经手 Squashfs，坦言自己一度接近辞去维护者职务，并将邮件抄送至 LKML 与 Phoronix。
+
+**[Read Original / 阅读原文](https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html)**
+
+### Bob's Company
+* Armin Ronacher tells the story of "Bob," an archetype of a former software engineer who built a niche automotive software company in 1999 with 16 employees and slowly let his business stagnate over two decades.
+* After nine months of getting hooked on Claude and Codex for side-project "vibe coding," Bob looked at his revenue per employee, laid off all but three of his best engineers, and now spends weekends prompting agents while leaving the demotivated skeleton crew to review avalanches of Monday PRs.
+* Ronacher highlights the core irony: Bob's niche previously stayed protected because it required specialized car knowledge and reverse engineering—expertise modern AI models already possess—meaning the same tools Bob thinks replace his engineers also make his own company easy for competitors to replace.
+
+### 鲍勃的公司
+* Armin Ronacher 刻画了一位极具代表性的小企业主“鲍勃”：他曾是软件工程师，1999 年起家做面向汽车爱好者和修理工的小众软件，20 多年来养着 16 名工程师，公司虽稳定却逐渐走下坡路。
+* 过去九个月沉迷于用 Claude 和 Codex 进行“vibe coding”后，鲍勃复盘人均营收，裁掉了除 3 名核心工程师外的所有人；如今他周末兴奋地用 Agent 批量生成代码，让仅存的 3 名工程师周一面对如山般的低质 PR 审查，团队士气低落、随时可能离职。
+* 文章点出了背后的讽刺现实：鲍勃的小众市场过去靠专业知识和逆向门槛维持护城河，如今 AI 模型已经掌握了大部分这类知识——他用来替代工程师的工具，同样让整个公司面临被他人轻易替代的风险。
+
+**[Read Original / 阅读原文](https://lucumr.pocoo.org/2026/11/28/bob/)**
+
+<!-- [Title-Only] -->
+### Baggins End
+* *Note: This summary is inferred from the title and URL only, as no page content could be fetched.*
+* The Hacker News post links to `https://www.bagginsend.net/` under the title "Baggins End," without any retrieved body text or metadata.
+* Because only the title and domain name are available, the site's exact subject matter cannot be verified here; visit the original link directly for full details.
+
+### Baggins End（仅标题摘要）
+* *注：未能抓取到网页正文，以下摘要仅基于标题与链接信息推断。*
+* 该 Hacker News 条目指向 `https://www.bagginsend.net/`，标题为“Baggins End”，本次未获取到页面正文或摘要信息。
+* 仅凭标题与域名无法确认其具体内容与背景，建议直接点击原文链接查看。
+
+**[Read Original / 阅读原文](https://www.bagginsend.net/)**
+
 ## 🔥 GitHub Trending / GitHub 热门项目
 
 ### elementalsouls/Claude-BugHunter - Agent Skills Bundle for Bug Hunting and External Red-Teaming
@@ -91,6 +128,42 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[View Repository / 查看仓库](https://github.com/HKUDS/CLI-Anything)**
 
+### jingyaogong/minimind - Train a 64M LLM from Scratch in 2 Hours
+* **What it does**: An Apache 2.0 open-source Python project and hands-on tutorial for training an ultra-lightweight 64M-parameter language model (`minimind-3`, plus a 198M-A64M MoE variant) completely from scratch on a consumer GPU (about 2 hours for 1 SFT epoch on a single RTX 3090, ~3 RMB rental cost).
+* **Key features**: Implements Dense and MoE architectures (aligned with Qwen3 / Qwen3-MoE in v3), BPE + ByteLevel tokenizer training, pretraining, SFT, LoRA, RLHF (DPO), RLAIF (PPO / GRPO / CISPO), Tool Use, Agentic RL, adaptive thinking, YaRN context extension, and distillation purely in native PyTorch without high-level wrapper libraries; includes open datasets, an OpenAI-compatible API server, Streamlit WebUI, and compatibility with `transformers`, `vllm`, `llama.cpp`, and `ollama`.
+* **Why it's notable**: Demystifies the entire LLM lifecycle from tokenizer to Agentic RL in readable, from-scratch PyTorch code accessible on personal hardware, drawing 696 stars today.
+
+### jingyaogong/minimind - 两小时从零训练 64M 超小大语言模型
+* **功能介绍**: 一个采用 Apache 2.0 协议的开源 Python 项目与实战教程，目标是在普通消费级 GPU 上以极低成本（单张 RTX 3090 跑完 1 epoch SFT 约 2 小时、租卡成本约 3 元）从零开始训练 64M 参数的 `minimind-3` 语言模型（另含 198M-A64M 的 MoE 版本）。
+* **主要特点**: 核心算法完全基于原生 PyTorch 从零实现，不依赖第三方高层封装，涵盖对齐 Qwen3 / Qwen3-MoE 生态的 Dense/MoE 结构、BPE+ByteLevel 分词器训练、预训练、SFT、LoRA、DPO、RLAIF（PPO/GRPO/CISPO）、工具调用、Agentic RL、自适应思考、YaRN 长文本外推与蒸馏；提供全阶段开源数据、兼容 OpenAI 协议的 API 服务与 Streamlit 界面，并适配 `transformers`、`vllm`、`llama.cpp`、`ollama` 等生态。
+* **为何值得关注**: 打破大模型黑盒，让个人开发者也能亲手复现从分词器到 Agentic RL 的完整训练链路，今日收获 696 颗星。
+
+**[View Repository / 查看仓库](https://github.com/jingyaogong/minimind)**
+
+### cursor/plugins - Official Cursor Plugin Specification and Plugin Catalog
+* **What it does**: Houses the official Cursor plugin specification and standalone official plugins (each structured with a `.cursor-plugin/plugin.json` manifest) connecting Cursor agents to developer workflows, frameworks, and SaaS platforms.
+* **Key features**: Includes engineering workflow plugins such as `thermos` (deep security/correctness branch reviews), `orchestrate` (parallel cloud agents with planners, workers, and verifiers), `pr-review-canvas`, `docs-canvas`, `continual-learning`, `cli-for-agent`, `ralph-loop`, `advisor`, `create-plugin`, and `cursor-sdk`, alongside third-party integrations for Google Workspace, GitHub, Playwright, Salesforce, HubSpot, Gong, Intercom, Zoom, X, Docusign, Klaviyo, and more.
+* **Why it's notable**: Establishes a standardized, modular plugin ecosystem for extending Cursor across code review, multi-agent orchestration, and everyday SaaS operations, earning 231 stars today.
+
+### cursor/plugins - Cursor 官方插件规范与插件仓库
+* **功能介绍**: 收录 Cursor 插件规范以及面向热门开发工具、框架和 SaaS 产品的官方插件集合，每个插件以根目录独立文件夹及 `.cursor-plugin/plugin.json` 清单文件组织。
+* **主要特点**: 既包含深度工程工作流插件（如 `thermos` 深度安全与代码质量分支审查、`orchestrate` 多云端 Agent 编排、`pr-review-canvas`、`docs-canvas`、`continual-learning`、`cli-for-agent`、`ralph-loop`、`advisor`、`create-plugin`、`cursor-sdk` 等），也内置 Google 全家桶、GitHub、Playwright、Salesforce、HubSpot、Gong、Intercom、Zoom、X、Docusign、Klaviyo 等大量生产力与第三方集成插件。
+* **为何值得关注**: 作为 Cursor 官方插件标准与最佳实践参考库，展示了编程 Agent 向团队协作、自动化审查和企业 SaaS 生态延伸的完整路径，今日新增 231 颗星。
+
+**[View Repository / 查看仓库](https://github.com/cursor/plugins)**
+
+### firecrawl/firecrawl - Web and Knowledge Infrastructure for AI Agents
+* **What it does**: Provides knowledge infrastructure that connects AI agents to the live web—handling JavaScript-heavy dynamic sites—and to Alexandria, a catalog of data providers for company filings, court records, research papers, and more.
+* **Key features**: Available as Firecrawl Local (single binary with clean Markdown output, MCP server, and local API), Firecrawl Cloud (adding Search, Alexandria, Interact, and Agent endpoints, plus 1,000 free monthly keyless credits), and a self-hosted API server; supports Search, Scrape (Markdown, JSON, screenshots), prompt-driven page Interaction, and URL-free autonomous Agent retrieval via Python/Node.js SDKs, CLI, and REST API.
+* **Why it's notable**: Consolidates web scraping, browser interaction, MCP tooling, and structured primary-source retrieval into a token-efficient interface built specifically for AI agents, gaining 814 stars today.
+
+### firecrawl/firecrawl - 面向 AI Agent 的网页与知识基础设施
+* **功能介绍**: 为 AI Agent 提供连接实时互联网（兼容重度 JavaScript 动态页面）与 Alexandria 数据源库（覆盖公司财报、法院记录、学术论文等）的知识基础设施。
+* **主要特点**: 提供三种使用形态——单二进制本地版 Firecrawl Local（内置干净 Markdown 输出、MCP 服务与本地 API）、云端版 Firecrawl Cloud（额外支持 Search、Alexandria、Interact 与 Agent 能力，且提供每月 1,000 免费免注册 Keyless 额度）以及可自托管服务端；支持通过 Python/Node.js SDK、CLI 和 REST API 完成搜索、抓取、自然语言驱动的页面交互及无需指定 URL 的自主信息采集。
+* **为何值得关注**: 将网页解析、动态交互、MCP 接入与一手数据检索统一到单一低 Token 消耗接口中，极大提升了 Agent 获取外部信息的效率，今日收获 814 颗星。
+
+**[View Repository / 查看仓库](https://github.com/firecrawl/firecrawl)**
+
 ## 🚀 Fast-Moving Repos / 快速崛起项目
 
 ### trustno1-coder/VIctory-NVIDIA - NVIDIA RTX-Tuned Xbox Series Compatibility Layer
@@ -116,6 +189,92 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 * **为何值得关注**: 仅用约 15 KB 手写汇编就在 CPU 推理速度上超越 `llama.cpp`，极致展示了底层系统工程与 AI 运行时融合的边界，已获 4,229 颗星。
 
 **[View Repository / 查看仓库](https://github.com/alesha-pro/llm.asm)**
+
+### nexu-io/opengame - Open-Source Super Game Agent for Local Coding Agents
+* **What it does**: Turns 22 local coding agents (including DeepSeek TUI/Harness, Claude Code, Codex, Cursor, Gemini CLI, and Antigravity) into an end-to-end game studio for creating, remixing, testing, and publishing 3D games, mini-games, and playable ads.
+* **Key features**: Ships with 25 editable HTML5 / Three.js playable templates (3D, voxel, anime, pixel, and 9:16 formats) for one-click remixing and re-styling, `opengame` / `openmotion-game` Agent Skills with 18 craft handbooks and 12 MCP tools, automated logic checks, balance simulation, and headless playtesting; supports publishing to 8 platforms (TapTap, WeChat/Douyin/QQ Mini Games, Xiaohongshu, Telegram, itch.io) and exporting 9:16 playable ads for 9 ad networks under an Apache 2.0 BYOA/BYOK setup.
+* **Why it's notable**: Bridges local AI coding agents with ready-to-remix game templates, automated QA, and real-world publishing/monetization channels, surging to 4,400 stars.
+
+### nexu-io/opengame - 适配本地编程 Agent 的开源超级游戏开发代理
+* **功能介绍**: 一款采用 Apache 2.0 协议的开源游戏开发 Agent 套件，可将 DeepSeek TUI/Harness、Claude Code、Codex、Cursor、Gemini CLI、Antigravity 等 22 款本地编程 Agent 转化为端到端游戏工作室，覆盖 3D 游戏、小游戏与可玩广告的创作到发布。
+* **主要特点**: 内置 25 套含完整可编辑源码的 HTML5 / Three.js 可玩模板（涵盖 3D、体素、二次元、像素与 9:16 竖屏）支持一键二创与换皮；提供 `opengame` / `openmotion-game` 技能、18 份游戏制作参考手册与 12 个 MCP 工具，集成逻辑检查、数值平衡模拟与无头自动试玩，并支持发布至 TapTap、微信/抖音/QQ 小游戏、小红书、Telegram、itch.io 等 8 个平台及导出适配 9 家广告网络的 9:16 可玩广告。
+* **为何值得关注**: 打通了本地 AI 编程 Agent 从创意生成、自动化测试到小游戏商业化发行的全链路，支持自带 Agent 与自带 Key（BYOA + BYOK），迅速攀升至 4,400 颗星。
+
+**[View Repository / 查看仓库](https://github.com/nexu-io/opengame)**
+
+### Reukix/Reloc - On-Device iOS Accessory-Level Location Simulator (Discontinued)
+* **What it does**: A Swift and Objective-C (AGPL-3.0) on-device location simulation tool for non-jailbroken iPhones and iPads (iOS/iPadOS 16.0+) that injects real-time NMEA-0183 (`$GPGGA` / `$GPRMC`) GPS streams via system `CoreAccessories`, iAP2 endpoints, and MFi-v3 authentication—requiring no PC, physical hardware, pairing files, VPN loopback, or Wi-Fi.
+* **Key features**: Supports map pinning with mainland China GCJ-02 ↔ WGS-84 coordinate correction, Esri/OSM/satellite maps, road-snapped/hand-drawn/GPX route playback with realistic speed variation and pauses, a 360° floating joystick with cruise lock, native low-power background keep-alive, Apple Shortcuts and URL schemes, and optional `gs-loc` anti-snapback proxy rules for >15 km simulation; note that the author has officially **discontinued** updates and maintenance due to reselling and gray/black-market abuse, stressing it is strictly for development and debugging.
+* **Why it's notable**: Achieves standard external-GPS identity (`isProducedByAccessory = true`, `isSimulatedBySoftware = false`) directly on-device without occupying a VPN slot or relying on HTTPS MitM, reaching 4,385 stars.
+
+### Reukix/Reloc - 面向 iOS 的本机虚拟外设级定位模拟工具（已停更）
+* **功能介绍**: 一款基于 Swift 与 Objective-C 构建（AGPL-3.0 协议）的未越狱 iPhone/iPad（iOS/iPadOS 16.0+）本机定位模拟应用，直接通过系统 `CoreAccessories` 创建虚拟外设连接与 iAP2 端点，经 MFi-v3 鉴权后流式下发 NMEA-0183（`$GPGGA` / `$GPRMC`）报文，无需电脑、实体外设、配对文件、VPN 回环或 Wi-Fi。
+* **主要特点**: 支持 Apple 地图精准 GCJ-02 ↔ WGS-84 双向纠偏及 Esri/OSM/卫星图、贴路/手绘/GPX 轨迹回放（含拟真配速波动与红绿灯停顿）、360° 悬浮摇杆巡航、原生低功耗后台保活、Apple 快捷指令与 URL Scheme，以及面向 >15 km 远距离场景的 `gs-loc` 防回弹代理规则；需注意作者因倒卖及灰黑产滥用已正式宣布**停止更新与维护**，重申项目仅限开发调试。
+* **为何值得关注**: 在不占用 VPN 槽位且不依赖 HTTPS MitM 的前提下，以标准外设 GPS 身份（`isProducedByAccessory = true`、`isSimulatedBySoftware = false`）完成单机定位注入，虽已停更仍获得 4,385 颗星。
+
+**[View Repository / 查看仓库](https://github.com/Reukix/Reloc)**
+
+## 🤗 Hugging Face Trending / Hugging Face 热门
+
+### 🤗 thinkingmachines/Inkling-2-Mini - Multimodal Looped MoE Transformer for Local Compute
+* **What it does**: An Apache 2.0 open-weight multimodal (`image-text-to-text`) model released by Thinking Machines Lab, Inc. (November 20, 2026) designed for general conversation, coding, agentic tool use, and RAG across English, multilingual text, and image inputs with up to a 1M-token context window.
+* **Key features/capabilities**: Uses a 24-layer autoregressive looped transformer with sparse MoE (8 of 128 experts per layer) and hybrid local/global attention, looping the middle 12 shared-weight layers three times (48 layer applications per token) for 26.4B total parameters and 3.4B active (5.4B effective active across 3 passes); ships as a ~20 GB mixed NVFP4/MXFP8 checkpoint supporting 32 GB+ Apple Silicon, NVIDIA DGX Spark, and 32 GB+ VRAM GPUs across vLLM, SGLang, llama.cpp, Ollama, Unsloth, and NIM.
+* **Why it's notable**: Ties Qwen3.8-27B at 20.1 on the AA Index (v5.0) while running only 5.4B effective active parameters inside a compact ~20 GB local-friendly footprint, reaching 264,829 downloads and 7,028 likes.
+
+### 🤗 thinkingmachines/Inkling-2-Mini - 面向本地算力的多模态循环 MoE 大模型
+* **功能介绍**: 由 Thinking Machines Lab 于 2026 年 11 月 20 日开源（Apache 2.0 协议）的通用图文多模态（`image-text-to-text`）模型，面向对话、编程助手、Agent 工具调用与 RAG 等场景，支持多语言及最高 1M Token 上下文窗口。
+* **主要特点**: 采用 24 层自回归循环 Transformer（Looped Transformer）与稀疏 MoE（每层 128 选 8 专家）加局部/全局混合注意力架构，中间 12 层共享权重循环执行 3 次（单 Token 等效 48 层计算），总参数量 26.4B、单次激活 3.4B（三次循环等效激活 5.4B）；以混合 NVFP4/MXFP8 精度打包为约 20 GB 单权重文件，可在 32 GB+ Apple Silicon、NVIDIA DGX Spark 及 32 GB+ 显存 GPU 上通过 vLLM、SGLang、llama.cpp、Ollama、Unsloth、NIM 等框架本地运行。
+* **为何值得关注**: 以仅 5.4B 等效激活参数和约 20 GB 体积在 AA Index (v5.0) 上追平 Qwen3.8-27B（20.1 分），展示了循环 Transformer 架构在端侧多模态推理中的潜力，已获 264,829 次下载与 7,028 个点赞。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/thinkingmachines/Inkling-2-Mini)**
+
+### 🤗 prism-ml/Ternary-Bonsai-2.5-27B-GGUF - Sub-6 GB Ternary 27B Agentic Model for llama.cpp
+* **What it does**: An Apache 2.0 ternary-quantized (1.76 bits per weight, 5.93 GB vs. 53.8 GB in FP16) GGUF release of `Qwen3.8-27B` by Prism ML tailored for long-horizon agentic coding and tool-calling workloads on `llama.cpp` and MLX.
+* **Key features/capabilities**: Encodes 27.36B parameters (with 262K context and hybrid attention) into `{-1, 0, +1}` Ternary g128 weights using a blockwise Hadamard rotated basis (`PTQ1_0`, `PQ2_0`, and stock-compatible `Q2_0`, plus optional `mmproj` vision tower); delivers FP16-level tool calling (77.2 vs. 77.7 average across 5 benchmarks) and 90% of FP16 agentic coding (75.6 on SWE-bench Verified, 60.1 on Terminal-Bench 2.1, 27.0 on DeepSWE), with multi-token prediction (MTP) variants accelerating NVIDIA decode by 1.5–1.8× (up to ~300 tok/s on H200/B200).
+* **Why it's notable**: Compresses a 27B model by ~9× while leading all sub-10 GB GGUF builds on tool calling and agentic coding, attracting 793,413 downloads and 1,046 likes.
+
+### 🤗 prism-ml/Ternary-Bonsai-2.5-27B-GGUF - 不足 6 GB 的 27B 三值量化 Agent 模型
+* **功能介绍**: Prism ML 基于 `Qwen3.8-27B` 推出的 Apache 2.0 开源三值量化 GGUF 模型，将原本 53.8 GB 的 FP16 模型压缩至 5.93 GB（每权重 1.76 bit），专为长程 Agent 编程与工具调用任务优化，适配 `llama.cpp` 与 MLX。
+* **主要特点**: 在保留 27.36B 总参数量、混合注意力架构与 262K 上下文的前提下，通过分块 Hadamard 旋转基将权重表示为 `{-1, 0, +1}`（提供 `PTQ1_0`、`PQ2_0` 与原生 `llama.cpp` 可直接运行的 `Q2_0` 格式，视觉模块通过可选 `mmproj` 按需加载）；在 5 项工具调用基准上均值达 77.2（接近 FP16 的 77.7），Agent 编程能力达 FP16 的 90%（SWE-bench Verified 75.6、Terminal-Bench 2.1 60.1、DeepSWE 27.0），MTP 多 Token 预测版本可在 NVIDIA GPU 上提速 1.5–1.8 倍（H200/B200 达约 300 tok/s）。
+* **为何值得关注**: 以约九分之一的体积在 10 GB 以下量化模型中领跑工具调用与编程 Agent 表现，累计下载 793,413 次、获赞 1,046 个。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF)**
+
+### 🤗 SulphurAI/Sulphur-3 - Uncensored Video Generation Model Based on MiniMax H3
+* **What it does**: An uncensored derivative video generation model built on `MiniMaxAI/MiniMax-H3` and released under the MiniMax H3 Community License.
+* **Key features/capabilities**: Runs as a drop-in MiniMax H3 checkpoint via `s3.safetensors`, alongside a non-RL-LoRA base (`s3_raw.safetensors`), LoRA extract (`s3_raw_lora.safetensors`), lower-VRAM checkpoints under `quantized/`, and an optional corrector (`s3_corrector.safetensors`) bundled with ComfyUI custom nodes and workflow (`S3_ComfyUI.zip`) compatible with other H3 models.
+* **Why it's notable**: One of the most heavily downloaded community video generation checkpoints on Hugging Face, offering quantized low-VRAM options and ComfyUI corrector tooling with 1,033,077 downloads and 1,595 likes.
+
+### 🤗 SulphurAI/Sulphur-3 - 基于 MiniMax H3 的无审查视频生成模型
+* **功能介绍**: 基于 `MiniMaxAI/MiniMax-H3` 衍生构建、采用 MiniMax H3 社区协议发布的无审查视频生成模型。
+* **主要特点**: 主权重 `s3.safetensors` 可直接按常规 MiniMax H3 流程加载运行，仓库同时提供不含 RL LoRA 的 `s3_raw.safetensors`、对应 LoRA 文件、`quantized/` 低显存量化版本，以及可选的校正模型 `s3_corrector.safetensors` 与配套 ComfyUI 节点/工作流（`S3_ComfyUI.zip`，亦兼容其他 H3 模型）。
+* **为何值得关注**: 提供了开箱即用的低显存选项和可复用的 ComfyUI 校正工作流，在开源视频生成社区人气极高，已收获 1,033,077 次下载和 1,595 个点赞。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/SulphurAI/Sulphur-3)**
+
+### 🤗 kandinskylab/Kandinsky-ImageSR-2.0-Demo - One-Step Image Enhancement & Super-Resolution Studio
+* **What it does**: An MIT-licensed Gradio Studio and Workflow Space showcasing `kandinskylab/Kandinsky-ImageSR-2.0` for single-step image enhancement (`×1`) and super-resolution upscaling (`×2` / `×4`, up to 8192 px on the longest side).
+* **Key features/capabilities**: Offers a mobile-first Studio (`/`) with drag-and-drop/clipboard upload, aligned pinch-zoom before/after comparison slider, detail-crop inspection, Creativity control (0–8), and an 8-result history, alongside a `/workflow` `gr.Workflow` node canvas; uses BF16 with baked modulation (0.172 s at ×1, 1.46 s at ×2, and 4.04 s at ×4 for 1024×1024 on H100) and links to GGUF Q8_0, INT8 ConvRot, and ComfyUI nodes.
+* **Why it's notable**: Demonstrates fast, one-step high-resolution diffusion upscaling paired with both a polished interactive comparison UI and a reusable workflow graph, earning 188 likes.
+
+### 🤗 kandinskylab/Kandinsky-ImageSR-2.0-Demo - 单步图像增强与超分辨率交互工作台
+* **功能介绍**: 采用 MIT 协议的 Gradio Studio 与工作流演示 Space，基于 `kandinskylab/Kandinsky-ImageSR-2.0` 提供单步图像增强（×1）及 ×2/×4 超分辨率放大（最长边最高支持 8192 像素）。
+* **主要特点**: 提供移动端友好的 Studio 界面（支持拖拽与剪贴板上传、双图层同步缩放的前后对比滑块、局部细节同步检视、0–8 创意度调节与 8 条历史记录）以及 `/workflow` 可编排节点画布；采用带烘焙调制的 BF16 权重（H100 上处理 1024×1024 图像在 ×1/×2/×4 下分别为 0.172 秒、1.46 秒和 4.04 秒），并配套 GGUF Q8_0、INT8 ConvRot 及 ComfyUI 节点。
+* **为何值得关注**: 兼顾极速单步扩散超分性能、细腻的前后对比体验与可复用工作流编排，获得 188 个点赞。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo)**
+
+### 🤗 dlouapre/looped-transformers - Interactive Explorable on Looped Transformers
+* **What it does**: A CC-BY 4.0 interactive research article Space titled *"Looped transformers: thinking twice with the same weights"* explaining how looped transformer architectures reuse layers multiple times per token.
+* **Key features/capabilities**: Walks through how modern models such as Inkling 2 Mini and GLM-5.4 run part of their network repeatedly per token with shared weights, supported by hands-on experiments using tiny transformers trained from scratch on a chain-following task.
+* **Why it's notable**: Offers a clear, experiment-backed visual explanation of the looped-transformer design gaining momentum in efficient open models like Inkling 2 Mini, picking up 111 likes.
+
+### 🤗 dlouapre/looped-transformers - 循环 Transformer 交互式原理解析文章
+* **功能介绍**: 一篇采用 CC-BY 4.0 协议、标题为《循环 Transformer：用同一组权重反复思考》的交互式研究文章 Space，深入浅出地解析循环 Transformer 机制。
+* **主要特点**: 结合 Inkling 2 Mini 与 GLM-5.4 等模型如何对单个 Token 多次复用部分网络层的做法，并通过从零训练的微型 Transformer 在链式追踪任务上的实验，直观展示共享权重循环计算的运作方式。
+* **为何值得关注**: 紧扣当下热门的循环架构趋势，用精炼的小模型实验帮助开发者直观理解“不增参数、增加思考步数”的设计思路，已获 111 个点赞。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/dlouapre/looped-transformers)**
 
 ## 🎬 YouTube Tech Videos / YouTube 技术视频
 
@@ -166,3 +325,51 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 * **为何值得观看**: 视角凝练而深刻，跳出技术指标，直指 AI 时代关于人类中心主义与心智本质的核心思辨。
 
 **[Watch Video / 观看视频](https://www.youtube.com/watch?v=k_T--WzwLic)**
+
+### 🎬 The Surprising Winners Of AI Coding
+**Channel:** Lenny's Podcast
+
+* **What the video covers**: A conversation with Django co-creator Simon Willison examining who stands to benefit most in the era of AI-assisted coding.
+* **Key points**: Based on the video title and description (no transcript was available), Willison breaks down the unexpected winners emerging as AI coding tools reshape software development.
+* **Why it's worth watching**: Brings practical, hands-on insight from one of the developer community's most respected voices on AI tooling and open-source engineering.
+
+### 🎬 AI 编程时代出人意料的赢家
+**频道:** Lenny's Podcast
+
+* **视频内容概述**: 本期节目邀请 Django 联合创始人 Simon Willison，探讨在 AI 辅助编程时代究竟哪些人会成为真正的赢家。
+* **关键要点**: 根据视频标题与简介（本次未获取到字幕文本），Willison 剖析了随着 AI 编程工具重塑软件开发，哪些群体正在出人意料地从中受益。
+* **为何值得观看**: Simon Willison 长期一线实践并追踪 AI 开发工具演进，其判断对工程团队与个体开发者极具参考价值。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=teNenCF-q_E)**
+
+### 🎬 How To Build The Future: Supabase
+**Channel:** Y Combinator
+
+* **What the video covers**: Y Combinator's Jared Friedman and Harj Taggar interview Supabase (YC S20) co-founders Paul Copplestone and Ant Wilson on building their Postgres-based backend-as-a-service—now managing 50M+ databases and deploying over 1M new ones weekly, 70% created by AI agents.
+* **Key points**: According to the episode description and chapter breakdown (no transcript was available), the founders trace their origin story—from an accidental #1 Hacker News launch via a four-word tagline before the product worked, a community-pulled roadmap, and fully remote/async culture through the 2022 downturn—before diving into three waves of AI that reshaped Supabase: (1) embeddings and vector databases, (2) vibe-coding tools like Lovable and Bolt standardizing on Supabase, and (3) autonomous building agents and personal agents polling logs and creating brand-new usage patterns.
+* **Why it's worth watching**: A candid look at how community-driven developer infrastructure caught three successive AI waves and adapted to a world where AI agents spin up the majority of new databases.
+
+### 🎬 如何构建未来：Supabase 的成长之路
+**频道:** Y Combinator
+
+* **视频内容概述**: YC 合伙人 Jared Friedman 与 Harj Taggar 深度访谈 Supabase（YC S20）联合创始人 Paul Copplestone 和 Ant Wilson，复盘这家基于 Postgres 的后端即服务平台如何成长至管理超 5,000 万个数据库、每周新增超 100 万个数据库（其中 70% 由 AI Agent 创建）。
+* **关键要点**: 根据节目简介与章节列表（本次未获取到字幕文本），两位创始人回顾了从用四个字的口号在产品尚未完善时意外登顶 Hacker News、社区驱动路线图、全远程异步协作与穿越 2022 年低谷的创业历程，并重点拆解重塑公司的三波 AI 浪潮：第一波向量数据库与 Embedding、第二波 Lovable/Bolt 等 vibe coding 工具纷纷选择 Supabase，以及第三波自主构建型 Agent 与个人 Agent 轮询日志带来的全新使用模式。
+* **为何值得观看**: 难得的创始人一手复盘，揭示开发者基础设施如何借社区势能连续接住多轮 AI 浪潮，并面向以 AI Agent 为主要用户的新时代演进。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=B73FE9Pypt0)**
+
+### 🎬 Would an AI Proof of the Riemann Hypothesis Teach Us Anything? - Grant Sanderson
+**Channel:** Dwarkesh Patel
+
+* **What the video covers**: A clip from Dwarkesh Patel's June interview with Grant Sanderson exploring whether a hypothetical AI-generated proof of the Riemann Hypothesis would meaningfully advance human mathematical understanding.
+* **Key points**: Based on the video title and description (no transcript was available), the discussion centers on the gap between an AI formally solving a landmark open problem and humans actually gaining new conceptual insight from the proof.
+* **Why it's worth watching**: Raises a thought-provoking question about AI-driven mathematical discovery and whether solving a famous theorem translates into genuine human understanding.
+
+### 🎬 AI 对黎曼猜想的证明能教会我们什么吗？—— Grant Sanderson
+**频道:** Dwarkesh Patel
+
+* **视频内容概述**: 节选自 Dwarkesh Patel 六月对 Grant Sanderson 的访谈，探讨假设 AI 成功证明了黎曼猜想，这一壮举有多大可能真正拓展人类对数学的理解。
+* **关键要点**: 根据视频标题与简介（本次未获取到字幕文本），对话聚焦于“AI 攻克世纪数学难题”与“人类从中获得新的数学理解”之间的差异。
+* **为何值得观看**: 直击 AI 数学发现背后的深层议题——当 AI 给出证明时，人类是否真的能从中收获理解与启发。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=jo_o7Z5_GWs)**
