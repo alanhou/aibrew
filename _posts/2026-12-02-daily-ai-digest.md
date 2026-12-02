@@ -1,7 +1,7 @@
 ---
 title: "Daily Tech Digest: December 02, 2026"
 date: 2026-12-02
-description: "Today's digest: 3 Hacker News articles, 3 GitHub trending repos, 0 fast-moving projects, 3 YouTube videos, 5 Hugging Face models. 今日精选：3篇黑客新闻，3个热门项目，0个快速崛起项目，3个YouTube视频，5个Hugging Face模型。"
+description: "Today's digest: 6 Hacker News articles, 6 GitHub trending repos, 2 fast-moving projects, 6 YouTube videos, 10 Hugging Face models. 今日精选：6篇黑客新闻，6个热门项目，2个快速崛起项目，6个YouTube视频，10个Hugging Face模型。"
 categories: [Daily Digest]
 tags: [HackerNews, GitHub, YouTube, HuggingFace]
 pin: false
@@ -53,6 +53,42 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[Read Original / 阅读原文](https://adventofcode.com/)**
 
+### CellGemma – Model built to help accelerate discovery of new cancer therapies
+* Google DeepMind introduced CellGemma, a biological foundation model built on the Gemma 4 E4B architecture to predict how human cells react to medicines and enable large-scale virtual cancer therapy screening on a single modern workstation GPU.
+* Gives the model nearly 20,000 dedicated tokens for whole human genes—representing each cell as an ordered "cell sentence" paired with chemical molecular structures or local protein networks for gene and cytokine targets.
+* Predicts only treatment-specific gene shifts relative to the expected average response rather than unchanged background genes, making it the only model in DeepMind's study to beat the population average across all 32 benchmark evaluations; available on Hugging Face, Google Colab, and Google AI Edge.
+
+### CellGemma：助力加速新癌症疗法发现的生物基础模型
+* Google DeepMind 发布新一代生物基础模型 CellGemma，基于 Gemma 4 E4B 架构构建，用于预测人类细胞对药物的反应，凭借轻量体积可在单张现代工作站 GPU 上快速、低成本地开展大规模虚拟药物筛选。
+* 为近 20,000 个人类完整基因配备专用词表 token，将细胞表示为活跃基因有序排列的“细胞句子（cell sentence）”，并结合小分子药物结构及基因/细胞因子靶点的局部蛋白质网络上下文进行预测。
+* 专注生成相对于预期平均反应发生显著上调或下调的特定基因变化，而非浪费容量预测背景基因，成为研究中唯一在全部 32 项基准评测中均超越群体平均水平的模型，现已上线 Hugging Face、Google Colab 与 Google AI Edge。
+
+**[Read Original / 阅读原文](https://deepmind.google/models/gemma/cellgemma/)**
+
+### The Bitter Lesson Ate Your AI Factory
+* Stanislav Zmiev argues that Richard Sutton's "bitter lesson" repeatedly renders complex AI coding workflows—from prompt engineering and tab-complete to spec-driven development, Ralph loops, reviewer pipelines, and "AI factories"—obsolete as stronger frontier models arrive.
+* Traces how successive releases (o1, Sonnet 3.5/3.7, Opus 4/4.5, GPT-5.4, Fable 5, GPT-5.6 Sol, and Opus 5.5) eliminated layer after layer of scaffolding, citing benchmarks where constraining harnesses and skills actually degraded agent performance compared to minimal instructions.
+* Concludes that concise, lightly constrained prompts outperform rigid factories on frontier models—though structured workflows still benefit smaller local models such as 27B Qwen—and advises following lab model-release posts rather than slower-moving courses and books.
+
+### “苦涩的教训”吞噬了你的 AI 工厂
+* Stanislav Zmiev 撰文指出，“苦涩的教训”正在 AI 编程领域反复上演：人类精心搭建的提示词工程、代码补全、规范驱动开发、循环框架、审查流水线乃至“AI 工厂”，总会被下一代更强的前沿模型迅速淘汰。
+* 文章回顾了从 o1、Sonnet 3.5/3.7、Opus 4/4.5 到 GPT-5.4、Fable 5、GPT-5.6 Sol 与 Opus 5.5 的演进历程，并引用多项实测（如 Zstd 测试技能对比、TDD 实验及 DeepSWE 上近乎裸奔的 mini-swe-agent 表现）说明过度约束的脚手架反而会拖累前沿模型。
+* 作者认为，在前沿模型上简洁直接的提示词已显著优于繁复的“AI 工厂”（但这类工作流对 Qwen 27B 等本地小模型依然有效），并建议开发者紧跟各大实验室的模型发布短文而非容易过时的课程与书籍。
+
+**[Read Original / 阅读原文](https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/)**
+
+### TinyGo 0.45.0
+* TinyGo released v0.45.0, its biggest release to date with 560+ commits since 0.44.0, now requiring Go 1.26+ while delivering faster builds, stronger escape analysis keeping more values on the stack, LLVM 20–23 Clang shim support, runtime `Pinner`, min-heap timers, and smarter heap growth.
+* Greatly expands standard library capabilities: `reflect` now supports runtime type creation (`StructOf`, `FuncOf`, `MapOf`, `SliceOf`, `ArrayOf`, `ChanOf`), `Value.Call`, `MakeFunc`, and channel operations, while Linux `os` starts processes via `posix_spawn` with `Process.Wait`, `Kill`, and `Signal`.
+* Brings major hardware additions including initial ESP32-P4 support, the cores scheduler on original ESP32, PSRAM on ESP32 WROVER / ESP32-S3 Octal / Pimoroni Pico Plus 2, a new `machine/watchdog` package, ESP32-C6 WiFi/PWM/SPI/flash, and new boards such as Waveshare ESP32-P4-NANO, Elecrow CrowPanel ESP32-P4, Adafruit ESP32-S3 Feather TFT, and Arduino Nano R4.
+
+### TinyGo 0.45.0 发布
+* TinyGo 推出迄今规模最大的版本 0.45.0（距 0.44.0 包含逾 560 次提交），现要求 Go 1.26 及以上版本，带来更快的编译速度、可将更多值保留在栈上的逃逸分析优化、LLVM 20–23 嵌入式 Clang 兼容，以及运行时 `Pinner`、最小堆定时器与更智能的堆增长机制。
+* 核心标准库大幅完善：`reflect` 包现已支持运行时构造类型（`StructOf`、`FuncOf`、`MapOf`、`SliceOf`、`ArrayOf`、`ChanOf`）、`Value.Call`、`MakeFunc` 及通道操作；Linux 平台 `os` 包改用 `posix_spawn` 启动进程并实现 `Process.Wait`、`Kill` 和 `Signal`。
+* 硬件支持全面拓展：初步支持全新 ESP32-P4，在初代 ESP32 上启用多核调度器，为 ESP32 WROVER / ESP32-S3 Octal / Pimoroni Pico Plus 2 带来 PSRAM 支持，新增 `machine/watchdog` 包及 ESP32-C6 WiFi/PWM/SPI/Flash 支持，并适配 Waveshare ESP32-P4-NANO、Elecrow CrowPanel ESP32-P4、Adafruit ESP32-S3 Feather TFT 和 Arduino Nano R4 等开发板。
+
+**[Read Original / 阅读原文](https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0)**
+
 ## 🔥 GitHub Trending / GitHub 热门项目
 
 ### nginx/nginx - The official NGINX Open Source repository
@@ -90,6 +126,68 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 * **为何值得关注**: 今日飙升 897 颗星标；开发者只需用自然语言描述需求，即可直接获得可直接双击浏览的出版级架构图、象限图和时序图。
 
 **[View Repository / 查看仓库](https://github.com/cathrynlavery/diagram-design)**
+
+### mvanhorn/last30days-skill - AI agent skill for multi-platform real-time topic research
+* **What it does**: A Python-based AI agent skill (v4 pipeline) that searches any topic in parallel across community and social platforms—including Reddit, X, YouTube, TikTok, Hacker News, Polymarket, GitHub, arXiv, Techmeme, and more—and synthesizes a grounded brief.
+* **Key features**: Works zero-config for Reddit, HN, Polymarket, and GitHub with a 30-second wizard to unlock X, YouTube, TikTok, Instagram Reels, LinkedIn, Xiaohongshu, Juejin, V2EX, and Bluesky via user keys or browser sessions; installs across Claude Code and 50+ Agent Skills hosts (`npx skills add mvanhorn/last30days-skill -g`) and scores sources by real engagement and prediction-market odds.
+* **Why it's notable**: Trending with 691 stars today and featured as GitHub Trending #1 Repository of the Day, bridging walled-garden platforms that individual LLMs and web search engines cannot search together.
+
+### mvanhorn/last30days-skill - 跨平台实时话题调研的 AI 智能体技能
+* **功能介绍**: 一款基于 Python 的 AI 智能体技能（v4 管线），可并行检索 Reddit、X、YouTube、TikTok、Hacker News、Polymarket、GitHub、arXiv、Techmeme 等多个社区与社交平台上的近 30 天讨论，并综合生成有据可查的调研简报。
+* **主要特点**: Reddit、HN、Polymarket 和 GitHub 开箱即用，通过 30 秒配置向导结合个人密钥或浏览器会话即可解锁 X、YouTube、TikTok、Instagram Reels、LinkedIn、小红书、掘金、V2EX、Bluesky 等数据源；支持 Claude Code 及 50 余种 Agent Skills 宿主安装，并按点赞、评论、转写文本及 Polymarket 赔率等真实互动信号加权排序。
+* **为何值得关注**: 今日收获 691 颗星标并登顶 GitHub Trending 每日榜首，有效打通单个大模型或传统搜索引擎无法同时覆盖的封闭平台信息孤岛。
+
+**[View Repository / 查看仓库](https://github.com/mvanhorn/last30days-skill)**
+
+### google-labs-code/stitch-skills - Agent Skills library for the Google Stitch MCP server
+* **What it does**: An official Google Labs collection of 16 Agent Skills (packaged into three plugin bundles: `stitch-design`, `stitch-build`, and `stitch-utilities`) designed to integrate coding agents with Google Stitch over the Stitch MCP server.
+* **Key features**: Follows the Agent Skills open standard for Antigravity, Claude Code, Codex, Cursor, GitHub Copilot / VS Code, and OpenCode; supports cross-platform CLI setup (`npx skills`, `npx plugins`, or `agy plugin install`), chained workflows such as `stitch::code-to-design`, and API key or OAuth authentication against `https://stitch.googleapis.com/mcp`.
+* **Why it's notable**: Trending with 399 stars today, giving developers a standardized, multi-agent bridge between UI design in Google Stitch and automated frontend code generation.
+
+### google-labs-code/stitch-skills - 面向 Google Stitch MCP 服务的官方智能体技能库
+* **功能介绍**: Google Labs 推出的 TypeScript 开源技能库，包含 16 项遵循 Agent Skills 开放标准的技能（打包为 `stitch-design`、`stitch-build` 与 `stitch-utilities` 三个插件包），用于让编程智能体对接 Google Stitch MCP 服务。
+* **主要特点**: 兼容 Antigravity、Claude Code、Codex、Cursor、GitHub Copilot / VS Code 与 OpenCode；支持通过 `npx skills`、`npx plugins` 或 `agy plugin install` 一键安装，内置如 `stitch::code-to-design` 等多技能串联工作流，并通过 API Key 或 OAuth 接入远程 Stitch MCP 端点。
+* **为何值得关注**: 今日新增 399 颗星标，为多款主流 AI 编程工具提供了标准化的设计稿与前端代码双向协作能力。
+
+**[View Repository / 查看仓库](https://github.com/google-labs-code/stitch-skills)**
+
+### mjmirza/app-store-compliance - Open playbook and pre-submission guard for App Store and Google Play
+* **What it does**: A Shell-based compliance reference and read-only pre-submission scanner that flags Apple App Store and Google Play rejection risks before you upload a build.
+* **Key features**: Documents 128 rejection patterns and exact fixes mapped to official guidelines, verifies privacy manifests and Data safety declarations, tracks 117 regulatory deadlines (EU AI Act, DSA, COPPA, age laws), handles native iOS/Android plus managed Expo apps, and installs pre-submit hooks and `/app-store-audit` skills into Claude Code, Codex CLI, Gemini CLI, Cursor, OpenCode, Copilot, and Grok.
+* **Why it's notable**: Trending with 395 stars today, turning frustrating multi-day app review rejections into a fast local pre-flight check that both developers and AI coding agents can run automatically.
+
+### mjmirza/app-store-compliance - App Store 与 Google Play 提审前合规手册与自动守卫
+* **功能介绍**: 面向 iOS 与 Android 应用的开源合规指南与提审前扫描工具，无需改动项目代码即可在提交审核前提前发现常见的拒审风险。
+* **主要特点**: 收录 128 种对照官方条款的拒审模式及修复方案、隐私清单与 Data safety 核查、117 项法规截止日期（涵盖欧盟 AI 法案、DSA、COPPA 及年龄验证法规）与申诉手册；兼容原生项目及托管 Expo 应用，并可一键为 Claude Code、Codex CLI、Gemini CLI、Cursor、OpenCode、GitHub Copilot 与 Grok 安装提审拦截 Hook 与 `/app-store-audit` 技能。
+* **为何值得关注**: 今日新增 395 颗星标，将动辄耗费数日的“提交—拒审—猜测修复”循环压缩为几秒到一分钟的本地自动化预检。
+
+**[View Repository / 查看仓库](https://github.com/mjmirza/app-store-compliance)**
+
+## 🚀 Fast-Moving Repos / 快速崛起项目
+
+### QuixiAI/nvdriver - Clean-room `#![no_std]` Rust Linux kernel driver for NVIDIA GPUs
+* **What it does**: A clean-room, open-source `#![no_std]` Rust Linux kernel driver (`nvidia_rs.ko`) built as a drop-in replacement for NVIDIA's proprietary kernel driver, compatible with unmodified userspace (`CUDA`, PyTorch, cuDNN, NCCL, `llama.cpp`, `nvidia-smi`, NVENC/NVDEC) and stock companion modules.
+* **Key features**: Unlocks artificial closed-driver limits (PCIe & Dynamic BAR1 P2P, Resizable BAR1, GPUDirect RDMA/`dma-buf`, unrestricted NVENC sessions, CMP mining card compute, Ada Tensor unlock, unprivileged profiling, and vGPU/SR-IOV without licensing timers); supports Maxwell through Blackwell and Rubin on x86_64 and ARM64 Linux (5.15–7.0+) with native `hwmon` telemetry.
+* **Why it's notable**: Rapidly surged to 4,983 stars; battle-tested on bare-metal 8× Tesla V100-SXM2-32GB (77/77 CUDA Parity Suite checks passed), where unlocking V100 HBM2 clocks to 1107 MHz boosts memory bandwidth by +26.2% (1,041.7 GB/s per GPU / 8.33 TB/s aggregate) and lifts `llama.cpp` prompt eval by +12.3%.
+
+### QuixiAI/nvdriver - 纯 Rust 净室重写的开源 NVIDIA Linux 内核驱动
+* **功能介绍**: 使用 `#![no_std]` Rust 净室开发的开源 NVIDIA GPU Linux 内核驱动（`nvidia_rs.ko`），可直接替代官方闭源驱动，无缝兼容未修改的 CUDA、PyTorch、cuDNN、NCCL、`llama.cpp`、`nvidia-smi`、NVENC/NVDEC 及原厂配套内核模块。
+* **主要特点**: 解除闭源驱动中的多项人为软件限制（包括 PCIe 与动态 BAR1 P2P、Resizable BAR1、GPUDirect RDMA/`dma-buf`、无限制 NVENC 会话、CMP 矿卡全算力解锁、Ada Tensor 解锁、非 root 性能分析以及无授权计时器的 vGPU/SR-IOV）；单驱动覆盖 Maxwell 至 Blackwell/Rubin 架构，支持 x86_64 与 ARM64 Linux（5.15–7.0+）并提供原生 `hwmon` 硬件监控。
+* **为何值得关注**: 迅速斩获 4,983 颗星标，已在 8 卡 Tesla V100-SXM2-32GB 物理机上通过全部 77 项 CUDA 对等测试；默认解锁 V100 HBM2 频率至 1107 MHz 后，显存带宽提升 26.2%（单卡 1,041.7 GB/s、八卡总计 8.33 TB/s），`llama.cpp` 提示词处理速度提升 12.3%。
+
+**[View Repository / 查看仓库](https://github.com/QuixiAI/nvdriver)**
+
+### gary23w/f-ck_data_brokers - Zero-dependency Python script to send data-broker deletion requests
+* **What it does**: A free, open-source, single-file Python script (also installable via `pip install fuck-data-brokers`) that runs locally on your machine to send legal opt-out and data-deletion requests to 600+ registered data brokers.
+* **Key features**: Generates jurisdiction-specific legal removal letters in batches of 20 using minimal personal data (no street address, birthday, or ID); sends through a local `send.html` email helper or your own Gmail/Outlook/Yahoo/iCloud SMTP account, classifies broker replies, chases unresponsive brokers, assists with CAPTCHA web forms, and supports scheduled `auto` mode via cron or Task Scheduler.
+* **Why it's notable**: Climbed rapidly to 3,891 stars by offering a privacy-preserving, no-subscription, no-AI-required tool that lets anyone systematically push back against data brokers from their own mailbox.
+
+### gary23w/f-ck_data_brokers - 零依赖本地 Python 数据经纪商删除请求自动化脚本
+* **功能介绍**: 一款免费开源、单文件零依赖的 Python 脚本（亦可通过 `pip install fuck-data-brokers` 安装），全部在本地运行，代表用户向 600 余家已登记的数据经纪商发送具法律效力的退出与数据删除请求。
+* **主要特点**: 仅需姓名、邮箱与所在地区等最少信息（无需家庭住址、生日或证件）即可按当地法规分批生成正式法律函件；支持通过本地 `send.html` 页面一键唤起邮件客户端或直连 Gmail/Outlook/Yahoo/iCloud 邮箱发送，还能解析对方回复、催办沉默商家、辅助处理带验证码的网页表单，并支持通过 cron 或任务计划定期 `auto` 运行。
+* **为何值得关注**: 迅速累积 3,891 颗星标，无需付费订阅也不依赖外部 AI 或云端存储，为普通用户提供了保护个人隐私、批量清理数据经纪商档案的实用武器。
+
+**[View Repository / 查看仓库](https://github.com/gary23w/f-ck_data_brokers)**
 
 ## 🤗 Hugging Face Trending / Hugging Face 热门
 
@@ -153,6 +251,66 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap)**
 
+### 🤗 ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF - Non-uniform GSQ-RCO GGUF quantizations of Inkling-2-Mini
+* **What it does**: Standard GGUF non-uniform mixed-precision quantizations of Thinking Machines Lab's 26.4B-parameter, 128-expert looped MoE model (`Inkling-2-Mini`, 1M context), created by IST Austria's DASLab using Gumbel-Softmax Quantization (GSQ) and Riemannian Constrained Optimization (RCO).
+* **Key features/capabilities**: Ships four builds—`IQ2_S` (2.75 bpw, 8.98 GB), `Q2_K_XL` (3.00 bpw, 9.79 GB), `IQ3_XXS` (3.25 bpw, 10.61 GB), and `IQ3_S` (3.50 bpw, 11.43 GB)—allocating per-tensor precision under an exact size budget while keeping `token_embd.weight` in BF16 (held in system RAM by llama.cpp), plus matching vision projector and DSpark draft models.
+* **Why it's notable**: Over 230K downloads and 407 likes; its recommended `IQ3_S` build retains 99.2% of the base model's task average across AIME25 (98.33), GPQA-Diamond (86.20), and LiveCodeBench v6 (79.05) while using just 10.5 GB of GPU memory.
+
+### 🤗 ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF - Inkling-2-Mini 的 GSQ-RCO 非均匀混合精度 GGUF 量化版
+* **功能介绍**: 由奥地利科技学院 DASLab 采用 Gumbel-Softmax 量化（GSQ）与黎曼约束优化（RCO）技术制作的 `Inkling-2-Mini`（264 亿参数、128 专家循环 MoE、1M 上下文）标准 GGUF 非均匀量化版本。
+* **主要特点**: 提供 `IQ2_S`（2.75 bpw，8.98 GB）、`Q2_K_XL`（3.00 bpw，9.79 GB）、`IQ3_XXS`（3.25 bpw，10.61 GB）和 `IQ3_S`（3.50 bpw，11.43 GB）四个档位，在严格体积预算下按张量敏感度动态分配量化精度，同时将词嵌入层保持为 BF16（由 llama.cpp 驻留系统内存、不占显存），并配套视觉投影层与 DSpark 投机解码草稿模型。
+* **为何值得关注**: 已获逾 23 万次下载与 407 个赞；推荐档位 `IQ3_S` 仅需约 10.5 GB 显存即可在 AIME25（98.33）、GPQA-Diamond（86.20）与 LiveCodeBench v6（79.05）上保留原模型 99.2% 的综合表现。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF)**
+
+### 🤗 unsloth/Inkling-2-Mini-GGUF - Unsloth Dynamic 3.1 GGUF builds of Inkling-2-Mini
+* **What it does**: Unsloth's Dynamic 3.1 GGUF quantizations of `thinkingmachines/Inkling-2-Mini`, an Apache-2.0 multimodal (text + image to text) looped MoE transformer with 26.2B total parameters (5.4B effective active across three passes through its middle 12 layers) and a 1M-token context window.
+* **Key features/capabilities**: Spans sizes from `UD-IQ1_S` (7.76 GB) to `UD-Q4_K_XL` (17.63 GB) and `UD-Q8_K_XL` (22.87 GB) with published KLD and top-1 token accuracy curves; runs via llama.cpp or up to 1.9× faster in Unsloth Desktop GUI, and supports local fine-tuning with Unsloth.
+* **Why it's notable**: Surged past 4.86 million downloads and 1,681 likes, bringing an open-weights, 1M-context multimodal agentic model to Apple Silicon (32GB+), NVIDIA DGX Spark, and consumer GPUs.
+
+### 🤗 unsloth/Inkling-2-Mini-GGUF - Inkling-2-Mini 的 Unsloth 动态 3.1 GGUF 量化集合
+* **功能介绍**: Unsloth 为 Thinking Machines Lab 开源的 Apache-2.0 多模态循环 MoE 模型 `Inkling-2-Mini`（总参数 262 亿、中间 12 层三次循环等效激活 54 亿参数，支持图文输入与 1M 上下文）制作的动态 3.1 GGUF 量化版。
+* **主要特点**: 覆盖从 `UD-IQ1_S`（7.76 GB）到 `UD-Q4_K_XL`（17.63 GB）及 `UD-Q8_K_XL`（22.87 GB）的全梯度版本，附带 KLD 与 Top-1 准确率对比基准；支持通过 llama.cpp 运行、借助 Unsloth 桌面端实现最高 1.9 倍加速，并可使用 Unsloth 进行本地微调。
+* **为何值得关注**: 下载量突破 486 万次、收获 1,681 个赞，让这款兼具 1M 超长上下文与多模态智能体能力的开源模型轻松落地 Apple Silicon（32GB+）、DGX Spark 与消费级 GPU。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF)**
+
+### 🤗 Lightricks/LTX-2.5 - Trending image-to-video generation model from Lightricks
+* **What it does**: An `image-to-video` generation model hosted by Lightricks on Hugging Face (no model card or README text was available in the fetched data).
+* **Key features/capabilities**: Listed under Hugging Face's `image-to-video` pipeline tag for generating video from input images; specific architectural specifications and licensing details were not included in the fetched metadata.
+* **Why it's notable**: Drawing massive community interest on Hugging Face with over 3.05 million downloads and 14,055 likes.
+
+### 🤗 Lightricks/LTX-2.5 - Lightricks 热门图生视频模型
+* **功能介绍**: Lightricks 发布在 Hugging Face 上的图生视频（`image-to-video`）模型（注：本次抓取数据未包含模型说明卡片或 README 正文）。
+* **主要特点**: 归类于 Hugging Face 的 `image-to-video` 管线任务，用于基于输入图像生成视频内容；具体架构参数与许可证信息未在抓取到的元数据中体现。
+* **为何值得关注**: 在 Hugging Face 社区人气极高，已累计超过 305 万次下载并斩获 14,055 个赞。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/Lightricks/LTX-2.5)**
+
+### 🤗 baidu/Unlimited-SVG - ZeroGPU Gradio Space for streaming image-to-SVG generation
+* **What it does**: The official MIT-licensed Hugging Face Gradio Space for `baidu/Unlimited-SVG`, turning any uploaded image into a structured, editable SVG directly on ZeroGPU hardware without a vLLM deployment.
+* **Key features/capabilities**: Pairs a custom HTML studio UI with a `gr.Server` backend streaming tokens over plain HTTP+SSE (`/gradio_api/call/v2`) in chained 80-second ZeroGPU takes until `</svg>` closes, preserving full 2048 × 2048 global views (no tiling) and handling HF iframe authentication so PRO users get their authenticated ZeroGPU quota.
+* **Why it's notable**: With 70 likes, it offers an immediately usable browser workbench for complex SVG vectorization and documents a clean streaming `gr.Server` + ZeroGPU recipe.
+
+### 🤗 baidu/Unlimited-SVG - 基于 ZeroGPU 的流式图像转 SVG 在线演示 Space
+* **功能介绍**: `baidu/Unlimited-SVG` 的官方 MIT 开源 Gradio Space，直接在 ZeroGPU 硬件上使用 Transformers 运行，无需部署 vLLM 即可将任意图像实时转为结构化、可编辑的 SVG。
+* **主要特点**: 通过 `gr.Server` 与定制 HTML 工作台经原生 HTTP+SSE（`/gradio_api/call/v2`）逐 token 流式输出，自动串联多个 80 秒 ZeroGPU 片段直至生成完整 `</svg>`；支持 2048 × 2048 全局视图无切片处理，并通过 HF iframe `postMessage` 握手准确识别 PRO 用户配额。
+* **为何值得关注**: 获得 70 个赞，既提供零门槛浏览器端高精度矢量重绘体验，也为社区贡献了可直接复用的 ZeroGPU + `gr.Server` 流式部署范例。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/baidu/Unlimited-SVG)**
+
+### 🤗 waitinghere/Krea2T-Revamped - Headless ComfyUI image generation and editing Space for Krea 2 Turbo
+* **What it does**: A Gradio Space ("Krea 2 Turbo Revamped: Image Editor") running Krea 2 Turbo through headless ComfyUI for text-to-image generation and consistent instruction-based image editing.
+* **Key features/capabilities**: Supports primary-image plus optional second-reference editing using Krea 2 Identity Edit v1.2 conditioning, selectable Krea 2 Turbo checkpoints or custom Hugging Face base models, a searchable Krea 2 LoRA catalog plus custom HF LoRAs with signed weights and Camera angle sliders, grounding/reference-fidelity tuning, and portable PNG metadata / JSON settings profiles.
+* **Why it's notable**: Popular with 258 likes, packing identity-consistent editing, dynamic Hugging Face model/LoRA loading, and reproducible ComfyUI workflows into an accessible Gradio interface.
+
+### 🤗 waitinghere/Krea2T-Revamped - 基于无头 ComfyUI 的 Krea 2 Turbo 图像生成与编辑 Space
+* **功能介绍**: 名为“Krea 2 Turbo Revamped: Image Editor”的 Gradio 在线应用，底层通过无头模式 ComfyUI 运行 Krea 2 Turbo，支持文生图与保持画风一致的指令式图像编辑。
+* **主要特点**: 编辑模式内置 Krea 2 Identity Edit v1.2 条件控制并支持主图 + 可选第二参考图；内置多款 Krea 2 Turbo 底模及自定义 Hugging Face 仓库底模按需下载、可搜索的 Krea 2 LoRA 目录与自定义 LoRA（支持正负权重与独立镜头角度滑块）、贴合度/参考保真度调节，以及可导出的 PNG 元数据与 JSON 配置档案。
+* **为何值得关注**: 收获 258 个赞，将角色一致性编辑、自定义 HF 模型/LoRA 热加载与可复现的 ComfyUI 管线整合在直观的 Gradio 界面中。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/waitinghere/Krea2T-Revamped)**
+
 ## 🎬 YouTube Tech Videos / YouTube 技术视频
 
 ### 🎬 Threat of Superintelligent AI and the Future of Human Civilization | Lex Fridman Podcast #506
@@ -202,3 +360,51 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 * **为何值得观看**: 浓缩了 Paul Graham 一贯敏锐的创业洞察，为在 AI 快速演进期探索方向的早期创业者提供了极具行动力的信心与思路。
 
 **[Watch Video / 观看视频](https://www.youtube.com/watch?v=7t-cUDouVkw)**
+
+### 🎬 Cybersecurity for Back End Developers – Full Course
+**Channel:** freeCodeCamp.org
+
+* **What the video covers**: A hands-on Node.js backend cybersecurity course led by Scrimba instructors Jonathan Hill and Rachel Johnson, teaching developers to think like attackers so they can design and ship resilient APIs.
+* **Key points**: Starts with a live Express.js "Freezer Ops" exploit-and-fix challenge (patching an authorization bypass caused by a missing `return` after a `403` response), then walks through STRIDE threat modeling, OWASP Top 10 bug triage, XSS/DoS/SQL injection defense, input validation with Zod schemas, stateful (sessions/cookies), stateless (opaque tokens/JWT), and OAuth authentication, plus fixed/sliding-window and token/leaky-bucket rate limiting and throttling.
+* **Why it's worth watching**: Gives junior backend engineers and career changers practical, real-world defensive skills backed by concrete code exercises rather than abstract security theory.
+
+### 🎬 后端开发者网络安全完整课程
+**频道:** freeCodeCamp.org
+
+* **视频内容概述**: 由 Scrimba 讲师 Jonathan Hill 与 Rachel Johnson 主讲的 Node.js 后端网络安全实战全套课程，训练开发者从攻击者视角审视系统，从而编写出抗攻击、可信赖的后端服务。
+* **关键要点**: 以一个生动的 Express.js“冷库监控”攻防案例开篇（演示并修复因返回 `403` 后漏写 `return` 导致的越权漏洞），随后系统讲解 STRIDE 威胁建模、OWASP Top 10 漏洞分级、XSS/DoS/SQL 注入防护、使用 Zod 校验输入，以及有状态（Session/Cookie）、无状态（不透明令牌/JWT）和 OAuth 认证方案，并深入多种限流（固定窗口、滑动窗口、令牌桶、漏桶）与节流策略。
+* **为何值得观看**: 摒弃枯燥理论，通过大量动手攻防实验帮助初级后端开发者与转行人士建立扎实的工程级安全意识与实战能力。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=aFfeYlz90vw)**
+
+### 🎬 The Real AI Danger Is Power, Not Different Values
+**Channel:** Dwarkesh Patel
+
+* **What the video covers**: Based on the title alone (no video description or transcript was included in the fetched data), this Dwarkesh Patel episode explores the thesis that the primary risk from advanced AI comes from power dynamics rather than differing values alone.
+* **Key points**: Centers on reframing AI danger around power rather than value misalignment; specific guest arguments and examples are not summarized here because neither description nor transcript text was fetched.
+* **Why it's worth watching**: Dwarkesh Patel's interviews consistently dig deeply into frontier AI strategy, alignment, and governance, making this a relevant watch for viewers examining core assumptions in AI safety.
+
+### 🎬 AI 真正的危险在于权力，而非价值观差异
+**频道:** Dwarkesh Patel
+
+* **视频内容概述**: 仅根据视频标题判断（抓取数据中未包含视频简介与字幕文本），本期 Dwarkesh Patel 节目探讨的核心论点是：先进 AI 带来的真正危险源于权力失衡，而不仅仅是价值观不一致。
+* **关键要点**: 聚焦从“权力”而非单纯“价值观错位”的视角重新审视 AI 风险；由于未能获取到简介或转写文本，具体嘉宾观点与论证细节有待观看原视频了解。
+* **为何值得观看**: Dwarkesh Patel 的访谈一向以深入剖析前沿 AI 安全、对齐与战略格局著称，适合关注 AI 风险底层逻辑的观众进一步观看。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=MM2nhUsAY0o)**
+
+### 🎬 Coding is solved: Now what do we do? | Simon Willison
+**Channel:** Lenny's Podcast
+
+* **What the video covers**: Veteran software engineer Simon Willison (27 years in the field) returns to Lenny's Podcast to unpack how AI reshaped software engineering more in the past year than in the rest of his career combined (summarized from the fetched video description).
+* **Key points**: Discusses his 50× productivity claim, "AI mania" and what Claude Fable 5.2 unlocked, "deep blue" existential angst and intellectual exhaustion across software and math, managing coding agents like a team lead, vibe coding games from a one-line prompt, eroding software moats (and why engineers now need a marketing co-founder), a cybersecurity avalanche, why he now thinks prompt injection may be solved, and his 2027 predictions.
+* **Why it's worth watching**: Delivers a candid, practitioner-grounded roadmap from one of the most closely followed voices in AI engineering on how developers' roles, moats, and workflows evolve once code generation itself is largely solved.
+
+### 🎬 编程已被攻克：接下来我们该做什么？| Simon Willison
+**频道:** Lenny's Podcast
+
+* **视频内容概述**: 拥有 27 年从业经验的资深软件工程师 Simon Willison 再度做客 Lenny's Podcast，深度剖析过去一年 AI 对软件工程带来的剧变如何超过他此前整个职业生涯的总和（基于抓取到的视频简介整理）。
+* **关键要点**: 话题涵盖 50 倍生产力主张、“AI 狂热症”与 Claude Fable 5.2 带来的突破、工程师与数学家面临的“深蓝式”存在焦虑与脑力透支、像团队主管一样管理编程智能体、用一行提示词 Vibe Coding 开发游戏、软件护城河消退（为何每位工程师如今都需要一位懂营销的联合创始人）、网络安全雪崩、为何他如今认为提示词注入或已被攻克，以及对 2027 年的预测。
+* **为何值得观看**: 来自 AI 工具与工程实践一线最具代表性的观察者之一，为每一位思考“写代码本身被自动化之后工程师何去何从”的开发者提供了坦诚而具启发性的参考。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=izuAcwXLDso)**
