@@ -1,7 +1,7 @@
 ---
 title: "Daily Tech Digest: December 04, 2026"
 date: 2026-12-04
-description: "Today's digest: 3 Hacker News articles, 3 GitHub trending repos, 2 fast-moving projects, 3 YouTube videos, 5 Hugging Face models. 今日精选：3篇黑客新闻，3个热门项目，2个快速崛起项目，3个YouTube视频，5个Hugging Face模型。"
+description: "Today's digest: 6 Hacker News articles, 6 GitHub trending repos, 4 fast-moving projects, 6 YouTube videos, 10 Hugging Face models. 今日精选：6篇黑客新闻，6个热门项目，4个快速崛起项目，6个YouTube视频，10个Hugging Face模型。"
 categories: [Daily Digest]
 tags: [HackerNews, GitHub, YouTube, HuggingFace]
 pin: false
@@ -53,6 +53,42 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[Read Original / 阅读原文](https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090)**
 
+### How I almost found the eMudhra d=4 Private Key
+* Multiple issuing certificates from WebPKI certificate authority eMudhra were found to use insecure ECDSA `p384r1` private keys with tiny integer `d` values—one equal to `4` and others fitting inside a single byte—representing an unprecedented full compromise of trusted web-issuing CA keys.
+* Author Hanno Böck traces how his `badkeys` tool nearly caught the bug months earlier: after a November 2025 feature request by Theo Buehler, he generated test keys up to `d=16` (already holding an affected key locally) and regularly scanned CCADB, but held off adding them to the blocklist while exploring Pollard's Kangaroo / Baby Step Giant Step algorithms and uncovering an unrelated CompleteFTP RSA flaw (`d=65537`).
+* The compromised eMudhra keys were ultimately uncovered in October 2026 by a researcher named Wayne after reading a `badkeys` issue discussing Google's `paranoid_crypto` (by Daniel Bleichenbacher and Pedro Barbosa) and running its Baby Step Giant Step check against CCADB certificates, leading to Chrome CRLSet revocations.
+
+### 我差一点就发现了 eMudhra 的 d=4 弱私钥
+* 证书颁发机构 eMudhra 的多张 WebPKI 签发证书被曝使用极不安全的 ECDSA `p384r1` 私钥，其整数私钥值 `d` 极小——其中一个竟然就是 `4`，其余也能塞进单个字节中，造成罕见的可签发受信任 Web 证书的私钥全面沦陷事件。
+* 开源弱密钥检测工具 `badkeys` 作者 Hanno Böck 回顾了自己多次与该发现擦肩而过的经历：早在 2025 年 11 月 Theo Buehler 就提议检测小私钥椭圆曲线密钥，作者也写出了生成 `d<=16` 密钥的脚本并定期扫描 CCADB，但因想探索 Pollard's Kangaroo / Baby Step Giant Step 等算法方案，并转而调查 CompleteFTP 生成的 `d=65537` 弱 RSA 密钥，未能及时将其加入黑名单。
+* 最终在 2026 年 10 月，研究者 Wayne 看到 `badkeys` 仓库中关于 Google 工具 `paranoid_crypto`（由 Daniel Bleichenbacher 与 Pedro Barbosa 开发）的讨论后，用其内置的 Baby Step Giant Step 算法扫描 CCADB 证书并揪出了 eMudhra 弱密钥，随后触发了 Chrome CRLSet 吊销。
+
+**[Read Original / 阅读原文](https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html)**
+
+### An OS with no threads: The Actor Model
+* The author details the threadless concurrency architecture of DbgOS, an experimental Rust OS built around an "everything is an actor" design inspired by the 1973 actor model, enabling lock-free execution, strict data partitioning, and stateful hot-swapping of modules.
+* Modules are ELF binaries with macro-generated `Schema` metadata for serialization and type migration; actors interact strictly through non-blocking messages and `ReplyTo<R>` reply slots (which also power `async/await` futures), under OS rules forbidding writable segments, blocking calls, concurrent handling per instance, and unbounded handler runtimes.
+* This model removes preemption (outside short kernel interrupt handlers), re-entrancy, shared writable memory, and locking primitives, avoiding the steep memory and scheduling overhead of thousands of idle OS threads (~30–70 KB each, echoing the classic C10K problem).
+
+### 没有线程的操作系统：Actor 模型实践
+* 作者分享了其从零用 Rust 编写的实验性操作系统 DbgOS 的无线程并发架构：受 1973 年 Actor 模型启发，以“万物皆 Actor”消除共享状态，实现了无锁并发、强数据隔离以及保留状态的模块热替换。
+* DbgOS 的模块是带有宏自动生成 `Schema` 类型元数据的 ELF 二进制文件，支持序列化与版本迁移；Actor 之间仅通过非阻塞消息和 `ReplyTo<R>` 响应槽通信（并据此支持 Rust `async/await` 异步任务），系统层强制执行无全局可写段、无阻塞调用、单实例串行处理消息以及有界处理时间窗口。
+* 由此天然消除了任务抢占（极短内核中断处理除外）、重入、共享可写内存与锁原语；作者还将此与传统线程对比，指出数以万计空闲线程仅上下文与栈就消耗数百 MB 内存（每线程约 30–70 KB），并回顾了经典的 C10K 连接开销难题。
+
+**[Read Original / 阅读原文](https://www.timdbg.com/posts/dbgos-actor-model/)**
+
+### Keeping HTTPS Connections Safe in Chrome
+* Google's Chrome Security Team announced that starting March 15, 2027, Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256 (`secp256r1`), showing full-page warning interstitials for sites whose TLS certificates chain to a P-256 CA.
+* Website operators whose certificate chains rely on an ECDSA P-256 CA key should work with their CA or hosting provider to deploy replacement certificates (ideally CNSA 1.0 compliant) before the deadline, and are strongly encouraged to migrate server keys off ECDSA P-256 and adopt hybrid post-quantum key agreement (`X25519MLKEM768`).
+* Toward full post-quantum web authentication, Chrome is collaborating with CAs to make Merkle Tree Certificates (MTCs) available very early in 2027, with interoperability testing already underway and support announced across most other major browsers.
+
+### Chrome 加速推进 HTTPS 后量子安全路线图
+* Chrome 安全团队宣布，自 2027 年 3 月 15 日起，Chrome 计划停止信任采用 ECDSA P-256（`secp256r1`）密钥的证书颁发机构（CA）；届时证书链依赖 P-256 CA 的网站将被 Chrome 显示全屏安全警告拦截页。
+* 网站运维人员需检查证书链并在 2027 年 3 月 15 日前从不使用 P-256 密钥的 CA（理想情况下符合 CNSA 1.0 标准）获取并替换新证书；Chrome 同时强烈建议将服务端自身密钥迁离 ECDSA P-256，并启用混合后量子密钥协商协议（`X25519MLKEM768`）。
+* 为实现完整的后量子 Web 身份认证，Chrome 正与各 CA 合作力争在 2027 年极早期上线默克尔树证书（MTC），目前互操作性测试已在推进中，且大多数主流浏览器均已宣布支持。
+
+**[Read Original / 阅读原文](https://blog.google/security/keeping-https-connections-safe-in-chrome/)**
+
 ## 🔥 GitHub Trending / GitHub 热门项目
 
 ### nginx/nginx - Official NGINX Open Source Web Server & Reverse Proxy
@@ -91,6 +127,42 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[View Repository / 查看仓库](https://github.com/cathrynlavery/diagram-design)**
 
+### mattpocock/skills - Composable Coding-Agent Skills for Real Engineering
+* **What it does**: A collection of small, adaptable, model-agnostic agent skills extracted from Matt Pocock's `.agents` directory to support disciplined software engineering workflows rather than "vibe coding."
+* **Key features**: Installs as an auto-updating plugin or editable local files across Claude Code, Codex, GitHub Copilot, Gemini CLI, Cursor, Windsurf, OpenCode, and more; includes `/setup-matt-pocock-skills`, `/grill-me` and `/grill-with-docs` (structured questioning, shared domain glossaries, and ADRs), `/triage`, and `/tdd` (red-green-refactor test loops).
+* **Why it's notable**: Trending with 743 stars today; directly addresses common coding-agent failure modes—requirement misalignment, verbose domain jargon, and missing feedback loops—without taking control away from developers.
+
+### mattpocock/skills - 面向真实工程的可组合编程智能体技能集
+* **功能介绍**: Matt Pocock 从其日常 `.agents` 目录整理开源的轻量、可组合、跨模型编程智能体技能合集，聚焦严谨的软件工程实践而非“氛围编程（vibe coding）”。
+* **主要特点**: 支持以自动更新插件或可编辑文件形式接入 Claude Code、Codex、GitHub Copilot、Gemini CLI、Cursor、Windsurf、OpenCode 等主流工具，内置 `/setup-matt-pocock-skills`、用于需求对齐与构建领域统一词汇表/ADR 的 `/grill-me` 与 `/grill-with-docs`、工单分流 `/triage` 以及驱动红-绿-重构循环的 `/tdd`。
+* **为何值得关注**: 今日收获 743 颗星；直击 AI 编程中需求偏差、表述啰嗦和缺乏反馈闭环等高频痛点，同时保留开发者对流程的完全掌控。
+
+**[View Repository / 查看仓库](https://github.com/mattpocock/skills)**
+
+### bitcoin/bitcoin - Bitcoin Core Reference Implementation & Integration Tree
+* **What it does**: The official MIT-licensed C++ integration and staging repository for Bitcoin Core, which connects to the Bitcoin peer-to-peer network to download and fully validate blocks and transactions, with an optional wallet and GUI.
+* **Key features**: Ships with automated C++ unit tests (`ctest`) and Python regression/integration test suites (`test_runner.py`), cross-platform CI across Windows, Linux, and macOS, tagged stable release branches alongside `master`, and Transifex-managed localization.
+* **Why it's notable**: Trending with 47 stars today; serves as the security-critical reference implementation anchoring the Bitcoin network, emphasizing rigorous independent code review and QA testing.
+
+### bitcoin/bitcoin - Bitcoin Core 官方集成与核心实现仓库
+* **功能介绍**: Bitcoin Core 的官方 MIT 开源 C++ 集成与开发主仓库，用于连接比特币点对点网络并完整下载、验证区块与交易，可选构建钱包与图形界面。
+* **主要特点**: 内置基于 `ctest` 的自动化单元测试与 Python 编写的功能回归测试套件（`test_runner.py`），覆盖 Windows、Linux 与 macOS 的完整 CI 流程，采用独立标签管理稳定发布版并通过 Transifex 维护多语言翻译。
+* **为何值得关注**: 今日新增 47 颗星；作为支撑比特币网络安全的基石参考实现，其严格的多人代码审查与独立 QA 测试机制极具工程标杆意义。
+
+**[View Repository / 查看仓库](https://github.com/bitcoin/bitcoin)**
+
+### thesysdev/openui - Open Standard & Streaming Framework for Generative UI
+* **What it does**: An MIT-licensed, full-stack, framework-agnostic Generative UI framework built around **OpenUI Lang**, a compact, streaming-first language for LLM-generated structured interfaces that uses up to 67% fewer tokens than JSON.
+* **Key features**: Generates system prompts directly from your allowed component library and progressively renders streamed OpenUI Lang output across React, Vue 3, Svelte 5, and Angular; includes built-in UI libraries (charts, forms, tables, layouts), headless and prebuilt React chat experiences, React Email, browser bundles, and LangChain/LangGraph, assistant-ui, and A2UI v1.0 integrations.
+* **Why it's notable**: Trending with 222 stars today; gives teams an end-to-end open standard and quick-start CLI (`npx @openuidev/cli@latest create`) to turn streaming model outputs into live, interactive UI components.
+
+### thesysdev/openui - 面向生成式 UI 的开源标准与流式渲染框架
+* **功能介绍**: 基于 MIT 协议的全栈、框架无关生成式 UI 框架，核心为紧凑且流式优先的 **OpenUI Lang** 语言，相比 JSON 最多可节省 67% 的 token 消耗。
+* **主要特点**: 可根据开发者允许的组件库自动生成系统提示词，并在 React、Vue 3、Svelte 5 与 Angular 中随模型输出渐进式解析渲染；提供图表/表单/表格等内置组件库、无头及开箱即用 React 聊天界面、React Email、免构建浏览器包，并集成 LangChain/LangGraph、assistant-ui 与 A2UI v1.0 协议。
+* **为何值得关注**: 今日收获 222 颗星；配合 `npx @openuidev/cli@latest create` 脚手架，为 AI 应用从纯文本对话迈向实时流式交互界面提供了完整的开源标准方案。
+
+**[View Repository / 查看仓库](https://github.com/thesysdev/openui)**
+
 ## 🚀 Fast-Moving Repos / 快速崛起项目
 
 ### Wangdev0/ebti - Open-Source Verifiable Market Event Engine
@@ -116,6 +188,30 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 * **为何值得关注**: 快速获得 1,089 颗星；零依赖、无需打包构建，Fork 后即可一键部署至 GitHub Pages 或 Cloudflare Pages。
 
 **[View Repository / 查看仓库](https://github.com/paipiange/uncensored-nsfw-ai-zh)**
+
+### luka0x12/Lyra - Full Pipeline for a 326M Transformer Trained on One RTX 3060 Ti
+* **What it does**: Complete from-scratch pretraining, supervised fine-tuning (SFT), and inference repository for **Lyra-326M**, a 326M-parameter decoder-only Transformer trained on 6.4B tokens using a single NVIDIA RTX 3060 Ti (8 GB VRAM) and 32 GB RAM (~180 hours, ~57 kWh) by a 14-year-old developer in Serbia.
+* **Key features**: Custom GPT architecture (RMSNorm, SwiGLU, QK-norm, residual scaling), crash-safe zero-copy memmap data streaming, pretraining on FineWeb-Edu (70%) / Cosmopedia v2 (20%) / Python-Edu (10%) to 2.32 nats validation loss (perplexity 10.19), ~78k-example length-bucketed SFT with assistant-only loss masking, an Ollama-style terminal chat UI, downloadable Hugging Face weights, and a detailed failure ledger of 9 PyTorch bugs.
+* **Why it's notable**: Rapidly hit 1,108 stars; proves how much can be achieved on constrained consumer hardware while open-sourcing the Apache-2.0 code, CC0 identity dataset, and candid debugging lessons (weights are CC-BY-NC-4.0).
+
+### luka0x12/Lyra - 单张 RTX 3060 Ti 从零训练的 326M Transformer 全流程
+* **功能介绍**: 由塞尔维亚一名 14 岁开发者完成的 **Lyra-326M** 端到端开源仓库，仅用单张 8 GB 显存的 RTX 3060 Ti 和 32 GB 内存（耗时约 180 小时、耗电约 57 度）在 64 亿 token 上从零完成 3.26 亿参数模型的预训练、指令微调（SFT）与本地推理。
+* **主要特点**: 采用含 RMSNorm、SwiGLU、QK-norm 与残差缩放的自研 GPT 架构，配备防崩溃零拷贝 memmap 流式数据管道，在 FineWeb-Edu（70%）、Cosmopedia v2（20%）与 Python-Edu（10%）上将验证损失降至 2.32 nats（困惑度 10.19）；包含约 7.8 万条样本的分桶 SFT、类 Ollama 终端聊天界面、Hugging Face 权重以及记录 9 个 PyTorch 踩坑案例的故障日志。
+* **为何值得关注**: 迅速斩获 1,108 颗星；展示了消费级单卡从零炼丹的工程极限，其 Apache-2.0 代码、CC0 自定义微调数据与坦诚的排错笔记极具学习价值（权重采用 CC-BY-NC-4.0 协议）。
+
+**[View Repository / 查看仓库](https://github.com/luka0x12/Lyra)**
+
+### EchoStretch/kstuff-ng - Fast-Moving C Repository on GitHub
+* **What it does**: A C-language open-source repository (`EchoStretch/kstuff-ng`); no repository description or README was included in the fetched metadata.
+* **Key features**: Implemented in C; visit the repository page directly to inspect its source code, commits, and usage details.
+* **Why it's notable**: Rapidly accumulated 1,082 stars among fast-moving repositories on GitHub despite having no summary text in the fetched feed.
+
+### EchoStretch/kstuff-ng - 快速崛起的 C 语言 GitHub 仓库
+* **功能介绍**: 一个使用 C 语言开发的 GitHub 仓库（`EchoStretch/kstuff-ng`）；本次抓取的数据暂未包含项目简介或 README 内容。
+* **主要特点**: 核心代码采用 C 语言编写，具体功能定位、源码结构与使用说明建议直接访问仓库主页查看。
+* **为何值得关注**: 尽管暂无抓取到的文档摘要，该项目仍迅速攀升至 1,082 颗星，成为近期关注度极高的新兴 C 语言项目。
+
+**[View Repository / 查看仓库](https://github.com/EchoStretch/kstuff-ng)**
 
 ## 🤗 Hugging Face Trending / Hugging Face 热门
 
@@ -179,6 +275,66 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image)**
 
+### 🤗 Qwen/Qwen4-35B-A3B - 35B-A3B Hybrid-Attention Multimodal MoE with Native 1M Context
+* **What it does**: An Apache-2.0 post-trained causal language model with a vision encoder from the Qwen4 open series, featuring 35B total parameters (3B activated), 20B n-gram embeddings, 2B multi-token prediction (MTP), and a native 1,048,576-token context window.
+* **Key features/capabilities**: Uses a 40-layer hybrid layout pairing Gated DeltaNet linear attention, Qwen Sparse Attention, and 256-expert MoE (8 routed + 1 shared) for fast long-sequence inference and reduced cache usage; enhances long-horizon agentic workflows, visual/creative coding (frontend, 3D, games), and token efficiency, with serving support across Transformers, SGLang, vLLM, TokenSpeed, llama.cpp, Ollama, Unsloth, mlx-vlm, and LiteRT-LM.
+* **Why it's notable**: Surging with 3,085 likes; brings Qwen4's ultra-sparse, native 1M-context architecture into Apache-2.0 open weights ready for both high-throughput serving and local deployment.
+
+### 🤗 Qwen/Qwen4-35B-A3B - 原生 1M 上下文的 35B-A3B 混合注意力多模态 MoE 模型
+* **功能介绍**: Qwen4 开源系列推出的 Apache-2.0 后训练视觉语言模型，总参数 35B（每次仅激活 3B），附加 20B n-gram 嵌入与 2B 多 token 预测（MTP）层，原生支持 1,048,576 token 超长上下文。
+* **主要特点**: 采用 40 层混合架构，结合 Gated DeltaNet 线性注意力、Qwen 稀疏注意力与 256 专家 MoE（8 路由 + 1 共享），大幅降低长序列推理缓存开销；显著强化长周期智能体任务、前端/3D/游戏等视觉创意编程及 token 效率，全面兼容 Transformers、SGLang、vLLM、TokenSpeed、llama.cpp、Ollama、Unsloth、mlx-vlm 与 LiteRT-LM。
+* **为何值得关注**: 已获 3,085 个点赞；将 Qwen4 旗舰级的超稀疏与原生百万上下文架构以 Apache-2.0 开源落地，兼顾生产级集群吞吐与本地自托管需求。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/Qwen/Qwen4-35B-A3B)**
+
+### 🤗 unsloth/Qwen4-35B-A3B-GGUF - Dynamic v3.1 GGUF Quants of Qwen4-35B-A3B with SSD Engram Offload
+* **What it does**: Unsloth's Dynamic v3.1 GGUF quantized weights for Apache-2.0 `Qwen/Qwen4-35B-A3B`, tailored for high-accuracy local inference via Unsloth Desktop and `llama.cpp`.
+* **Key features/capabilities**: Offloads Qwen4's Engram/n-gram embeddings to SSD (automated in Unsloth Desktop so 3-bit GGUFs can run in 18 GB RAM, with swappable n-grams), builds optional MTP speculative decoding into every quant for faster speeds, and retains `reasoning_effort` (`xhigh`, `high`, `low`, `off`) and `preserve_thinking` controls.
+* **Why it's notable**: Trending with 914 likes; makes a 35B-A3B native-1M-context multimodal MoE practical on 18 GB RAM consumer machines through automated SSD Engram offloading and built-in MTP acceleration.
+
+### 🤗 unsloth/Qwen4-35B-A3B-GGUF - 支持 SSD 卸载与 MTP 加速的 Qwen4-35B-A3B 动态量化版
+* **功能介绍**: Unsloth 针对 Apache-2.0 协议的 `Qwen/Qwen4-35B-A3B` 推出的 Dynamic v3.1 GGUF 量化版本，专为 Unsloth Desktop 与 `llama.cpp` 的高精度本地推理优化。
+* **主要特点**: 支持将 Qwen4 的 Engram/n-gram 嵌入卸载至 SSD（Unsloth Desktop 可全自动管理，使 3-bit GGUF 在 18 GB 内存机器即可运行，并支持切换 n-gram），所有量化版均内置可选 MTP 投机解码以加速生成，同时完整支持 `reasoning_effort`（`xhigh`/`high`/`low`/`off`）与 `preserve_thinking` 思考控制。
+* **为何值得关注**: 收获 914 个点赞；借助 SSD 卸载与内置 MTP，大幅拉低了运行 Qwen4-35B-A3B 多模态长上下文模型的本地硬件门槛。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)**
+
+### 🤗 Lightricks/LTX-2.5 - Popular Image-to-Video Model on Hugging Face
+* **What it does**: An `image-to-video` generation model released by Lightricks on Hugging Face (no model card README or description was included in the fetched metadata).
+* **Key features/capabilities**: Tagged under the `image-to-video` pipeline on Hugging Face; visit the model repository directly for architecture details, weights, license terms, and usage instructions.
+* **Why it's notable**: Trending with 13,992 likes and 3,030,400 downloads, indicating massive community interest and adoption on Hugging Face.
+
+### 🤗 Lightricks/LTX-2.5 - Hugging Face 高人气图生视频模型
+* **功能介绍**: Lightricks 发布在 Hugging Face 上的图生视频（`image-to-video`）模型（本次抓取数据暂未包含模型卡片 README 或详细描述）。
+* **主要特点**: 归类于 Hugging Face `image-to-video` 推理流水线；具体架构参数、许可协议与调用方式建议直接前往模型主页查阅。
+* **为何值得关注**: 坐拥 13,992 个点赞与超过 303 万次下载，是当前社区热度极高的图生视频模型之一。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/Lightricks/LTX-2.5)**
+
+### 🤗 hugging-apps/bfs-best-face-swap - Head & Face Swap Space Powered by Qwen-Image-2.1
+* **What it does**: An interactive Gradio Space demonstrating head and face swapping using the `bfs_head_v1_qwen_2.1` LoRA (`Alissonerdx/BFS-Best-Face-Swap`) on `Qwen/Qwen-Image-2.1`.
+* **Key features/capabilities**: Includes an optional 6-step turbo mode via `Viggle/Qwen-Image-2.1-viggle-turbo`, runs on Gradio 6.28.0 / Python 3.12, and ships with sample cropped inputs (noting Qwen-Image-2.1 and Viggle turbo are under the non-commercial Qwen Research License and require subject consent).
+* **Why it's notable**: Reached 1,073 likes; provides an instant browser demo for testing Qwen-Image-2.1 head/face swapping alongside fast 6-step turbo acceleration.
+
+### 🤗 hugging-apps/bfs-best-face-swap - 基于 Qwen-Image-2.1 的在线换头与换脸演示
+* **功能介绍**: 基于 Gradio 构建的在线演示空间，使用 `Alissonerdx/BFS-Best-Face-Swap` 的 `bfs_head_v1_qwen_2.1` LoRA 搭配 `Qwen/Qwen-Image-2.1` 实现换头与换脸效果。
+* **主要特点**: 支持开启 `Viggle/Qwen-Image-2.1-viggle-turbo` 可选 6 步极速模式，运行于 Gradio 6.28.0 与 Python 3.12 环境，内置示例素材（注：Qwen-Image-2.1 与 Viggle turbo 遵循非商用 Qwen Research License，并提醒未经同意禁止用于真实人物）。
+* **为何值得关注**: 已获 1,073 个点赞；无需本地配置即可在浏览器中快速体验 Qwen-Image-2.1 生态下的 6 步极速换脸能力。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap)**
+
+### 🤗 waitinghere/Krea2T-Revamped - Headless ComfyUI Krea 2 Turbo Image Generation & Editing Space
+* **What it does**: A Gradio Space ("Krea 2 Turbo Revamped: Image Editor") executing Krea 2 Turbo via headless ComfyUI for text-to-image generation and prompt-based image editing with consistent visual identity.
+* **Key features/capabilities**: Supports single- and dual-reference editing via Krea 2 Identity Edit v1.2, built-in and custom Hugging Face base checkpoints and LoRAs (with signed slider weights and camera height/orbit/back angle controls), seed/grounding/reference-fidelity sliders, and embedded PNG metadata plus portable JSON settings profiles.
+* **Why it's notable**: Trending with 265 likes; wraps a flexible headless ComfyUI workflow—with lazy-cached Hugging Face checkpoints and multi-LoRA chains—into an easy-to-use browser editing studio.
+
+### 🤗 waitinghere/Krea2T-Revamped - 基于无头 ComfyUI 的 Krea 2 Turbo 图像生成与编辑空间
+* **功能介绍**: 名为 “Krea 2 Turbo Revamped: Image Editor” 的 Gradio Space，通过无头（headless）ComfyUI 运行 Krea 2 Turbo，支持文生图以及保持外观一致性的提示词图像编辑。
+* **主要特点**: 支持单图或双图参考的 Krea 2 Identity Edit v1.2 编辑模式，内置多款基础检查点与可搜索 LoRA 目录（支持自定义 Hugging Face 仓库按需拉取、带正负权重的滑块 LoRA 以及独立相机高度/环绕/视角控制），并提供接地度、参考保真度调节及可导出的 PNG/JSON 参数配置。
+* **为何值得关注**: 收获 265 个点赞；把支持动态拉取检查点与多层 LoRA 链的复杂 ComfyUI 图像编辑工作流封装为开箱即用的网页工具。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/waitinghere/Krea2T-Revamped)**
+
 ## 🎬 YouTube Tech Videos / YouTube 技术视频
 
 ### 🎬 How Would AI Actually Take Over the World?
@@ -228,3 +384,51 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 * **为何值得观看**: 避开空泛的末日论争，结合真实智能体评测案例与结构化推演模型（`ai-2027.com`、`ai-2040.com`），提供极具信息量的技术与战略视角。
 
 **[Watch Video / 观看视频](https://www.youtube.com/watch?v=69lmLakvDdE)**
+
+### 🎬 Why AI Will Speed Up AI Research
+**Channel:** Dwarkesh Patel
+
+* **What the video covers**: Based on the title (no description or transcript was included in the fetched feed), this video examines why advances in AI are poised to accelerate AI research itself.
+* **Key points**: Centers on the feedback loop between AI capabilities and AI research velocity; visit YouTube to watch the full discussion and reasoning.
+* **Why it's worth watching**: Explores one of the most consequential questions in frontier AI progress—how AI systems speeding up their own R&D could reshape development timelines.
+
+### 🎬 为什么 AI 会加速 AI 研究本身
+**频道:** Dwarkesh Patel
+
+* **视频内容概述**: 根据视频标题（本次抓取数据暂未包含简介与字幕），本期视频探讨 AI 的进步为何将反过来显著加速 AI 研究本身。
+* **关键要点**: 聚焦 AI 能力提升与 AI 研发提速之间的正向循环机制；由于暂无文字简介与字幕，建议直接前往 YouTube 观看完整论述。
+* **为何值得观看**: 切中前沿 AI 演进中最具决定性的核心议题——AI 赋能自身研发将如何改写技术迭代节奏。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=1n2Ia2WWM84)**
+
+### 🎬 Paul Graham: Startups Are in the Perfect Position
+**Channel:** Y Combinator
+
+* **What the video covers**: Y Combinator co-founder Paul Graham shares candid advice for startup founders building through the AI shift, explaining why small startups enjoy a structural advantage over large incumbents.
+* **Key points**: Contrasts startups ("little mosquitoes whizzing around" with nothing to lose) against slow-moving incumbents ("giant elephants lumbering"); encourages founders to boldly build what they wish existed rather than playing it safe, and not to be paralyzed by what future AI might disrupt since they will be in a new position to respond when it arrives.
+* **Why it's worth watching**: Distills timeless, high-conviction founder guidance from Paul Graham on staying fast, fearless, and focused during rapid AI disruption.
+
+### 🎬 Paul Graham：初创公司正处于绝佳位置
+**频道:** Y Combinator
+
+* **视频内容概述**: Y Combinator 联合创始人 Paul Graham 为在 AI 浪潮中创业的创始人送上建议，阐述为何初创公司相比大型巨头拥有得天独厚的优势。
+* **关键要点**: 将一无所有却敏捷灵活的初创公司比作“四处飞舞的小蚊子”，而非“步履蹒跚的巨象”；建议创始人依然大胆去打造自己渴望存在的产品，不必过度担忧未来 AI 会如何冲击自己，因为到那时你已经身处新的位置并能够见招拆招。
+* **为何值得观看**: 言简意赅地传递了 Paul Graham 在技术剧变期最核心的创业心法——少些畏首畏尾，大胆行动、快速响应。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=7t-cUDouVkw)**
+
+### 🎬 Cybersecurity for Back End Developers – Full Course
+**Channel:** freeCodeCamp.org
+
+* **What the video covers**: A comprehensive, hands-on backend cybersecurity course taught by Scrimba instructors Jonathan Hill and Rachel Johnson using Node.js, showing junior developers and career changers how to think like attackers to build resilient backends.
+* **Key points**: Covers STRIDE threat modeling and OWASP Top 10 bug triage; defending against XSS, SQL injection, and denial-of-service; input validation and sanitization with Zod schemas; stateful session/cookie auth, stateless bearer tokens/JWTs, and OAuth delegated auth; and designing rate limiters/throttling (fixed window, sliding window, token bucket, leaky bucket) keyed by IP, user ID, or API key.
+* **Why it's worth watching**: Pairs practical threat-modeling frameworks with Node.js coding challenges and interactive Scrimba lessons, building immediately applicable backend defense skills.
+
+### 🎬 后端开发者网络安全完整课程
+**频道:** freeCodeCamp.org
+
+* **视频内容概述**: 由 Scrimba 讲师 Jonathan Hill 与 Rachel Johnson 联合讲授的 Node.js 后端网络安全实战全套课程，面向初级开发者与转行者，教你像攻击者一样思考、像防御者一样写代码。
+* **关键要点**: 涵盖 STRIDE 威胁建模与 OWASP Top 10 漏洞分诊、防御 XSS/SQL 注入与拒绝服务攻击、用 Zod 校验与净化用户输入、基于 Session/Cookie 的有状态认证、基于 Bearer Token/JWT 的无状态认证与 OAuth 委托授权，以及基于 IP/用户 ID/API Key 的固定窗口、滑动窗口、令牌桶与漏桶限流限速设计。
+* **为何值得观看**: 将威胁建模方法论与 Node.js 动手实战结合，并配套 Scrimba 交互式课程代码，是系统夯实后端安全防线的实用免费教程。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=aFfeYlz90vw)**
