@@ -1,7 +1,7 @@
 ---
 title: "Daily Tech Digest: December 05, 2026"
 date: 2026-12-05
-description: "Today's digest: 3 Hacker News articles, 3 GitHub trending repos, 2 fast-moving projects, 3 YouTube videos, 5 Hugging Face models. 今日精选：3篇黑客新闻，3个热门项目，2个快速崛起项目，3个YouTube视频，5个Hugging Face模型。"
+description: "Today's digest: 6 Hacker News articles, 6 GitHub trending repos, 2 fast-moving projects, 6 YouTube videos, 9 Hugging Face models. 今日精选：6篇黑客新闻，6个热门项目，2个快速崛起项目，6个YouTube视频，9个Hugging Face模型。"
 categories: [Daily Digest]
 tags: [HackerNews, GitHub, YouTube, HuggingFace]
 pin: false
@@ -53,6 +53,43 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[Read Original / 阅读原文](https://spectrum.ieee.org/anthropic-ipo-security)**
 
+### Attention Costs $100k
+* The author reveals that several seemingly organic viral AI product launches on X—including TypeSafe AI (Jev), Tavus (Griffin), Tacit, and Truffle—were actually paid, coordinated campaigns organized by agency Doomers AI, whose launch packages started at $100,000 and have since doubled to $200,000.
+* Drawing on Doomers AI's published B2B creator rates ($40–$50 per 1,000 views; $250–$10,000+ per post depending on follower tier), the post explains how seeding 80–100 accounts in the first hour bypasses X Premium ad-hiding by paying creators tech buyers already follow.
+* The playbook concentrates engagement into the first 30–60 minutes to trigger X's ranking algorithm: distill one checkable claim, brief creators with distinct angles (labeled as Paid Partnerships), post a founder demo video first, drop Wave 1 quote-tweets 15 minutes later while the founder stays active in replies at 30 minutes, and follow with a second wave six hours later.
+
+### 购买注意力需要十万美元
+* 作者揭露，近期在 X 上看似靠出色演示自然爆火的多场 AI 产品发布（包括 TypeSafe AI、Tavus、Tacit 和 Truffle），实际上均由营销机构 Doomers AI 付费操盘，其单次发布起步价已从 10 万美元涨至如今的 20 万美元。
+* 结合 Doomers AI 公开的 B2B 创作者报价（每千次浏览约 40–50 美元，单条贴文按粉丝量级从 250 美元至 10,000 美元以上不等），文章指出机构通过在首小时向 80–100 个账号投放，借由科技买家已关注的账号绕过 X Premium 的广告屏蔽机制。
+* 这套打法的核心是把互动压缩在发布后的前 30–60 分钟以撬动 X 推荐算法：提炼一个可验证的卖点、为不同博主定制差异化角度（标注付费合作标签）、由创始人首发演示视频、15 分钟后第一波转发评论跟进、30 分钟时创始人高频互动回复，并在 6 小时后发动第二波传播。
+
+**[Read Original / 阅读原文](https://tornikeo.com/your-attention-costs-100k/)**
+
+### Google Play Integrity locks out alternative operating systems
+* Following the deprecation and January 2025 shutdown of SafetyNet, Google's Play Integrity API (`MEETS_DEVICE_INTEGRITY` and `MEETS_STRONG_INTEGRITY`, requiring Android 13+) relies on Google device certification, effectively locking alternative Android operating systems such as GrapheneOS and LineageOS out of apps that enforce it.
+* Documented lockouts include Volkswagen's official vehicle app dropping support for GrapheneOS and custom ROMs in 2026 alongside a Carnet API shutdown, as well as the EU Digital Identity Wallet and EU age-verification app drawing criticism for requiring Google-certified Android devices or iPhones.
+* While Google positions Play Integrity as anti-fraud and anti-tampering protection, GrapheneOS argues it enforces Google Mobile Services licensing rather than security—recommending the standard Android hardware attestation API instead, opposing Volla Systeme's vendor-managed "Unified Attestation" allow-list, and announcing a March 2026 Motorola partnership for a future GrapheneOS smartphone.
+
+### Google Play Integrity 将替代操作系统拒之门外
+* 自 SafetyNet 废弃并于 2025 年 1 月彻底关停后，Google 的 Play Integrity API（其 `MEETS_DEVICE_INTEGRITY` 与 `MEETS_STRONG_INTEGRITY` 仅支持 Android 13 及以上设备）依赖 Google 官方设备认证，导致 GrapheneOS、LineageOS 等替代 Android 系统被强制校验的应用拒之门外。
+* 文章列举了多起典型案例：2026 年大众汽车官方 App 在关闭第三方 Carnet API 的同时停止支持 GrapheneOS 等自定义 ROM；欧盟数字身份钱包和年龄验证应用也因要求 Google 认证的 Android 设备或 iPhone 而遭到用户抗议。
+* Google 称该 API 旨在防范欺诈与篡改，但 GrapheneOS 反驳称此举维护的是 Google 移动服务（GMS）商业利益而非真正安全，主张改用更强的标准 Android 硬件认证 API 并允许白名单签名密钥；同时 GrapheneOS 也反对 Volla Systeme 牵头的 Unified Attestation 方案，并于 2026 年 3 月宣布与摩托罗拉合作开发未来支持 GrapheneOS 的智能手机。
+
+**[Read Original / 阅读原文](https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems)**
+
+<!-- [Title-Only] -->
+### California to require businesses to provide customers with human support
+* *(Summary inferred from title and URL only, as full article text was not fetched.)* Tracks a California legislative bill (`b-29278` on CalMatters Digital Democracy) proposing to require businesses to provide customers with access to human customer support.
+* The title suggests lawmakers are responding to growing frustration with automated or AI-only customer service systems by mandating a path to a live human representative.
+* Specific eligibility thresholds, industry exemptions, response requirements, and current legislative status are not available from the title alone.
+
+### 加州拟立法要求企业向客户提供人工客服支持
+* *（因未获取到正文内容，本摘要仅根据标题与链接信息推断。）* 该条目指向 CalMatters Digital Democracy 追踪的一项加州法案（`b-29278`），拟要求企业为消费者提供人工客服支持。
+* 从标题来看，该立法旨在回应用户对纯自动化或 AI 客服难以转人工的普遍不满，通过法律手段保障消费者接触真人的渠道。
+* 关于法案适用的企业规模门槛、例外情形、合规细则及当前审议进度，仅凭标题无法得知，需查看原法案页面确认。
+
+**[Read Original / 阅读原文](https://calmatters.digitaldemocracy.org/bills/b-29278)**
+
 ## 🔥 GitHub Trending / GitHub 热门项目
 
 ### andrewyng/openworker - Local-First AI Coworker Desktop App & Agent Harness SDK
@@ -90,6 +127,42 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 * **为何值得关注**: 今日新增 135 颗星标，在无性能损耗的前提下把完整的 systemd 环境与嵌套容器体验带到了 Android 手机与多架构 Linux 设备上。
 
 **[View Repository / 查看仓库](https://github.com/ravindu644/Droidspaces-OSS)**
+
+### Infisical/infisical - Open-Source Platform for Secrets, Certificates, Access & AI Agents
+* **What it does**: Provides an open-source security infrastructure platform for centrally managing application secrets, X.509 certificates, keys, privileged access, and AI agent access across environments.
+* **Key features**: Includes a web dashboard, secret syncs (GitHub, Vercel, AWS, Terraform, Ansible), versioning and point-in-time recovery, automated rotation, ephemeral dynamic secrets (PostgreSQL, MySQL, RabbitMQ), expiring secret sharing, Kubernetes Operator, Infisical Agent, and honey tokens; also adds repository/local secret scanning with pre-commit hooks and full PKI certificate lifecycle management (internal/external CAs like Let's Encrypt and DigiCert, ACME/EST/SCEP enrollment, discovery, syncs, alerting, and code signing).
+* **Why it's notable**: Trending with 513 stars today under the MIT license (with 6.95M Cloudsmith downloads), it unifies secrets management, leak prevention, PKI automation, and AI agent access security in one developer-friendly platform.
+
+### Infisical/infisical - 开源密钥、证书、权限与 AI 智能体安全基础设施平台
+* **功能介绍**: 一体化的开源安全基础设施平台，用于跨环境集中管理应用密钥、X.509 证书、密钥对、特权访问及 AI 智能体访问权限。
+* **主要特点**: 提供可视化控制台、多平台密钥同步（GitHub、Vercel、AWS、Terraform、Ansible 等）、版本追踪与时间点恢复、自动轮换、按需生成动态凭据（PostgreSQL、MySQL、RabbitMQ）、阅后即焚式密钥分享、Kubernetes Operator、Infisical Agent 及蜜罐凭据；同时集成代码库/本地密钥泄露扫描（含 pre-commit 钩子）和完整 PKI 证书生命周期管理（自建/外部 CA、ACME/EST/SCEP 签发、网络发现、同步告警与代码签名）。
+* **为何值得关注**: 今日新增 513 颗星标，采用 MIT 协议且累计下载量达 695 万次，将密钥管理、泄露防护、PKI 自动化与新兴的 AI 智能体权限治理整合为开发者友好的统一平台。
+
+**[View Repository / 查看仓库](https://github.com/Infisical/infisical)**
+
+### jundot/omlx - Apple Silicon LLM Inference Server with Continuous Batching & SSD KV Caching
+* **What it does**: Runs text LLMs, vision-language models (VLMs), OCR models, embeddings, and rerankers locally on Apple Silicon Macs (M1–M5, macOS 15.0+) with continuous batching, tiered memory/SSD KV caching, and a macOS menu bar app plus CLI.
+* **Key features**: Persists KV cache across hot RAM and cold SSD tiers so past context stays reusable across requests (making local models practical for coding agents like Claude Code, OpenCode, Codex, and OpenClaw); serves an OpenAI-compatible API (`/v1`) and offline-capable multilingual `/admin` dashboard; supports optional MCP integration and native custom Metal kernels (speeding up GLM-5.2 fused DSA prefill ~30× to ~845 tok/s on M3 Ultra); and includes experimental multi-Mac distributed inference over Ring/Thunderbolt RDMA plus a Prefill Accelerator.
+* **Why it's notable**: Trending with 75 stars today under Apache 2.0, it combines one-click macOS DMG and Homebrew service ergonomics with advanced MLX serving optimizations like tiered SSD caching and multi-Mac clustering.
+
+### jundot/omlx - 面向 Apple Silicon 的连续批处理与 SSD 缓存本地 LLM 推理服务
+* **功能介绍**: 专为 Apple Silicon Mac（M1–M5、macOS 15.0+）优化的本地推理服务器，支持文本大模型、多模态视觉语言模型（VLM）、OCR、向量嵌入及重排模型，可直接通过 macOS 菜单栏应用或命令行管理。
+* **主要特点**: 采用内存（热层）与 SSD（冷层）分层持久化 KV 缓存，即使对话中途切换上下文也能复用历史缓存，大幅提升 Claude Code、OpenCode、Codex 等本地编程智能体的实用性；提供 OpenAI 兼容 API（`/v1`）和完全离线的多语言 `/admin` 管理面板；支持可选 MCP 集成与原生 Metal 自定义算子（M3 Ultra 上 GLM-5.2 融合 DSA 预填充提速约 30 倍至 845 tok/s），并提供实验性多台 Mac 分布式推理（Ring/Thunderbolt RDMA）与预填充加速器。
+* **为何值得关注**: 今日新增 75 颗星标并采用 Apache 2.0 协议，把开箱即用的桌面端体验与分层 SSD 缓存、原生 Metal 算子及多机集群等硬核 MLX 推理能力融为一体。
+
+**[View Repository / 查看仓库](https://github.com/jundot/omlx)**
+
+### unslothai/unsloth - Cross-Platform Desktop App & Toolkit to Run and Train Local AI Models
+* **What it does**: Provides a native desktop app (`Unsloth Desktop`), web UI (`Unsloth Studio`), and code library (`Unsloth Core`) to run, fine-tune, and deploy LLMs, diffusion, embedding, decision, and audio models locally across Windows, macOS, Linux, and WSL.
+* **Key features**: Supports GGUF, MLX, NVFP4, FP8, and major model families (Qwen4, Qwen3.8, GLM-5.3-Flash, Kimi K3, DeepSeek-V4/V4.1, MiniMax-H3, Gemma 4, FLUX) across NVIDIA, AMD, Intel GPUs, CPUs, and Vulkan; accelerates training 2× with 70% less VRAM across LoRA, QLoRA, full fine-tuning, RL, GRPO, and DPO; offers one-command `unsloth start` integration for Claude Code, Codex, VS Code, OpenCode, and MCP; and includes sandboxing, browser/computer use, private web search/RAG, Data Recipes, OpenAI-compatible API serving, and LAN/Cloudflare remote access.
+* **Why it's notable**: Gaining 175 stars today, Unsloth evolves from a widely used low-VRAM fine-tuning framework into an all-in-one local AI desktop suite bridging model training, inference, and agentic workflows.
+
+### unslothai/unsloth - 跨平台本地运行与训练大模型及扩散模型的桌面应用与工具链
+* **功能介绍**: 提供原生桌面应用（Unsloth Desktop）、Web 界面（Unsloth Studio）和代码库（Unsloth Core），支持在 Windows、macOS、Linux 和 WSL 上本地运行、微调并部署大语言模型、扩散模型、嵌入模型与音频模型。
+* **主要特点**: 兼容 GGUF、MLX、NVFP4、FP8 格式及 Qwen4、DeepSeek-V4.1、Gemma 4、GLM-5.3-Flash、Kimi K3、FLUX 等主流模型，支持多卡与 NVIDIA/AMD/Intel GPU、CPU 及 Vulkan 后端；微调速度提升 2 倍且显存占用减少 70%，覆盖 LoRA、QLoRA、全参数微调、RL、GRPO 与 DPO；通过 `unsloth start` 一键接入 Claude Code、Codex、VS Code 等编程智能体与 MCP，并内置命令沙盒、浏览器/桌面操作、RAG、数据集配方（Data Recipes）及 LAN/Cloudflare 远程访问。
+* **为何值得关注**: 今日新增 175 颗星标，标志着 Unsloth 从高效微调库全面升级为集本地推理、智能体联动与低显存训练于一身的跨平台桌面端工作台。
+
+**[View Repository / 查看仓库](https://github.com/unslothai/unsloth)**
 
 ## 🚀 Fast-Moving Repos / 快速崛起项目
 
@@ -179,6 +252,54 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/dlouapre/looped-transformers)**
 
+### 🤗 google/cellgemma-e4b - Lightweight Open Model for Single-Cell Perturbation Prediction
+* **What it does**: A non-conversational open model from Google DeepMind built on Gemma 4 E4B (8B total / 4.5B effective parameters via Per-Layer Embeddings) and fine-tuned to predict cellular transcriptional responses to drugs, CRISPR knockdowns, cytokines, and clinical perturbations.
+* **Key features/capabilities**: Extends the Gemma 4 tokenizer with 20K human protein-coding gene symbols (282K vocab, 16K context, hybrid sliding-window/global attention with p-RoPE); uses a two-stage pipeline where `CellGemma` predicts ranked residual differentially expressed genes (`+GENE`/`-GENE`) relative to a mean-shift baseline and lightweight dataset-specific MLP `ExpressionDecoder` modules map outputs to continuous expression and log-fold change vectors; pre-trained on single-cell RNA-seq atlases (scBaseCount, HCA, CellxGene) and fine-tuned across 10 perturbation datasets.
+* **Why it's notable**: With 12.6K+ downloads and 535 likes under Apache 2.0, a single checkpoint outperforms the mean-shift baseline across all 32 held-out generalization splits on 10 perturbation benchmarks—including unseen drugs, mechanisms of action, donors, and cell lines.
+
+### 🤗 google/cellgemma-e4b - 面向单细胞扰动预测的轻量级开源生物模型
+* **功能介绍**: Google DeepMind 基于 Gemma 4 E4B 架构（总参数 8B、采用逐层嵌入后有效参数 4.5B）打造的非对话式开源模型，专门用于结合基线基因表达与扰动条件，预测单细胞对小分子药物、CRISPR 基因敲除、细胞因子及临床刺激的转录响应。
+* **主要特点**: 在基础分词器中新增 2 万个人类蛋白质编码基因符号作为单 token（词表 282K、16K 上下文，沿用滑动窗口与全局混合注意力及 p-RoPE）；采用两阶段架构——第一阶段 `CellGemma` 预测相对均值偏移基线的残差差异表达基因排序（`+GENE`/`-GENE`），第二阶段由各数据集专用的轻量 MLP 解码器 `ExpressionDecoder` 转换为连续基因表达量与对数倍数变化（LFC）；在 scBaseCount、HCA、CellxGene 单细胞数据上预训练并在 10 个公开扰动数据集上微调。
+* **为何值得关注**: 采用 Apache 2.0 协议，已获超过 1.26 万次下载和 535 个点赞；仅凭单一主权重就在 10 项基准共 32 个泛化测试划分（涵盖未见药物、新作用机制、新供体与新细胞系）上全面超越均值偏移基线。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/google/cellgemma-e4b)**
+
+### 🤗 Qwen/Qwen4-35B-A3B-FP8 - FP8-Quantized 35B Multimodal Sparse MoE Model with 1M Context
+* **What it does**: Releases FP8-quantized post-trained weights for `Qwen4-35B-A3B`, a causal language model with a vision encoder designed for efficient long-horizon agentic workflows and creative coding across both production serving and local deployment.
+* **Key features/capabilities**: Activates 3B of 35B parameters per token across 256 MoE experts (8 routed + 1 shared), paired with a 20B n-gram embedding table (10M bigrams/trigrams at layer 2) and a 2B Multi-Token Prediction (MTP) head; interleaves Gated DeltaNet linear attention with Qwen Sparse Attention across 40 layers to support a native 1,048,576-token context window; improves token efficiency with separate Thinking and Non-thinking modes; and integrates with Transformers, vLLM, SGLang, TokenSpeed, llama.cpp, Ollama, Unsloth, and mlx-vlm.
+* **Why it's notable**: Reaching 36K+ downloads and 469 likes under Apache 2.0, it brings Qwen4's hybrid linear/sparse attention architecture and native 1M context window into an efficient FP8 release tailored for cost-effective agentic tasks.
+
+### 🤗 Qwen/Qwen4-35B-A3B-FP8 - 支持原生百万上下文的 FP8 量化 35B 多模态稀疏 MoE 模型
+* **功能介绍**: 提供后训练版 `Qwen4-35B-A3B` 的 FP8 量化权重，是一款集成视觉编码器的多模态因果语言模型，面向长周期智能体任务及前端、3D 建模、游戏开发等创意编程场景，兼顾生产级部署与本地推理。
+* **主要特点**: 总参数 35B、每 token 仅激活 3B（256 个专家中路由 8 个 + 1 个共享专家），并配备 20B n-gram 嵌入（1,000 万二元/三元组）与 2B 多 token 预测（MTP）头；40 层网络交替融合 Gated DeltaNet 线性注意力与 Qwen 稀疏注意力，大幅压缩缓存占用并实现原生 1,048,576 token（1M）上下文窗口；支持思考模式与非思考模式切换，显著降低完成任务所需 token 与交互轮次，全面兼容 vLLM、SGLang、TokenSpeed、llama.cpp、Ollama、Unsloth 与 mlx-vlm。
+* **为何值得关注**: 采用 Apache 2.0 协议，已收获超 3.6 万次下载与 469 个点赞，以极低激活参数和 FP8 精度将 Qwen4 新一代混合注意力架构推向高性价比的开源智能体应用。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)**
+
+### 🤗 google/cellgemma - Interactive Single-Cell Perturbation Studio for CellGemma
+* **What it does**: A Gradio Hugging Face Space ("CellGemma · Single-Cell Perturbation Studio") providing an interactive visual interface to test single-cell transcriptional response predictions from `google/cellgemma-e4b` and its Stage 2 `ExpressionDecoder`.
+* **Key features/capabilities**: Lets users simulate small-molecule compound perturbations on single A549 lung carcinoma control cells (via SMILES structure and µM concentration) as well as CRISPRi gene knockdowns on single K562 chronic myeloid leukemia control cells (via target human gene and STRING functional interaction networks); also runnable locally via Python/Gradio with configurable `CELLGEMMA_MODEL_ID` and optional `HF_TOKEN`.
+* **Why it's notable**: With 129 likes under Apache 2.0, it gives researchers an accessible, zero-setup browser studio to explore CellGemma's drug and CRISPR perturbation predictions firsthand.
+
+### 🤗 google/cellgemma - CellGemma 单细胞扰动预测交互式演练场
+* **功能介绍**: 基于 Gradio 搭建的官方 Hugging Face Space（CellGemma · Single-Cell Perturbation Studio），以可视化交互界面直观展示 `google/cellgemma-e4b` 搭配第二阶段 `ExpressionDecoder` 的单细胞转录响应预测能力。
+* **主要特点**: 支持两类核心实验模拟——在 A549 肺癌单细胞上输入小分子 SMILES 结构与微摩尔浓度预测药物扰动响应，以及在 K562 慢性粒细胞白血病单细胞上结合 STRING 功能互作网络模拟 CRISPRi 基因敲低效应；支持通过 `CELLGEMMA_MODEL_ID` 与 `HF_TOKEN` 配置并在本地直接运行。
+* **为何值得关注**: 采用 Apache 2.0 协议并已获 129 个点赞，让生物信息与 AI 研究者无需搭建环境即可在浏览器中直接体验 CellGemma 的药物与基因扰动预测效果。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/google/cellgemma)**
+
+### 🤗 rdata92/LTX-2.3-10Eros - Interactive Gradio Space for LTX 2.3 Image-to-Video with Native Audio
+* **What it does**: A pinned Gradio Hugging Face Space ("LTX 2.3 10Eros Image-to-Video") offering an improved LTX 2.3 image-to-video generation demo with 10Eros enhancements and native audio support (based on Space card metadata).
+* **Key features/capabilities**: Built with Gradio 6.24.0 on Python 3.12 (`app.py`), combining image-to-video generation based on LTX 2.3 and 10Eros with native audio output in a hosted web interface.
+* **Why it's notable**: With 355 likes on Hugging Face Spaces, it is a popular community showcase for trying out LTX 2.3 image-to-video generation paired with synchronized native audio.
+
+### 🤗 rdata92/LTX-2.3-10Eros - 支持原生音频的 LTX 2.3 10Eros 图生视频交互演示
+* **功能介绍**: 托管于 Hugging Face Spaces 的 Gradio 演示应用（LTX 2.3 10Eros Image-to-Video），提供基于 LTX 2.3 与 10Eros 改进的图生视频及原生音频生成体验（基于 Space 元数据整理）。
+* **主要特点**: 使用 Python 3.12 与 Gradio 6.24.0 构建，将 LTX 2.3 10Eros 图生视频能力与原生音频合成整合到开箱即用的网页交互界面中。
+* **为何值得关注**: 在 Hugging Face Spaces 上已获 355 个点赞，是近期社区体验图生视频与原生音画同步生成的热门在线演示之一。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/rdata92/LTX-2.3-10Eros)**
+
 ## 🎬 YouTube Tech Videos / YouTube 技术视频
 
 ### 🎬 Building Rockets to Industrialize Space
@@ -228,3 +349,51 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 * **为何值得观看**: Dwarkesh Patel 擅长围绕 AI 战略与长期影响进行深度对话，适合关注前沿技术格局与行业走向的读者观看。
 
 **[Watch Video / 观看视频](https://www.youtube.com/watch?v=ESTdF_XFAYM)**
+
+### 🎬 I tried Amazon's new open-weight model... can it beat China?
+**Channel:** Fireship
+
+* **What the video covers**: A fast-paced breakdown and hands-on test of Amazon's newly announced **Ergo** (unveiled at AWS re:Invent by Peter DeSantis), a 1.1-trillion-parameter open-weight coding model pitched as a trusted US enterprise alternative to Chinese open-weight models like Moonshot's Kimi.
+* **Key points**: Ergo is a text-only 1.1T MoE model with a 1M-token context window (626 GB weights) running at 400+ tok/s on AWS Trainium 3 chips ($1/M input, $3/M output on Bedrock), licensed for commercial products while requiring written Amazon permission for API resellers above $20M/year; Amazon touted an internal "FMR bench" where Ergo beat Kimi K3.1 Pro (65 vs. 59, behind Opus 5.5's 85), whereas Kimi won 8 of 9 public benchmarks; and in Fireship's interactive 3D Three.js horse test via OpenRouter and Codex, Ergo produced a boneless sphere-and-hinge contraption scoring 0.4 (dead last on Thoroughbench) despite using Python to convert headless Chrome screenshots to ASCII art to inspect its output.
+* **Why it's worth watching**: Pairs sharp humor with a candid look at both AWS's enterprise strategy ("preventing context exhaust" and keeping workloads on AWS hardware) and how Ergo holds up in real-world coding tests.
+
+### 🎬 我试用了亚马逊全新开源权重模型……它能打败中国模型吗？
+**频道:** Fireship
+
+* **视频内容概述**: Fireship 深度拆解并实测了亚马逊在 AWS re:Invent 上由 Peter DeSantis 发布的 1.1 万亿参数开源权重编程模型 **Ergo**，评估其能否成为替代 Moonshot Kimi 等中国开源模型的美国企业级方案。
+* **关键要点**: Ergo 为纯文本 1.1T MoE 模型，支持百万 token 上下文（权重达 626 GB），在 AWS 自研 Trainium 3 芯片上可达 400+ tokens/s（Bedrock 定价输入 $1/M、输出 $3/M），许可协议允许商业产品微调集成，但年收入超 2,000 万美元的 API 托管服务商需获亚马逊书面授权；基准测试方面，亚马逊主打自研未公开的 FMR 基准（Ergo 65 分胜过 Kimi K3.1 Pro 的 59 分，但落后于 Opus 5.5 的 85 分），而公开基准中 Kimi 赢下 9 项里的 8 项；在 Fireship 用 Three.js 制作交互式 3D 马的实测中，Ergo 虽尝试用 Python 把无头浏览器截图转成 ASCII 字符自检，但最终只拼出无骨骼的拉伸球体，在 Thoroughbench 中仅得 0.4 分垫底。
+* **为何值得观看**: 既犀利剖析了亚马逊开放权重以留住企业客户、防止“上下文外泄”的商业算盘，也用直观的编程实测呈现了模型宣传与实际表现的落差。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=jB7dhzsucMs)**
+
+### 🎬 Build iOS & Android Apps Using Parallel AI Agents
+**Channel:** freeCodeCamp.org
+
+* **What the video covers**: A hands-on tutorial from `@codesistency` on freeCodeCamp demonstrating how to build, test, and package a cross-platform iOS and Android travel planner app from scratch using Claude Code, React Native, Expo, browser-based cloud simulators, and Expo's QA Swarm (summary based on video description and chapters, as no transcript was available).
+* **Key points**: Walks through VS Code prerequisites, planning the app with Claude Code, initializing an Expo project with skills, configuring EAS to launch cloud-hosted iOS simulators and Android emulators directly in the browser, building the UI and core app features, configuring GitHub and environment variables, running parallel AI testing agents via Expo QA Swarm, and generating a landing page plus legal policies.
+* **Why it's worth watching**: Offers an end-to-end practical workflow for mobile developers combining agentic coding with cloud simulators and automated parallel AI QA testing.
+
+### 🎬 使用并行 AI 智能体构建 iOS 与 Android 应用
+**频道:** freeCodeCamp.org
+
+* **视频内容概述**: freeCodeCamp 联合 `@codesistency` 推出的实战教程，演示如何结合 Claude Code、React Native、Expo、浏览器云端模拟器及 Expo QA Swarm，从零开发、测试并打包一款跨平台 iOS 与 Android 旅行规划应用（因未获取到字幕文本，本摘要仅基于视频简介与章节整理）。
+* **关键要点**: 涵盖 VS Code 环境准备、使用 Claude Code 规划应用架构、初始化 Expo 项目与安装 Skills、配置 EAS 并在浏览器中直接运行云端 iOS 模拟器与 Android 模拟器、构建界面与核心功能、配置 GitHub 与环境变量、利用 Expo QA Swarm 启动并行 AI 智能体自动测试，以及生成落地页与法律条款。
+* **为何值得观看**: 为移动开发者提供了一套将 AI 编程助手、云端真机/模拟器调试与多智能体并行自动化测试串联起来的完整工作流参考。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=DGDjlGCrHB0)**
+
+### 🎬 Inside The Startup Connecting Bluetooth To Space
+**Channel:** Y Combinator
+
+* **What the video covers**: A *Built to a Billion* interview with Hubble Network (YC W22) co-founders Alex Haro and Ben Wild on how they turned an off-the-shelf 25-cent Bluetooth chip into a direct-to-satellite IoT network valued at $1.6 billion (summary based on video description and chapters, as no transcript was available).
+* **Key points**: Details how Hubble enables standard Bluetooth chips to talk to satellites hundreds of kilometers away using roughly 90% less power than LTE at around one-tenth the hardware cost; traces the founders' path from Life360 and Amazon through proving 500 km range with drones and weather balloons, building and launching satellites from scratch, achieving the first Bluetooth connection from orbit, scaling from $10M revenue to a $1.6B company, and aiming to connect 10 billion devices from shipping containers to wildlife trackers.
+* **Why it's worth watching**: A compelling deep-tech startup story illustrating how novel RF engineering can unlock global satellite connectivity for ultra-cheap, low-power Bluetooth hardware.
+
+### 🎬 走进把蓝牙连上太空的独角兽创业公司
+**频道:** Y Combinator
+
+* **视频内容概述**: Y Combinator《Built to a Billion》栏目专访 Hubble Network（YC W22）联合创始人 Alex Haro 与 Ben Wild，讲述团队如何让一颗仅 25 美分的普通蓝牙芯片直连数百公里外的轨道卫星，并将公司做到 16 亿美元估值（因未获取到字幕文本，本摘要仅基于视频简介与章节整理）。
+* **关键要点**: 介绍 Hubble 如何以比 LTE 低约 90% 的功耗和约十分之一的硬件成本实现蓝牙直连卫星；回顾两位创始人从 Life360 和亚马逊出发，用无人机与气象气球验证 500 公里通信距离、白手起家研制并发射首批卫星、首次完成太空蓝牙连接，进而从千万美元营收成长为 16 亿美元公司并迈向连接百亿台设备（涵盖集装箱、油罐到野生动物追踪器）的全过程。
+* **为何值得观看**: 展现了硬科技团队打破“蓝牙只能近场通信”行业定式的工程突破与商业化路径，对关注物联网与航天创业的读者极具启发。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=O2NZbIlHUB4)**
