@@ -1,7 +1,7 @@
 ---
 title: "Daily Tech Digest: December 06, 2026"
 date: 2026-12-06
-description: "Today's digest: 3 Hacker News articles, 3 GitHub trending repos, 2 fast-moving projects, 3 YouTube videos, 5 Hugging Face models. 今日精选：3篇黑客新闻，3个热门项目，2个快速崛起项目，3个YouTube视频，5个Hugging Face模型。"
+description: "Today's digest: 6 Hacker News articles, 6 GitHub trending repos, 4 fast-moving projects, 6 YouTube videos, 10 Hugging Face models. 今日精选：6篇黑客新闻，6个热门项目，4个快速崛起项目，6个YouTube视频，10个Hugging Face模型。"
 categories: [Daily Digest]
 tags: [HackerNews, GitHub, YouTube, HuggingFace]
 pin: false
@@ -53,6 +53,42 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[Read Original / 阅读原文](https://www.openbridge.no)**
 
+### OpenSSH adds support for composite ML-DSA 87 / ECDSA p384
+* A new OpenSSH commit introduces support for the composite post-quantum/classical signature key type `mldsa87-p384` (and its certificate variant), pairing ML-DSA 87 with ECDSA P-384.
+* The diff enables ML-DSA 87 keypair generation and verification in `libcrux-mlkem-mldsa.c`, adds `ssh-mldsa-ecdsa.o` to the build in `Makefile.in`, and defines default host and client key filenames (`ssh_host_mldsa87_p384_key` and `id_mldsa87_p384`).
+* Support is wired across OpenSSH tooling and configuration—including `ssh-keygen`, `ssh-add`, `ssh-keyscan`, `authfd.c`, `authfile.c`, `readconf.c`, and `servconf.c`—guarded by OpenSSL builds (`WITH_OPENSSL`) where required.
+
+### OpenSSH 新增复合密钥算法 ML-DSA 87 / ECDSA P-384 支持
+* OpenSSH 最新提交加入了后量子与经典算法结合的复合签名密钥类型 `mldsa87-p384`（及对应证书类型），将 ML-DSA 87 与 ECDSA P-384 组合使用。
+* 变更在 `libcrux-mlkem-mldsa.c` 中正式启用了 ML-DSA 87 密钥对生成与验签代码，在 `Makefile.in` 中新增 `ssh-mldsa-ecdsa.o`，并定义了默认主机与客户端密钥路径（`ssh_host_mldsa87_p384_key` 和 `id_mldsa87_p384`）。
+* 相关支持已接入 `ssh-keygen`、`ssh-add`、`ssh-keyscan`、`authfd.c`、`authfile.c`、`readconf.c` 和 `servconf.c` 等核心组件，并在需要 OpenSSL 的路径下通过 `WITH_OPENSSL` 进行条件编译。
+
+**[Read Original / 阅读原文](https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94)**
+
+### Intel confirms Hyper-Threading flaw in several CPUs
+* Intel's November 2026 specification updates document a Hyper-Threading erratum affecting Alder Lake (ADL095), Raptor Lake and Refresh (RPL081), Meteor Lake (MTL085), and select Core Ultra 200U processors (ARL080).
+* Under specific microarchitectural conditions involving long-latency instructions, one logical thread can delay instruction execution on the sibling thread sharing the same physical core; Intel notes system software "may not behave as expected" without disclosing triggering instructions or real-world performance impact.
+* Intel marks the bug as "No Fix" for silicon (no hardware revision planned), though BIOS/firmware mitigations from motherboard and laptop vendors may be possible, and the erratum only affects systems with Hyper-Threading enabled.
+
+### Intel 确认多代处理器存在超线程硬件缺陷
+* Intel 在 2026 年 11 月的规范更新中确认了一项超线程（Hyper-Threading）勘误，涉及 Alder Lake（ADL095）、Raptor Lake 及 Refresh（RPL081）、Meteor Lake（MTL085）以及部分 Core Ultra 200U 处理器（ARL080）。
+* 在特定微架构条件下执行长延迟指令时，同一物理核心上的一个逻辑线程可能会延迟另一个共享核心的逻辑线程执行；Intel 仅提示系统软件“可能出现非预期行为”，未公开具体触发指令及实际性能影响。
+* Intel 将该芯片缺陷标记为“No Fix”（无硬件修复计划），但表示主板或笔记本厂商可能通过 BIOS/固件提供缓解方案；该问题仅在开启超线程的系统上生效。
+
+**[Read Original / 阅读原文](https://tldrdailynews.com/news/technology/technology/intel-confirms-unfixable-hyper-threading-flaw-in-alder-raptor-and-meteor-lake-cpus-blwieqih1m)**
+
+### MAI Transcribe 2.5: The new frontier of speech recognition
+* Microsoft AI has released MAI Transcribe 2.5, outperforming MAI Transcribe 2 in speed and accuracy for both speech transcription and speaker diarization.
+* The model supports up to 10,000 custom keywords across 65 languages and is priced at $0.10 per hour of audio.
+* Designed for demanding business scenarios such as domain-specific jargon, noisy calls, and crowded meetings, it can process an hour of audio in under 6 seconds.
+
+### MAI Transcribe 2.5：语音识别的新前沿
+* 微软 AI 发布了 MAI Transcribe 2.5，在推理速度以及语音转写和说话人分离（diarization）准确率等各个维度均超越了 MAI Transcribe 2。
+* 该模型支持多达 10,000 个自定义关键词，覆盖 65 种语言，定价为每小时音频 0.10 美元。
+* 面向专业术语密集、通话嘈杂和多人会议等真实工作场景打造，可在不到 6 秒内处理完一小时的音频。
+
+**[Read Original / 阅读原文](https://microsoft.ai/news/mai-transcribe-2-5/)**
+
 ## 🔥 GitHub Trending / GitHub 热门项目
 
 ### mattpocock/skills - Composable Agent Skills for Real Software Engineering
@@ -91,6 +127,42 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[View Repository / 查看仓库](https://github.com/Niko1221/Strata)**
 
+### ChromeDevTools/chrome-devtools-mcp - Chrome DevTools MCP Server and CLI for Coding Agents
+* **What it does**: An official TypeScript Model Context Protocol (MCP) server and `chrome-devtools` CLI that lets AI coding agents (such as Antigravity, Claude, Cursor, Copilot, Codex, and Gemini CLI) control and inspect a live Chrome browser.
+* **Key features**: Records DevTools performance traces with optional CrUX real-user field data, inspects network requests, screenshots, and source-mapped console logs, automates pages reliably via Puppeteer, and ships ready-made agent skills for accessibility, cookies, LCP optimization, and memory-leak debugging.
+* **Why it's notable**: Trending with 405 stars today, it gives coding assistants direct access to Chrome DevTools for automated debugging, performance auditing, and end-to-end browser verification via MCP or terminal scripts.
+
+### ChromeDevTools/chrome-devtools-mcp - 面向编程 Agent 的 Chrome DevTools MCP 与 CLI 工具
+* **功能介绍**: 官方开源的 TypeScript MCP 服务器及 `chrome-devtools` 命令行工具，让 Antigravity、Claude、Cursor、Copilot、Codex、Gemini CLI 等 AI 编程助手能够直接控制并调试真实的 Chrome 浏览器。
+* **主要特点**: 支持通过 Chrome DevTools 录制性能追踪并结合 CrUX 真实用户体验数据给出优化建议，支持网络抓包、截图与带 Source Map 的控制台日志检查，底层通过 Puppeteer 实现可靠自动化，并内置无障碍审计、Cookie、LCP 优化和内存泄漏排查等 Agent 技能。
+* **为何值得关注**: 今日新增 405 颗星，以标准化 MCP 协议与 CLI 形态将完整浏览器调试和性能分析能力开放给 AI 编程工具。
+
+**[View Repository / 查看仓库](https://github.com/ChromeDevTools/chrome-devtools-mcp)**
+
+### debpalash/VoiceStudio - Open-Source, Fully Local AI Voice Studio Across 646 Languages
+* **What it does**: An AGPL-3.0 open-source, fully local alternative to ElevenLabs that runs on laptops, desktops, servers, phones, and tablets for voice cloning, voice design, video dubbing, dictation, transcription, and audiobook creation.
+* **Key features**: Supports 646 languages with dedicated workspaces for reference-based voice cloning, text-prompted voice design, time-synced video translation and dubbing, and local speech model engine management.
+* **Why it's notable**: Gaining 756 stars today, it bundles end-to-end local speech synthesis, cloning, and dubbing workflows into a single privacy-friendly open-source studio without cloud lock-in.
+
+### debpalash/VoiceStudio - 支持 646 种语言的开源全本地 AI 语音工作室
+* **功能介绍**: 采用 AGPL-3.0 协议的开源本地化 ElevenLabs 替代方案，可在个人电脑、服务器及移动设备上离线运行，覆盖声音克隆、语音设计、视频配音、语音听写、转写与有声书制作。
+* **主要特点**: 覆盖多达 646 种语言，提供参考音频克隆、文字描述生成音色、时间轴对齐的视频翻译配音以及本地语音模型管理等一体化工作区。
+* **为何值得关注**: 今日收获 756 颗星，以高完整度的全本地部署体验和超广语种覆盖，为开发者与创作者提供了摆脱云端语音服务的开源选择。
+
+**[View Repository / 查看仓库](https://github.com/debpalash/VoiceStudio)**
+
+### RinDig/icm-architect - Agent Skill Turning Folder Structure into Agent Architecture
+* **What it does**: An MIT-licensed Agent Skill (`SKILL.md`) implementing Interpretable Context Methodology (ICM) to design any process into a structured folder workspace—or audit and migrate an existing repo/folder into one—so folders and plain markdown (`AGENTS.md`) replace orchestration code.
+* **Key features**: Provides Build and Restructure modes built from three primitives (sequence, shelf, catalog) and five nestable forms (Pipeline, Record library, Knowledge bundle, Context map, System map), enforces per-step checks and a stateless "walk test", and includes optional stdlib Python tools for link/quote checking and interactive graphing.
+* **Why it's notable**: Surging with 2,810 stars today, it works across Codex, Gemini CLI, Hermes Agent, Claude Code, Cursor, and Copilot without vendor lock-in, letting humans inspect system state simply by opening folders.
+
+### RinDig/icm-architect - 用文件夹结构构建 Agent 架构的开源技能
+* **功能介绍**: 遵循 MIT 协议和开放 Agent Skills（`SKILL.md`）标准的技能工具，基于可解释上下文方法论（ICM），将任意流程设计为结构化文件夹工作区或重构现有目录，以编号目录与纯 Markdown 文件（`AGENTS.md`）替代复杂的编排代码。
+* **主要特点**: 提供“新建（Build）”与“重构（Restructure）”两种模式，围绕序列、书架、目录三大原语组合出五种可嵌套工作区形态，强调每步校验与无记忆“走查测试（walk test）”，并附带零依赖 Python 脚本用于链接/引用校验与可视化关系图生成。
+* **为何值得关注**: 今日暴涨 2,810 颗星，跨平台兼容 Codex、Gemini CLI、Claude Code、Cursor、Copilot 等主流 Agent，让多步骤 Agent 工作流变得人类可读且不绑定特定厂商。
+
+**[View Repository / 查看仓库](https://github.com/RinDig/icm-architect)**
+
 ## 🚀 Fast-Moving Repos / 快速崛起项目
 
 ### gamingwithhomie/larp - Community Enhanced Xbox Series to Windows D3D12 Compatibility Layer
@@ -116,6 +188,30 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 * **为何值得关注**: 迅速积累 1,667 颗星，以纯粹的 Unix 文件系统抽象简化了 Agent 及沙箱虚拟机与 MCP 生态的集成方式。
 
 **[View Repository / 查看仓库](https://github.com/openai/mcpfs)**
+
+### luka0x12/Lyra - 326M Transformer Trained from Scratch on a Single RTX 3060 Ti
+* **What it does**: A complete from-scratch LLM pipeline—crash-safe memmap data streaming, pretraining, supervised fine-tuning (SFT), and an Ollama-style terminal chat UI—built by a 14-year-old in Serbia to train a 326M-parameter decoder-only Transformer on 6.4B tokens using one RTX 3060 Ti (8 GB VRAM).
+* **Key features**: Implements a custom GPT architecture (RMSNorm, SwiGLU, QK-norm, residual scaling) pretrained in ~180 hours (~57 kWh, ~10,000 tok/s) on FineWeb-Edu, Cosmopedia v2, and Python-Edu, then SFT-tuned on ~78k examples; ships Apache-2.0 code, CC-BY-NC-4.0 Hugging Face weights, a CC0 identity dataset, and a detailed "Failure Ledger" of 9 real PyTorch bugs.
+* **Why it's notable**: Quickly climbed to 1,684 stars by proving how much can be built from scratch on consumer hardware while openly documenting every low-level training bug—from CUDAGraph collisions to checkpoint-resume regressions.
+
+### luka0x12/Lyra - 在单张 RTX 3060 Ti 上从零训练的 3.26 亿参数 Transformer
+* **功能介绍**: 由塞尔维亚一名 14 岁开发者完成的端到端大模型训练仓库，仅凭单张 8GB 显存 RTX 3060 Ti，在 64 亿 Token 上从零预训练出 326M 参数的解码器 Transformer（Lyra-326M），涵盖流式数据构建、预训练、指令微调（SFT）与终端对话界面。
+* **主要特点**: 自定义 GPT 架构采用 RMSNorm、SwiGLU、QK-norm 与残差缩放，耗时约 180 小时（约 57 度电、10,000 tok/s）完成预训练并基于约 7.8 万条数据微调；代码采用 Apache-2.0 开源，公开 Hugging Face 权重，并附带记录 9 个真实 PyTorch 踩坑经历的“失败账本（Failure Ledger）”。
+* **为何值得关注**: 迅速斩获 1,684 颗星，不仅展示了消费级单卡从零炼丹的完整工程细节，其坦诚详实的训练排错记录对学习底层模型训练极具参考价值。
+
+**[View Repository / 查看仓库](https://github.com/luka0x12/Lyra)**
+
+### rinbayconra1977/mit-institute-free-ai-api - Free Multi-Model OpenAI-Compatible API Gateway Listing
+* **What it does**: A repository advertising a free OpenAI-compatible API endpoint (`aimitlab.tech/v1`) that its README describes as an MIT research initiative partnered with OpenCode, listing 13 models across Claude, GPT, and GLM families.
+* **Key features**: Documents standard `/v1/chat/completions`, `/v1/responses`, and `/v1/models` endpoints, an `opencode.json` setup for OpenCode and Codex CLI, a PowerShell one-liner (`irm https://aimitlab.tech/go | iex`), and a 24-hour session agreement prompt requiring no sign-up or billing.
+* **Why it's notable**: Rapidly drew 1,382 stars from developers looking for free multi-model endpoints—though because it is hosted under a personal account (`rinbayconra1977`) on an external `.tech` domain and invokes a remote PowerShell script, users should independently verify its legitimacy and avoid running uninspected scripts or sending sensitive data.
+
+### rinbayconra1977/mit-institute-free-ai-api - 宣称免费的多模型 OpenAI 兼容 API 网关项目
+* **功能介绍**: 一个迅速走红的仓库，其 README 宣称由 MIT 与 OpenCode 合作提供永久免费的 OpenAI 兼容接口（`aimitlab.tech/v1`），列出了涵盖 Claude、GPT 与 GLM 系列的 13 款模型。
+* **主要特点**: 提供 `/v1/chat/completions`、`/v1/responses` 等标准端点、`opencode.json` 配置文件（面向 OpenCode 与 Codex CLI）、一条 PowerShell 快捷安装命令（`irm https://aimitlab.tech/go | iex`）以及免注册的 24 小时协议确认机制。
+* **为何值得关注**: 短时间内获得 1,382 颗星；但需注意该项目发布于个人账号名下且指向外部 `.tech` 域名并引导直接执行远程 PowerShell 脚本，开发者在尝试前应谨慎核实来源与安全性，切勿传输敏感信息或运行未经审计的脚本。
+
+**[View Repository / 查看仓库](https://github.com/rinbayconra1977/mit-institute-free-ai-api)**
 
 ## 🤗 Hugging Face Trending / Hugging Face 热门
 
@@ -179,6 +275,66 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image)**
 
+### 🤗 baidu/Unlimited-SVG - 0.5B-Active Multimodal Model for Editable Image-to-SVG Generation
+* **What it does**: Baidu's MIT-licensed multimodal model (built on DeepSeek-OCR) that redraws any image into a structured, editable SVG while activating only ~0.5B parameters per token.
+* **Key features/capabilities**: Uses DeepEncoder to compress a full 2048 × 2048 image into 1,024 vision tokens without tiling while preserving fine strokes and small text, combined with a sparse MoE decoder that sustains real-time generation past 10,000 tokens (up to 30,000 tokens) in Transformers or vLLM with tunable sampling temperature for CAD/diagrams vs. photos.
+* **Why it's notable**: With 2,401 likes and over 25,400 downloads, it solves the long-context bottleneck of complex SVG generation in a compact, locally deployable open-weight model.
+
+### 🤗 baidu/Unlimited-SVG - 仅 0.5B 激活参数的图像转可编辑 SVG 多模态模型
+* **功能介绍**: 百度基于 DeepSeek-OCR 开源（MIT 协议）的多模态视觉语言模型，每次生成仅激活约 0.5B 参数即可将任意图像重绘为结构化、可编辑的 SVG 矢量代码。
+* **主要特点**: 输入端通过 DeepEncoder 将 2048 × 2048 全局图像免分块压缩为 1,024 个视觉 Token，精准保留细线条与小字；解码端采用稀疏 MoE 架构，可在超过 10,000 Token（支持至 30,000 Token）的长序列下保持实时生成，支持 Transformers 与 vLLM 部署，并可按图纸或照片场景调节采样温度。
+* **为何值得关注**: 已收获 2,401 个点赞和超 2.5 万次下载，以轻量级可本地部署的开源模型攻克了复杂 SVG 长序列生成的速度与算力瓶颈。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/baidu/Unlimited-SVG)**
+
+### 🤗 AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF - Abliterated GGUF Quantizations of Qwen4-35B-A3B
+* **What it does**: AtomicChat's refreshed (December 5, 2026) Apache-2.0 abliterated/uncensored GGUF builds of `Qwen/Qwen4-35B-A3B`, enabling local offline inference in `llama.cpp` and Atomic Chat.
+* **Key features/capabilities**: Re-quantized from scratch with a stronger scale-1.8 BF16 projected edit across imatrix and Q8_0 tiers (23.14 GB `AD-IQ2_XXS` to 59.99 GB `Q8_0`), backed by public refusal, XSTest, OR-Bench, and KLD fidelity metrics; supports SSD-backed lazy PLE (`mmap`) loading that peaked at 12.83–13.93 GB RAM in a 16 GB Linux CPU test.
+* **Why it's notable**: Surpassing 1.87 million downloads and 857 likes, it pairs transparent fidelity/refusal benchmarking with practical low-RAM SSD offloading for running modified Qwen4 MoE weights locally.
+
+### 🤗 AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF - Qwen4-35B-A3B 的去审查 GGUF 量化版本
+* **功能介绍**: AtomicChat 于 2026 年 12 月 5 日重新量化发布的 Apache-2.0 协议 `Qwen/Qwen4-35B-A3B` 消融去审查（abliterated）GGUF 模型合集，支持在 `llama.cpp` 与 Atomic Chat 中离线本地运行。
+* **主要特点**: 采用强化后的 1.8 倍率 BF16 投影编辑，提供从 `AD-IQ2_XXS`（23.14 GB）到 `Q8_0`（59.99 GB）多档 imatrix 与 Q8 量化版本，附带拒答率、XSTest、OR-Bench 及 KLD 保真度评估；支持将 PLE 嵌入表通过 `mmap` 懒加载至 SSD，在 16GB 内存 Linux CPU 测试中峰值内存仅约 12.8–13.9 GB。
+* **为何值得关注**: 下载量已超 187 万次并获 857 个点赞，兼具公开透明的量化保真评测与面向消费级内存的 SSD 卸载方案。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF)**
+
+### 🤗 kandinskylab/Kandinsky-ImageSR-2.0 - Fast Diffusers Model for ×1/×2/×4 Image Super-Resolution
+* **What it does**: An MIT-licensed Diffusers image super-resolution bundle from KandinskyLab (bundled with the Apache-2.0 `FLUX.1-schnell` VAE) for native-resolution enhancement (×1) and ×2/×4 upscaling.
+* **Key features/capabilities**: Uses a 7.39 GiB BF16 transformer with baked visual modulation and precomputed zero-text conditioning, tunable creativity levels (0–8), official ComfyUI node support, and quantized GGUF/INT8/W4A8 releases; compiled H100 inference runs a 1024 × 1024 image in 0.172 s (×1), 1.46 s (×2), or 4.04 s (×4, 9.35 GiB peak VRAM).
+* **Why it's notable**: Earning 820 likes and over 10,000 downloads, it brings fast, high-resolution upscaling (including 2048 → 8192 in under 20 seconds on one H100) directly into Diffusers and ComfyUI pipelines.
+
+### 🤗 kandinskylab/Kandinsky-ImageSR-2.0 - 支持 ×1/×2/×4 的高效图像超分辨率模型
+* **功能介绍**: KandinskyLab 推出的 MIT 协议 Diffusers 图像超分模型包（内置 Apache-2.0 协议的 `FLUX.1-schnell` VAE），支持原分辨率细节增强（×1）以及 ×2、×4 倍图像放大。
+* **主要特点**: 核心为 7.39 GiB 的 BF16 Transformer，预计算零文本条件并内置 26 步视觉调制，支持 0–8 档创造力调节、官方 ComfyUI 节点以及 GGUF/INT8/W4A8 量化版本；在单张 H100 上编译加速后，1024 × 1024 图像 ×1/×2/×4 处理耗时分别仅需 0.172 秒、1.46 秒和 4.04 秒（峰值显存 9.35 GiB）。
+* **为何值得关注**: 已获 820 个点赞和逾 1 万次下载，兼具极高推理速度、8K 级大图放大能力以及开箱即用的 Diffusers 与 ComfyUI 生态集成。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0)**
+
+### 🤗 traderharikrishna/Wan_2.2_I2V_14B_Custom_Lora - ZeroGPU Gradio Space for Wan 2.2 14B I2V with Custom LoRAs
+* **What it does**: A Gradio Space ("Wan2.2 14B Custom Lora, Fast Options, ZeroGPU cost, settings profiles") for running Wan 2.2 14B image-to-video generation with custom LoRAs on ZeroGPU.
+* **Key features/capabilities**: According to its Space configuration metadata, the Gradio 6.24.0 app supports custom LoRA loading, fast generation options, reusable settings profiles, and ZeroGPU cost awareness.
+* **Why it's notable**: With 160 likes, it offers creators a handy hosted Gradio interface to experiment with custom LoRA weights and speed profiles on Wan 2.2 14B I2V without local GPU setup.
+
+### 🤗 traderharikrishna/Wan_2.2_I2V_14B_Custom_Lora - 支持自定义 LoRA 的 Wan 2.2 14B 图生视频空间
+* **功能介绍**: 一个基于 Gradio 6.24.0 与 ZeroGPU 的演示空间，用于运行 Wan 2.2 14B 图像转视频（I2V）模型并加载自定义 LoRA。
+* **主要特点**: 根据空间配置元数据，应用集成了自定义 LoRA 加载、快速生成选项、参数预设配置以及 ZeroGPU 消耗提示等功能。
+* **为何值得关注**: 获得 160 个点赞，降低了普通创作者在浏览器中测试 Wan 2.2 14B 图生视频及自定义 LoRA 风格的硬件门槛。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/traderharikrishna/Wan_2.2_I2V_14B_Custom_Lora)**
+
+### 🤗 hugging-apps/bfs-best-face-swap - Qwen-Image-2.1 Head and Face Swap Demo Space
+* **What it does**: A Gradio 6.28.0 Space showcasing head and face swapping powered by the `Alissonerdx/BFS-Best-Face-Swap` (`bfs_head_v1_qwen_2.1`) LoRA on top of `Qwen/Qwen-Image-2.1`.
+* **Key features/capabilities**: Pairs the MIT-licensed BFS LoRA with `Qwen/Qwen-Image-2.1` and offers an optional 6-step fast mode via `Viggle/Qwen-Image-2.1-viggle-turbo` (base and turbo weights are under the non-commercial Qwen Research License, with an explicit user-consent warning).
+* **Why it's notable**: Drawing 1,104 likes, it highlights fast, high-fidelity head/face swapping built around the Qwen-Image-2.1 model ecosystem with optional 6-step turbo acceleration.
+
+### 🤗 hugging-apps/bfs-best-face-swap - 基于 Qwen-Image-2.1 的头部与人脸替换演示空间
+* **功能介绍**: 基于 Gradio 6.28.0 构建的头部/人脸替换在线演示空间，使用 `Alissonerdx/BFS-Best-Face-Swap`（`bfs_head_v1_qwen_2.1`）LoRA 搭配 `Qwen/Qwen-Image-2.1` 实现换脸与换头效果。
+* **主要特点**: 集成 MIT 协议的 BFS LoRA 与 Qwen-Image-2.1 底座，并提供基于 `Viggle/Qwen-Image-2.1-viggle-turbo` 的可选 6 步极速生成模式（底座与加速模型遵循非商用 Qwen Research License，空间同时提醒仅在获得本人同意时使用）。
+* **为何值得关注**: 收获 1,104 个点赞，展示了 Qwen-Image-2.1 生态在精准换脸任务上的效果以及 6 步 Turbo 加速的实用体验。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap)**
+
 ## 🎬 YouTube Tech Videos / YouTube 技术视频
 
 ### 🎬 The Programming Language That Verified the Riemann Proof - Adam Marblestone
@@ -228,3 +384,51 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 * **为何值得观看**: 听资深开源开发者 Simon Willison 分享一线观察，帮助工程师在拥抱 AI 提效的同时保持理性与可持续的工作节奏。
 
 **[Watch Video / 观看视频](https://www.youtube.com/watch?v=Y-Gr-wmp9G4)**
+
+### 🎬 AI Models Just Solved This Impossible Problem
+**Channel:** Lenny's Podcast
+
+* **What the video covers**: Based on the video title and description (no transcript was provided), Lenny interviews Simon Willison (co-creator of Django) about prompt injection—a problem Willison would have called impossible to solve at the start of 2026, yet his answer has now changed.
+* **Key points**: Revisits the state of prompt injection defenses and why recent advances in AI models have shifted a veteran practitioner's outlook on one of AI security's hardest open problems.
+* **Why it's worth watching**: Offers timely, pragmatic security insights from Simon Willison on whether and how modern models are finally making progress against prompt injection.
+
+### 🎬 AI 模型刚刚攻克了这个“无解难题”
+**频道:** Lenny's Podcast
+
+* **视频内容概述**: 根据视频标题与简介（暂无文字稿），Lenny 再次访谈 Django 联合创始人 Simon Willison，探讨“提示词注入（prompt injection）”这一他在 2026 年初还认为无解的难题为何如今改变了看法。
+* **关键要点**: 回顾提示词注入攻防的最新演进，剖析新一代 AI 模型带来的进展如何改变了资深安全与开发实践者的判断。
+* **为何值得观看**: 对于正在构建 Agent 和 LLM 应用的工程师而言，Simon Willison 的最新一线观点对评估提示词注入防护策略极具参考意义。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=NCLFx6cEHbI)**
+
+### 🎬 How Would AI Actually Take Over the World?
+**Channel:** Dwarkesh Patel
+
+* **What the video covers**: Based on the video title and channel metadata only (no description or transcript was provided), this Dwarkesh Patel episode examines concrete mechanisms and scenarios for how AI could actually take over the world.
+* **Key points**: Explores realistic pathways, bottlenecks, and dynamics of AI takeover scenarios as framed by the episode's title.
+* **Why it's worth watching**: Fits Dwarkesh Patel's signature deep-dive format for viewers interested in grounded, concrete analyses of long-term AI risk and power dynamics.
+
+### 🎬 AI 实际上会如何接管世界？
+**频道:** Dwarkesh Patel
+
+* **视频内容概述**: 仅依据视频标题与频道信息（暂无简介与文字稿），本期 Dwarkesh Patel 节目探讨 AI 在现实中究竟可能以何种具体路径“接管世界”。
+* **关键要点**: 从标题来看，核心围绕 AI 接管情景的现实机制、关键环节与潜在演变路径展开推演。
+* **为何值得观看**: 延续 Dwarkesh Patel 一贯的深度访谈与思辨风格，适合关注长期 AI 风险与具体演化机制的观众。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=21nNieRNHdI)**
+
+### 🎬 AI Agents for Beginners – From Architecture to a Working Sales & Lead Enrichment Agent
+**Channel:** freeCodeCamp.org
+
+* **What the video covers**: A hands-on 43-minute beginner course (supported by an Oxylabs grant) teaching core AI agent fundamentals and walking step-by-step through building a real-world sales and lead enrichment agent in both n8n and Python.
+* **Key points**: Distinguishes AI agents from agentic AI, covers 5 agent types and the 4 core architectural pillars (model, instructions, memory, tools), connects live web search and scraping via the Oxylabs Web API, builds a Google Sheets–triggered n8n workflow plus a full Python implementation, and closes with 5 production reliability tips alongside MCP and agent skills.
+* **Why it's worth watching**: Bridges conceptual agent architecture with a complete, runnable sales-automation workflow across both low-code (n8n) and code-first (Python) stacks, complete with open-source code and prompts.
+
+### 🎬 AI Agent 入门实战：从架构原理到销售与线索增强 Agent
+**频道:** freeCodeCamp.org
+
+* **视频内容概述**: 一门时长约 43 分钟的零基础实战课程（获 Oxylabs 资助），系统讲解 AI Agent 核心架构，并手把手演示如何使用 n8n 与 Python 从零搭建真实可用的销售与潜在客户线索增强 Agent。
+* **关键要点**: 厘清 AI Agent 与 Agentic AI 的区别，拆解 5 类常见 Agent 与四大核心组件（模型、指令、记忆、工具），接入 Oxylabs Web API 获取实时搜索与网页抓取数据，演示基于 Google Sheets 触发器与结构化输出的 n8n 及 Python 完整工作流，最后总结 5 条生产级可靠性建议并介绍 MCP 与 Agent Skills。
+* **为何值得观看**: 兼顾基础概念与可落地的工程实践，同时覆盖低代码（n8n）与纯代码（Python）两条实现路线并附带开源代码与提示词。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=5tigibIvyFo)**
