@@ -1,7 +1,7 @@
 ---
 title: "Daily Tech Digest: December 07, 2026"
 date: 2026-12-07
-description: "Today's digest: 3 Hacker News articles, 3 GitHub trending repos, 2 fast-moving projects, 3 YouTube videos, 5 Hugging Face models. 今日精选：3篇黑客新闻，3个热门项目，2个快速崛起项目，3个YouTube视频，5个Hugging Face模型。"
+description: "Today's digest: 6 Hacker News articles, 6 GitHub trending repos, 4 fast-moving projects, 6 YouTube videos, 9 Hugging Face models. 今日精选：6篇黑客新闻，6个热门项目，4个快速崛起项目，6个YouTube视频，9个Hugging Face模型。"
 categories: [Daily Digest]
 tags: [HackerNews, GitHub, YouTube, HuggingFace]
 pin: false
@@ -54,6 +54,42 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[Read Original / 阅读原文](https://www.dogatekin.com/blog/zurich-cryptogram/)**
 
+### RCE Exploit in TeamViewer
+* TeamViewer published security bulletin TV-2026-1017 disclosing CVE-2026-125690 (CVSS 3.1 Base Score 10.0, Critical), a vulnerability chain in TeamViewer clients reported through its bug bounty program that could allow remote code execution over a network.
+* Technical details are being withheld temporarily to reduce exploitation risk, with no indication of active exploitation or prior public disclosure; TeamViewer also deployed a server-side safeguard restricting unpatched clients to connections from previously connected partners only.
+* Fixed versions are available across desktop (15.84.7 for Windows, Linux, macOS, and Windows ARM), mobile (Android/iOS 15.84.x), and legacy clients (v15.64.12, v14.7.48883, v13.2.x), while TeamViewer DEX, Frontline, and Engage are unaffected.
+
+### TeamViewer 曝出高危远程代码执行漏洞
+* TeamViewer 发布安全公告 TV-2026-1017，披露通过漏洞赏金计划报告的客户端高危漏洞链 CVE-2026-125690（CVSS 3.1 基础评分 10.0），攻击者可借此经由网络在受影响设备上远程执行代码。
+* 为降低被利用风险，官方暂未公开技术细节，且目前暂无在野利用或提前泄露的迹象；同时已部署服务端防护措施，未打补丁的设备仅允许此前成功连接过的伙伴发起连接。
+* 官方已为所有受支持平台发布修复版本，包括桌面端（Windows、Linux、macOS 及 Windows ARM 的 15.84.7）、移动端（Android/iOS 15.84.x）及旧版客户端（v15.64.12、v14.7.48883、v13.2.x）；TeamViewer DEX、Frontline 和 Engage 不受影响。
+
+**[Read Original / 阅读原文](https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/)**
+
+### The smooth 4D Poincaré conjecture is false
+* Mathematician Kim Morrison reports that the smooth 4D Poincaré conjecture—called the last great problem of geometric topology—has apparently been disproven with AI assistance, with two proofs presented (one via monopoles and one via "lasagna modules").
+* The lasagna-module proof follows the research program Morrison developed with Kevin Walker and Paul Wedrich (*Invariants of 4-manifolds from Khovanov–Rozansky link homology*, *Geom. Topol.* 26, 2022), using Khovanov homology as a functorial link invariant input.
+* While a Lean formalization reportedly exists for the monopole proof, the lasagna algebra route lacks a Lean proof so far; Morrison opened a blueprint and starter Lean repository (building on `#TauCeti` Khovanov homology work) inviting both AIs and mathematicians to help formalize and verify it.
+
+### 四维光滑庞加莱猜想似乎被证伪
+* 数学家 Kim Morrison 发文称，被称为几何拓扑最后一座高峰的四维光滑庞加莱猜想似乎已在 AI 助力下被证伪，且给出了两条证明路径——其一基于磁单极子（monopoles），另一条基于“千层面模”（lasagna modules）。
+* 其中千层面模路径延续了作者此前与 Kevin Walker、Paul Wedrich 共同提出的研究纲领（发表于 2022 年《Geometry & Topology》第 26 卷），以 Khovanov 同调作为函子链环不变量输入。
+* 作者指出，磁单极子路线已有 Lean 形式化证明，但千层面代数路线尚无 Lean 证明；为此他公开了包含蓝图与起步代码的仓库（基于 `#TauCeti` 的 Khovanov 同调形式化工作），邀请 AI 与数学家共同推进形式化验证。
+
+**[Read Original / 阅读原文](https://kim-em.github.io/blog/2026-12-5-the-smooth-4d-poincar-conjecture-is-apparently-false/)**
+
+### No Internet, No Problem: LoRa for an Off-Grid Alpine Hut
+* Documents building a wireless telemetry link for a solar-powered, off-grid family hut in the Austrian Alps to transmit temperature, solar output, and battery status to the author's parents' house roughly 3 km away.
+* Verified a direct line of sight using a Python script and a digital elevation model (DEM), then built test nodes pairing an EBYTE E32 868 MHz LoRa module with an ESP32-C3 Super Mini and OLED display; the full design relays local ESP-NOW sensor readings over LoRa to a Wi-Fi-connected ESP32 publishing to an MQTT broker.
+* Initial 5-minute Arduino ping tests succeeded immediately with both nodes indoors near windows—even with dense clouds between the sites—proving link reliability before wiring actual sensors and permanent power.
+
+### 无网也能联：用 LoRa 为离网阿尔卑斯山木屋回传数据
+* 记录了作者为奥地利阿尔卑斯山区一座仅靠太阳能供电、没有网络的家庭木屋搭建远程遥测链路，以便将温度、光伏发电和电池状态回传至直线距离约 3 公里外的父母家中。
+* 作者先用 Python 脚本结合数字高程模型（DEM）验证了两地存在直视视距，随后采用 EBYTE E32 868 MHz LoRa 模块搭配 ESP32-C3 Super Mini 与 OLED 屏组装测试节点；最终方案通过 ESP-NOW 汇聚木屋传感器数据，经 LoRa 转发至家中的 Wi-Fi ESP32 并推送至 MQTT 代理展示。
+* 编写每 5 分钟互发一次心跳的 Arduino 测试程序后，即便两地间云雾密布且节点仅放在室内窗边，依然立即稳定收到回包，为下一步接入真实传感器与固定供电验证了可行性。
+
+**[Read Original / 阅读原文](https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/)**
+
 ## 🔥 GitHub Trending / GitHub 热门项目
 
 ### andrewyng/openworker - AI Coworker Desktop App & Agentic Harness SDK
@@ -92,6 +128,42 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[View Repository / 查看仓库](https://github.com/jesdga95/basalt)**
 
+### thesysdev/openui - Framework-Agnostic Generative UI Standard & Streaming Runtime
+* **What it does**: Provides a full-stack, framework-agnostic Generative UI framework built around **OpenUI Lang**, a compact streaming-first language that lets LLMs emit structured, live-rendered UIs using up to 67% fewer tokens than JSON.
+* **Key features**: Ships a dependency-free core (`@openuidev/lang-core`) with first-party runtimes for React, Vue 3, Svelte 5, and Angular, automatic system prompt generation from your allowed component library, progressive streaming rendering, prebuilt React chat interfaces and component libraries (charts, forms, tables, React Email), plus LangChain/LangGraph (AG-UI), assistant-ui, A2UI v1.0, and no-build browser bundle packages.
+* **Why it's notable**: MIT-licensed and surging with 1,306 stars today, it establishes a token-efficient, component-constrained standard for streaming interactive AI interfaces across all major frontend frameworks.
+
+### thesysdev/openui - 跨框架生成式 UI 开源标准与流式渲染引擎
+* **功能介绍**: 全栈、与前端框架无关的生成式 UI 框架，围绕紧凑且面向流式输出设计的 **OpenUI Lang** 构建，相比 JSON 最高可节省 67% 的 token，让大模型直接流式输出结构化交互界面。
+* **主要特点**: 提供零框架依赖的核心包（`@openuidev/lang-core`）及面向 React、Vue 3、Svelte 5、Angular 的官方运行时，可根据开发者允许的组件库自动生成系统提示词并边接收边渲染；React 端附带开箱即用的聊天界面与图表、表单、表格、React Email 等组件库，同时提供 LangChain/LangGraph（AG-UI）、assistant-ui、A2UI v1.0 与免构建浏览器包。
+* **为何值得关注**: 采用 MIT 协议且今日暴涨 1,306 stars，为跨主流前端生态构建低 token 消耗、组件可控的流式生成式 UI 提供了统一标准。
+
+**[View Repository / 查看仓库](https://github.com/thesysdev/openui)**
+
+### Infisical/infisical - Open-Source Security Platform for Secrets, PKI, and AI Agents
+* **What it does**: An MIT-licensed open-source security infrastructure platform for centrally managing application secrets, X.509 certificates, keys, privileged access, and AI agent access.
+* **Key features**: Includes secrets versioning, point-in-time recovery, automated rotation, dynamic ephemeral secrets, honey tokens, Kubernetes Operator and zero-code Infisical Agent injection, native syncs (GitHub, Vercel, AWS, Terraform, Ansible), GitHub/GitLab/Bitbucket and CLI pre-commit secret scanning, plus internal/external CA lifecycle management (ACME, EST, SCEP), network certificate discovery, and code signing.
+* **Why it's notable**: Backed by 6.95M Cloudsmith downloads and 582 stars today, it unifies developer-friendly secrets management, certificate PKI, leak prevention, and AI agent access security in one self-hostable platform.
+
+### Infisical/infisical - 面向密钥、证书与 AI 智能体的开源安全基础设施平台
+* **功能介绍**: 采用 MIT 协议的开源安全基础设施平台，一站式管理应用密钥、X.509 证书、密钥对、特权访问以及 AI 智能体的权限控制。
+* **主要特点**: 支持多环境密钥版本控制、时间点回滚、定期轮换、动态临时密钥与蜜罐令牌，提供 Kubernetes Operator 与免改代码的 Infisical Agent 注入以及 GitHub/Vercel/AWS/Terraform/Ansible 同步；内置仓库历史与本地 pre-commit 密钥泄露扫描，并涵盖私有/外部 CA（如 Let's Encrypt、DigiCert）全生命周期管理、证书发现同步与代码签名。
+* **为何值得关注**: 累计下载量达 695 万次、今日新增 582 stars，将密钥治理、PKI 证书管理、防泄露扫描与 AI 智能体访问安全整合到一套注重开发者体验的可自托管平台中。
+
+**[View Repository / 查看仓库](https://github.com/Infisical/infisical)**
+
+### magnitudedev/magnitude - Cross-Tier Local LLM Inference Engine (GPU + RAM + SSD)
+* **What it does**: An Apache 2.0 open-source Rust inference engine that spreads large open-weight models across GPU VRAM, system RAM, and NVMe SSD so they run on everyday Macs and PCs (Apple Silicon, NVIDIA, AMD, Intel, or CPU-only).
+* **Key features**: Tiers sparse MoE models across VRAM (shared layers + hot experts), RAM (warm experts), and NVMe SSD (remaining experts via read-only direct uncached reads causing zero flash wear) with per-token predictive expert prefetching; automatically compiles chip-tuned kernels per model, pairs models with speculative decoding drafters, supports flexing KV memory and shared prefix caches for concurrent agents, and runs GGUF models via desktop installer, headless CLI, or Docker.
+* **Why it's notable**: Trending with 1,026 stars today, it enables zero-flag local execution of large sparse MoE models on consumer hardware with one-click integration for Pi, OpenCode, Hermes, OpenClaw, Codex, Claude Code, Oh My Pi, Cline, and any OpenAI-compatible agent.
+
+### magnitudedev/magnitude - 跨越 GPU、内存与 SSD 的开源本地大模型推理引擎
+* **功能介绍**: 基于 Rust 与 Apache 2.0 协议的开源本地推理引擎，可将大型开源权重模型分层分布到 GPU 显存、系统内存与 NVMe SSD 上，在日常 Mac 与 PC（支持 Apple Silicon、NVIDIA、AMD、Intel 或纯 CPU）上流畅运行。
+* **主要特点**: 针对超稀疏 MoE 模型将共享层与高频专家驻留显存、次高频专家放入内存、其余专家以只读非缓存直读方式（不增加闪存磨损）存于 SSD，并在每个 token 生成时预测并预取所需专家；下载模型时自动针对本机芯片编译调优算子并搭配投机解码草稿器，支持弹性 KV 内存与共享前缀缓存以服务多并发智能体，兼容 Hugging Face GGUF 模型并提供桌面端、无头 CLI 与 Docker 部署。
+* **为何值得关注**: 今日斩获 1,026 stars，免手动调参即可在消费级硬件上私密免费运行超大 MoE 模型，并支持一键接入 Pi、OpenCode、Hermes、OpenClaw、Codex、Claude Code、Oh My Pi、Cline 及各类 OpenAI 兼容智能体。
+
+**[View Repository / 查看仓库](https://github.com/magnitudedev/magnitude)**
+
 ## 🚀 Fast-Moving Repos / 快速崛起项目
 
 ### wrong-nebula/forma - Pure-Rust Headless 3D Modeling Engine for AI Agents
@@ -117,6 +189,30 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 * **为何值得关注**: 凭借社区对 NVIDIA/AMD 着色器编译崩溃的快速修复、详尽的故障自查文档和简化配置流程，迅速积累 5,853 stars。
 
 **[View Repository / 查看仓库](https://github.com/larpcity/larp)**
+
+### mxhm11cr/WSM - Windows Subsystem for macOS
+* **What it does**: A WSL-inspired C++ tool that runs a virtualized macOS runtime (macOS Tahoe) in the background on Windows 10/11 and presents supported macOS applications—including Xcode, iOS Simulator, GarageBand, Logic Pro, Safari, and 38 built-in system apps—in individual native-style windows on the Windows desktop.
+* **Key features**: Release v0.2.6 brings ~60 fps app window streaming with ~30 ms input-to-picture latency, regular iOS Simulator support, virtual GPU Metal acceleration on supported hosts, taskbar icons, Start menu/desktop shortcuts, shared clipboard, drag-and-drop and Finder access to Windows drives, idle runtime pause/memory reclaim, and a single installer covering Intel/AMD x64 (WHPX) and Windows on ARM64 (slower QEMU TCG emulation).
+* **Why it's notable**: Rapidly climbed to 4,791 stars while still in active early development, unlocking integrated macOS app windows and Xcode/iOS Simulator workflows directly on Windows PCs.
+
+### mxhm11cr/WSM - 面向 Windows 的 macOS 子系统（Windows Subsystem for macOS）
+* **功能介绍**: 受 WSL 启发的 C++ 项目，在 Windows 10/11 后台管理虚拟化 macOS 运行时（macOS Tahoe），并将 Xcode、iOS 模拟器、GarageBand、Logic Pro、Safari 及 38 款系统内置应用以独立窗口形式无缝融入 Windows 桌面。
+* **主要特点**: 0.2.6 版本实现约 60 fps 窗口流式渲染与约 30 ms 输入到画面延迟，正式支持 iOS 模拟器，通过虚拟 GPU 暴露 Metal 加速（视驱动与硬件而定），具备任务栏图标、开始菜单/桌面快捷方式、剪贴板共享、文件拖拽、Finder 访问 Windows 目录与空闲休眠回收内存等功能，并以单一安装包覆盖 Intel/AMD x64（WHPX 硬件加速）及 Windows on ARM64（QEMU TCG 软件模拟，速度较慢）。
+* **为何值得关注**: 尽管仍处于早期开发阶段，已迅速斩获 4,791 stars，为 Windows 开发者和用户带来了直接运行 macOS 独立应用窗口与 Xcode/iOS 模拟器的新途径。
+
+**[View Repository / 查看仓库](https://github.com/mxhm11cr/WSM)**
+
+### HKUDS/Game-Anything - AI-Powered Interactive Game Generator for Learning
+* **What it does**: An MIT-licensed platform ("Play Games. Learn Anything") that integrates with AI coding assistants to turn any topic you want to learn into a playable browser game—or a mod for an existing game via `ga mod`—following a Learn → Build → Play → Reflect → Improve loop.
+* **Key features**: Provides the `ga` CLI harness (`ga serve`, `ga verify`), an agent API so AI agents can train and compete under the same game rules (paired with the live AGX arena covering RL, imitation learning, Expectimax, GTO, and Bayesian opponent modeling), and 16 launch games across 10 fields on community hub GameHub (including *Big-O Warehouse* for sorting algorithms, *Street Band* for music theory, and *Objection!* for courtroom evidence).
+* **Why it's notable**: Quickly gathered 1,694 stars by combining "learn by playing" education, vibe coding game generation, and live agent-native arenas in one open ecosystem.
+
+### HKUDS/Game-Anything - 用 AI 将任意知识转化为可玩游戏的学习平台
+* **功能介绍**: 港大 HKUDS 推出的 MIT 协议开源项目（“寓教于乐，玩中学，学中玩”），接入 AI 编程助手即可按“学习 → 构建 → 游玩 → 反思 → 改进”闭环，将任意知识点变成浏览器交互游戏，或通过 `ga mod` 为已有游戏制作教学模组。
+* **主要特点**: 内置 `ga` 命令行框架（`ga serve`、`ga verify`）与智能体接口，使 AI 智能体也能在同一套规则下训练与竞技（结合 AGX 在线平台实践强化学习、模仿学习、Expectimax、GTO 与贝叶斯对手建模等方法），并在社区中心 GameHub 首发覆盖 10 个学科的 16 款游戏（如学排序算法的《Big-O Warehouse》、学乐理的《Street Band》和学法庭证据规则的《Objection!》）。
+* **为何值得关注**: 迅速积累 1,694 stars，将游戏化主动学习、Vibe Coding 快速造游戏与智能体实战竞技场融为一体。
+
+**[View Repository / 查看仓库](https://github.com/HKUDS/Game-Anything)**
 
 ## 🤗 Hugging Face Trending / Hugging Face 热门
 
@@ -180,6 +276,54 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/google/cellgemma)**
 
+### 🤗 Qwen/Qwen4-35B-A3B-FP8 - FP8 Multimodal Hybrid-Attention MoE Model with 1M Context
+* **What it does**: Releases Apache 2.0 FP8-quantized Hugging Face Transformers weights for post-trained `Qwen/Qwen4-35B-A3B`, a causal language model with a vision encoder (35B total / 3B activated parameters, plus 20B n-gram embeddings and an updated 2B Multi-Token Prediction module for faster generation).
+* **Key features/capabilities**: Built on a 40-layer hybrid Gated DeltaNet (linear attention) and Qwen Sparse Attention architecture with 256 MoE experts (8 routed + 1 shared), 10M bigram/trigram n-gram embeddings, gated residuals, and a native 1,048,576-token context window; delivers stronger long-horizon agentic workflows, frontend/3D/game coding, and concise thinking across effort levels, with serving support in Transformers, vLLM, SGLang, TokenSpeed, llama.cpp, Ollama, Unsloth, mlx-vlm, and LiteRT-LM.
+* **Why it's notable**: Brings the ultra-sparse Qwen4 architecture and native 1M-token context in a ready-to-serve FP8 checkpoint with improved MTP throughput, attracting 62,978 downloads and 613 likes.
+
+### 🤗 Qwen/Qwen4-35B-A3B-FP8 - 原生百万上下文 FP8 多模态混合注意力 MoE 模型
+* **功能介绍**: 提供后训练模型 `Qwen/Qwen4-35B-A3B` 的 Apache 2.0 开源 FP8 量化权重（Hugging Face Transformers 格式），为自带视觉编码器的多模态语言模型（35B 总参数 / 3B 激活参数，另含 20B n-gram 嵌入与升级版 2B 多词元预测 MTP 模块以加速生成）。
+* **主要特点**: 采用 40 层 Gated DeltaNet 线性注意力与 Qwen 稀疏注意力混合架构、256 专家 MoE（8 路由 + 1 共享）、千万级二/三元 n-gram 嵌入与门控残差，原生支持 1,048,576 token 上下文；显著增强长周期智能体任务、前端/3D/游戏开发编码及精简思考效率，兼容 Transformers、vLLM、SGLang、TokenSpeed、llama.cpp、Ollama、Unsloth、mlx-vlm 与 LiteRT-LM。
+* **为何值得关注**: 以即用型 FP8 权重与加速 MTP 模块释放 Qwen4 超稀疏架构和百万原生上下文优势，已获 62,978 次下载和 613 个点赞。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)**
+
+### 🤗 google/medgemma-2-26B-A4B-it - Google MedGemma 2 Multimodal Image-Text-to-Text Model
+* **What it does**: *(Based on Hugging Face metadata only; model card text was unavailable.)* A Google model repository under the `image-text-to-text` pipeline, whose identifier (`medgemma-2-26B-A4B-it`) indicates an instruction-tuned MedGemma 2 model with 26B total / 4B active parameters.
+* **Key features/capabilities**: Categorized for `image-text-to-text` multimodal inference (taking image and text inputs to generate text outputs); full architecture details, medical benchmarks, and licensing notes were not present in the fetched metadata.
+* **Why it's notable**: Trending on Hugging Face with 5,446 downloads and 519 likes, signaling strong developer and researcher interest in Google's next-generation medical multimodal model family.
+
+### 🤗 google/medgemma-2-26B-A4B-it - Google MedGemma 2 多模态图文生成模型
+* **功能介绍**: *（仅基于 Hugging Face 元数据，暂未抓取到模型卡正文。）* Google 发布的 `image-text-to-text` 模型仓库，从命名 `medgemma-2-26B-A4B-it` 来看属于总参数 26B、激活参数 4B 的指令微调版 MedGemma 2 模型。
+* **主要特点**: 归类于 `image-text-to-text` 多模态流水线（支持图像与文本联合输入并输出文本）；更详细的架构参数、医学评测结果与许可说明未包含在本次抓取的元数据中。
+* **为何值得关注**: 已在 Hugging Face 收获 5,446 次下载和 519 个点赞，体现出社区对 Google 新一代医疗多模态开源模型的高度关注。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/google/medgemma-2-26B-A4B-it)**
+
+### 🤗 dlouapre/looped-transformers - Interactive Research Article on Looped Transformers
+* **What it does**: A CC-BY 4.0 interactive research article Space ("Looped transformers: thinking twice with the same weights") built with the Research Article Template to explain how looped transformer architectures operate.
+* **Key features/capabilities**: Breaks down how models such as Inkling 2 Mini and GLM-5.4 run part of their network multiple times per token reusing the same weights, and illustrates the mechanics using tiny transformers trained from scratch on a chain-following task; can also be run locally via npm (`app/`).
+* **Why it's notable**: Clarifies one of the key architectural trends behind recent high-efficiency models through intuitive explanations and reproducible small-model experiments (195 likes).
+
+### 🤗 dlouapre/looped-transformers - 循环 Transformer 交互式科普研究文章
+* **功能介绍**: 基于 Research Article Template 制作并采用 CC-BY 4.0 协议的交互式研究文章 Space（《Looped transformers: thinking twice with the same weights》），深入浅出地解析循环 Transformer 的工作原理。
+* **主要特点**: 剖析 Inkling 2 Mini 与 GLM-5.4 等模型如何在每个 token 上复用相同权重多次运行部分网络层，并展示在链式追踪任务上从零训练微型 Transformer 的实验现象；支持通过 npm 在本地启动阅读。
+* **为何值得关注**: 用直观可视化与从零训练的小模型实验拆解近期热门的权重循环架构，获得 195 个点赞。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/dlouapre/looped-transformers)**
+
+### 🤗 rdata92/LTX-2.3-10Eros - LTX 2.3 Image-to-Video with 10Eros & Native Audio
+* **What it does**: A Gradio Space (`LTX 2.3 10Eros Image-to-Video`) offering an improved LTX 2.3 image-to-video generation interface with 10Eros and native audio support.
+* **Key features/capabilities**: Runs on Gradio 6.24.0 and Python 3.12 (`app.py`) to turn input images into video clips accompanied by native audio directly in the browser (only minimal frontmatter metadata was included in the Space README).
+* **Why it's notable**: Drawing significant community attention with 400 likes for bringing upgraded LTX 2.3 image-to-video generation with native audio into an accessible interactive demo.
+
+### 🤗 rdata92/LTX-2.3-10Eros - 支持原生音频的 LTX 2.3 10Eros 图生视频演示
+* **功能介绍**: 基于 Gradio 的交互式 Space（`LTX 2.3 10Eros Image-to-Video`），提供结合 10Eros 与原生音频能力的改进版 LTX 2.3 图生视频体验。
+* **主要特点**: 基于 Gradio 6.24.0 与 Python 3.12（`app.py`）构建，可在浏览器中直接体验图生视频并同步生成原生音频（仓库 README 仅包含精简元数据）。
+* **为何值得关注**: 将升级后的 LTX 2.3 图生视频与原生音频能力封装为便捷在线演示，已收获 400 个点赞。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/rdata92/LTX-2.3-10Eros)**
+
 ## 🎬 YouTube Tech Videos / YouTube 技术视频
 
 ### 🎬 Pausing AI now probably won't help alignment - Ege Erdil
@@ -229,3 +373,51 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 * **为何值得观看**: 展现了硬科技创业团队如何以更简化的推进系统切入重型可回收火箭赛道，并在早期便获得惊人的商业需求验证。
 
 **[Watch Video / 观看视频](https://www.youtube.com/watch?v=FZcj_5EorEU)**
+
+### 🎬 The Tables Have Turned For Engineers
+**Channel:** Lenny's Podcast
+
+* **What the video covers**: *(Based on video title and short description only; no transcript was available.)* Features Django co-creator Simon Willison on Lenny's Podcast discussing how the landscape has shifted for engineers and why every engineer now needs a marketing co-founder.
+* **Key points**: Centers on the changing balance between building software and distributing it, highlighting why technical founders and engineers increasingly need dedicated marketing partnership.
+* **Why it's worth watching**: Offers perspective from one of the most influential builders in the Python and AI tooling communities on how engineers should adapt to the new dynamics of software creation and growth.
+
+### 🎬 工程师的局势已经逆转
+**频道:** Lenny's Podcast
+
+* **视频内容概述**: *（仅基于视频标题与简短简介，未获取到字幕。）* Django 联合创始人 Simon Willison 做客 Lenny's Podcast，探讨工程师所处局势的变化以及为何如今每位工程师都需要一位营销联合创始人。
+* **关键要点**: 聚焦软件“造出来”与“卖出去”之间天平的倾斜，阐述技术背景创业者与工程师为何愈发离不开强有力的市场与分发搭档。
+* **为何值得观看**: 由 Python 与 AI 工具生态中极具影响力的开发者分享一手观察，启发工程师重新思考自身定位与团队互补。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=oRzpme1oMng)**
+
+### 🎬 Say the US Wins the AI Race. Then What?
+**Channel:** Dwarkesh Patel
+
+* **What the video covers**: *(Based on title and channel metadata only; no description or transcript was available.)* Explores what happens next in a scenario where the United States wins the AI race.
+* **Key points**: Pushes past the immediate question of who wins the AI race to examine the geopolitical, strategic, or societal consequences that follow a decisive US lead.
+* **Why it's worth watching**: Tackles an essential yet frequently under-discussed second-order question in the AI competition debate on Dwarkesh Patel's interview channel.
+
+### 🎬 假设美国赢得了 AI 竞赛，然后呢？
+**频道:** Dwarkesh Patel
+
+* **视频内容概述**: *（仅基于视频标题与频道信息，未获取到简介或字幕。）* 围绕“假如美国赢得 AI 竞赛，接下来会发生什么”展开深度探讨。
+* **关键要点**: 跳出“谁能赢下 AI 竞赛”的表层争论，进一步追问在一国取得决定性领先之后可能面临的后续局面与长期影响。
+* **为何值得观看**: 在 Dwarkesh Patel 频道上直面 AI 竞争讨论中常被忽略的二阶问题，视角颇具前瞻性。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=ESTdF_XFAYM)**
+
+### 🎬 I tried Amazon's new open-weight model... can it beat China?
+**Channel:** Fireship
+
+* **What the video covers**: *(Based on video title and description only; no transcript was available.)* Fireship tests Amazon's newly released open-weight coding model, Ergo—a 1.1 trillion parameter model built to give enterprises an American alternative to Chinese models like Kimi—and evaluates whether it holds up.
+* **Key points**: Introduces Amazon's 1.1T-parameter open-weight Ergo coding model, frames its positioning as a US enterprise counterweight to leading Chinese open models such as Kimi, and examines how well it actually performs.
+* **Why it's worth watching**: Delivers Fireship's signature fast-paced take on a massive 1.1T open-weight coding release from Amazon and what it means for the US–China open-model competition.
+
+### 🎬 实测亚马逊全新开源权重模型……它能打败中国模型吗？
+**频道:** Fireship
+
+* **视频内容概述**: *（仅基于视频标题与简介，未获取到字幕。）* Fireship 实测亚马逊刚刚发布的 1.1 万亿参数开源权重编程模型 Ergo——该模型旨在为企业提供一个可替代 Kimi 等中国模型的美国方案，并检验其真实表现。
+* **关键要点**: 介绍亚马逊 1.1T 参数开源编程模型 Ergo，解析其在企业市场对标 Kimi 等中国领先模型的竞争定位，并实测其实际编程能力。
+* **为何值得观看**: 用 Fireship 一贯干脆利落的节奏快速拆解亚马逊这款超大规模开源权重编程新作，及其在中美开源模型竞赛中的分量。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=jB7dhzsucMs)**
