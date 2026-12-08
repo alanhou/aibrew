@@ -1,7 +1,7 @@
 ---
 title: "Daily Tech Digest: December 08, 2026"
 date: 2026-12-08
-description: "Today's digest: 3 Hacker News articles, 3 GitHub trending repos, 2 fast-moving projects, 3 YouTube videos, 5 Hugging Face models. 今日精选：3篇黑客新闻，3个热门项目，2个快速崛起项目，3个YouTube视频，5个Hugging Face模型。"
+description: "Today's digest: 6 Hacker News articles, 6 GitHub trending repos, 4 fast-moving projects, 6 YouTube videos, 10 Hugging Face models. 今日精选：6篇黑客新闻，6个热门项目，4个快速崛起项目，6个YouTube视频，10个Hugging Face模型。"
 categories: [Daily Digest]
 tags: [HackerNews, GitHub, YouTube, HuggingFace]
 pin: false
@@ -53,6 +53,42 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[Read Original / 阅读原文](https://cohere.com/blog/transcribe-2)**
 
+### 'War Thunder' Forum, Famous for Leaking Government Secrets, Is Shutting Down
+* Gaijin announced on December 7, 2026, that the official War Thunder forum will switch to read-only on December 28 and be removed entirely after February 8, permanently deleting all posts, comments, and messages while leaving game accounts, progress, and items intact.
+* The company plans to transition community discussions to a newly created Discord server with Discord forums mirroring the old layout—plus Facebook, X, Instagram, and other social channels—and is offering forum veterans a "Forum Survivor" decal and title via the code `FORUM`.
+* Top community comments strongly criticize the decision, arguing that Discord cannot replace searchable, long-lived forum archives and compiled military vehicle references and forces players onto a third-party platform with a separate account.
+
+### 以泄密闻名的《战争雷霆》官方论坛即将关闭
+* Gaijin 于 2026 年 12 月 7 日宣布，《战争雷霆》官方论坛将于 12 月 28 日转为只读，并在 2 月 8 日后彻底下线，届时所有帖子、评论和消息将被永久删除（不影响游戏账号、进度与道具）。
+* 官方表示将把玩家讨论迁移至新建的 Discord 服务器（设置类似原论坛结构的频道）以及 Facebook、X、Instagram 等社交平台，并向在关闭前兑换代码 `FORUM` 的老玩家赠送“Forum Survivor”贴花与称号。
+* 评论区高赞回复几乎一边倒地反对这一决定，认为 Discord 无法替代可长期检索的论坛知识库与军武资料汇编，且强迫玩家注册第三方平台账号。
+
+**[Read Original / 阅读原文](https://warthunder.com/en/news/10366-the-war-thunder-forum-closure-en)**
+
+### Local LLM Development is here?
+* Motivated by code privacy, looming token price hikes, and reducing reliance on cloud AI providers, developer Mikael benchmarked the newly released local Qwen4 35B A3B model (35B total, 3B active parameters) against VS Code Copilot "auto" (which selected GPT Terra 6.1) on a real full-stack work feature.
+* Qwen4 generated a comparable plan slightly faster (4m30s vs. 5m0s) aside from omitting security details, while implementation took 89 minutes with 10 corrections compared to GPT's 58 minutes with 4 corrections (~$2 / 202 credits); Copilot Review flagged 2 security issues in Qwen4's output and 0 in GPT's.
+* The author concludes Qwen4 matches GPT's coding speed and quality once requirements are explicit, but trails at "filling in the blanks" of underspecified prompts—proposing a hybrid workflow of planning with GPT and implementing locally with Qwen4 to cut token spend by roughly 80%.
+
+### 本地大模型编程时代来了吗？
+* 出于代码隐私、未来 Token 涨价预期以及摆脱云端厂商依赖的考量，开发者 Mikael 在真实的全栈工作任务中，对比了新发布的本地模型 Qwen4 35B A3B（总参 35B、激活 3B）与 VS Code Copilot“auto”模式（实际调用 GPT Terra 6.1）。
+* 规划阶段 Qwen4 略快（4 分 30 秒 vs. 5 分钟），方案质量接近但遗漏了部分安全设计；实现阶段 Qwen4 耗时 89 分钟、需修正 10 次，GPT 耗时 58 分钟、修正 4 次（花费约 2 美元），事后 Copilot Review 检出 Qwen4 代码存在 2 个安全问题、GPT 为 0 个。
+* 作者认为 Qwen4 写代码本身不逊于 GPT，差距主要在于补全模糊需求的能力，因此提出“用 GPT 做规划、用本地 Qwen4 做实现”的混合工作流，可将 Token 支出降低约 80%。
+
+**[Read Original / 阅读原文](https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/)**
+
+### Show HN: Ladybird browser engine ported to Android
+* TenLux released v0.1.2 of an alpha Android port (Android 11+, arm64, 189 MB APK, BSD-2-Clause patch series in `TenLux-dev/ladybird-android`) of Ladybird's independent LibWeb browser engine—neither Chromium nor WebKit—with no accounts or telemetry.
+* Everyday sites such as GitHub, Wikipedia, YouTube, Reddit, Stack Overflow, and Hacker News render and run scripts, with hardware MediaCodec H.264/H.265 video and AAC/MP3 audio playback, persistent tabs, desktop mode, color emoji, and v0.1.2 additions including EasyList ad blocking, private tabs, bookmarks, English/Russian UI switching, diagnostics, and single-pass frame copying that cut janky frames from 7.3% to ~2%.
+* Known alpha limitations include lack of Widevine DRM (blocking services like Netflix), CPU-only rendering while an ANGLE-based GPU path is planned, and a large APK (already compressed from 490 MB to 189 MB, with shared libraries and LTO next).
+
+### Show HN：独立浏览器引擎 Ladybird 移植至 Android
+* TenLux 发布基于 Ladybird 独立引擎 LibWeb（非 Chromium、非 WebKit）的 Android 移植版 v0.1.2（支持 Android 11+ arm64，189 MB APK，源码以 BSD-2-Clause 补丁集托管于 `TenLux-dev/ladybird-android`），无账号体系与遥测。
+* 已可流畅访问 GitHub、Wikipedia、YouTube、Reddit、Stack Overflow、Hacker News 等主流站点，支持硬件 MediaCodec H.264/H.265 视频与音频播放、会话持久化、桌面模式和彩色 Emoji；v0.1.2 新增 EasyList 广告拦截、隐私标签页、书签、英俄双语切换及单通道帧拷贝优化（卡顿帧率从 7.3% 降至约 2%）。
+* 当前仍处 Alpha 阶段：暂不支持 Widevine DRM（无法播放 Netflix 等受保护流媒体）、渲染暂走 CPU（计划引入 ANGLE GPU 加速），且 APK 体积偏大（已从 490 MB 压缩至 189 MB，下一步将引入共享库与 LTO）。
+
+**[Read Original / 阅读原文](https://tenlux.tech/ladybird/en/)**
+
 ## 🔥 GitHub Trending / GitHub 热门项目
 
 ### RinDig/icm-architect - Agent skill for folder-based Interpretable Context Methodology workspaces
@@ -91,6 +127,42 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[View Repository / 查看仓库](https://github.com/bitcoin/bitcoin)**
 
+### ChromeDevTools/chrome-devtools-mcp - Official Chrome DevTools MCP server and CLI for coding agents
+* **What it does**: An official TypeScript Model Context Protocol (MCP) server and `chrome-devtools` CLI that gives AI coding agents (such as Antigravity, Claude Code, Cursor, Copilot, Codex, and Gemini CLI) direct control and inspection over a live Google Chrome or Chrome for Testing browser.
+* **Key features**: Records performance traces with actionable insights (optionally enriched with Google CrUX field data), inspects network requests, screenshots, and console logs with source-mapped stack traces, automates actions reliably via Puppeteer, and bundles agent skills for accessibility, cookies, LCP optimization, memory-leak debugging, and CLI scripting.
+* **Why it's notable**: Brings full Chrome DevTools debugging, profiling, and browser automation directly into AI coding workflows via either MCP or standalone CLI, gaining 400 stars today.
+
+### ChromeDevTools/chrome-devtools-mcp - 面向编程智能体的官方 Chrome DevTools MCP 服务器与 CLI
+* **功能介绍**: Chrome DevTools 官方开源的 TypeScript MCP 服务器及 `chrome-devtools` 命令行工具，让 Antigravity、Claude Code、Cursor、Copilot 等 AI 编程智能体直接控制并调试实时运行中的 Chrome 浏览器。
+* **主要特点**: 支持录制性能追踪并生成优化洞察（可结合 Google CrUX 真实用户体验数据）、分析网络请求、截屏与查看带 Source Map 堆栈的控制台日志、基于 Puppeteer 执行可靠自动化，并内置无障碍、Cookie、LCP 优化、内存泄漏排查等 Agent Skills 插件。
+* **为何值得关注**: 同时提供 MCP 与免 MCP 的 CLI 两种接入方式，将完整的浏览器调试与性能剖析能力无缝引入 AI 编程闭环，今日新增 400 颗星。
+
+**[View Repository / 查看仓库](https://github.com/ChromeDevTools/chrome-devtools-mcp)**
+
+### helm/helm - The Kubernetes package manager
+* **What it does**: The official Go-based package manager for Kubernetes that packages, configures, installs, and manages pre-configured Kubernetes resources as Charts—functioning like `apt`, `yum`, or Homebrew for Kubernetes.
+* **Key features**: Renders Kubernetes manifest templates (`Chart.yaml` plus templates), talks directly to the Kubernetes API from local machines or CI/CD pipelines, manages reproducible releases, fetches charts from local disk or remote repositories such as Artifact Hub, and distributes via Homebrew, Chocolatey, Winget, Scoop, Snapcraft, Flox, and Mise.
+* **Why it's notable**: Remains the standard application-packaging layer across the Kubernetes ecosystem, with Helm v4 now the current stable release on `main` and v3 in support mode on `dev-v3`, gaining 17 stars today.
+
+### helm/helm - Kubernetes 官方包管理工具
+* **功能介绍**: 用 Go 编写的 Kubernetes 包管理器，以 Chart 形式打包、分发、安装和管理预配置的 Kubernetes 应用资源，相当于 Kubernetes 生态中的 apt/yum/Homebrew。
+* **主要特点**: 支持通过 `Chart.yaml` 与模板渲染生成 Kubernetes 清单并与集群 API 交互，可在本地或 CI/CD 中管理可复现的版本发布，支持本地或远程仓库拉取 Chart，并提供 Homebrew、Winget、Mise 等多平台安装途径。
+* **为何值得关注**: 作为云原生基础设施的基石工具，目前已在 `main` 分支稳定迭代 Helm v4（v3 进入维护模式），今日仍获 17 颗星。
+
+**[View Repository / 查看仓库](https://github.com/helm/helm)**
+
+### ruvnet/ruflo - Multi-agent meta-harness for Claude Code, Codex, and MCP clients
+* **What it does**: An MIT-licensed TypeScript agent meta-harness (evolved from Claude Flow) for deploying multi-agent swarms, coordinating autonomous workflows, and building conversational AI systems across Claude Code, Codex, ChatGPT, and other MCP clients.
+* **Key features**: Supports both zero-workspace-file Claude Code plugins (`ruflo-core`, `ruflo-console`, `ruflo-mods`) and a full CLI setup (`npx ruflo@latest init`) bundling 98 agents, 60+ commands, 30 skills, adaptive memory, vector RAG, federation, hooks, a daemon, an MCP server, and a standalone terminal UI (`npx ruflo tui`) with Mission Control.
+* **Why it's notable**: Backed by over 120.95 million observed npm download events across its package ecosystem since October 2025 and paired with the ruOS Desktop MCP integration, earning 135 stars today.
+
+### ruvnet/ruflo - 面向 Claude Code 与 Codex 的多智能体元编排框架
+* **功能介绍**: MIT 协议的 TypeScript 智能体元编排工具（源自 Claude Flow），可在 Claude Code、Codex、ChatGPT 及各类 MCP 客户端中部署多智能体蜂群、协调自主工作流并构建对话式 AI 系统。
+* **主要特点**: 提供零工作区侵入的 Claude Code 插件安装与完整 CLI 安装（`npx ruflo@latest init`）两种路径，完整版内置 98 个智能体、60 余条命令、30 项技能、自适应记忆、向量 RAG、联邦协作、钩子、守护进程、MCP 服务器以及独立终端控制台（`npx ruflo tui`）。
+* **为何值得关注**: 自 2025 年 10 月以来生态累计观测到逾 1.2 亿次 npm 下载事件，并联动 ruOS Desktop 提供一站式蜂群编排体验，今日新增 135 颗星。
+
+**[View Repository / 查看仓库](https://github.com/ruvnet/ruflo)**
+
 ## 🚀 Fast-Moving Repos / 快速崛起项目
 
 ### wrong-nebula/sculta - Pure-Rust headless 3D modeling engine built for AI agents
@@ -116,6 +188,30 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 * **为何值得关注**: 由塞尔维亚一名 14 岁开发者耗时约 180 小时（耗电约 57 度）独立完成并在 Hugging Face 公开了基础版与指令版权重，目前已获得 1,815 颗星。
 
 **[View Repository / 查看仓库](https://github.com/luka0x12/Lyra)**
+
+### MiniMax-AI/MFlashKV - Direct accelerator-to-NVMe 4 KiB block I/O library for CUDA and Ascend
+* **What it does**: An MIT-licensed C++17 library and Linux kernel module (`mflashkv_target.ko`) from MiniMax that lets GPU and NPU accelerator kernels directly read and write 4 KiB blocks on an NVMe SSD through dedicated per-link NVMe I/O queue pairs (`IoLink`).
+* **Key features**: Supports two accelerator data paths—NVIDIA Hopper/SM90+ CUDA warps driving RoCEv2 RC queue pairs via DOCA GPUNetIO and GPUDirect RDMA (with DRAM- or HBM-backed targets) and Huawei Ascend 950 AIV driving UDMA queues over CPU URMA endpoints—behind a shared batch descriptor layout and two-stage stream submit/finish API.
+* **Why it's notable**: Eliminates host filesystem overhead by giving AI accelerator kernels direct raw NVMe access (backed by an accompanying technical paper), rapidly climbing to 2,153 stars.
+
+### MiniMax-AI/MFlashKV - 面向 CUDA 与昇腾的加速器直连 NVMe 4 KiB 块存储库
+* **功能介绍**: MiniMax 开源的 MIT 协议 C++17 通信库及 Linux 内核目标模块（`mflashkv_target.ko`），让 GPU/NPU 核函数通过独占 NVMe I/O 队列对（`IoLink`）直接对 NVMe SSD 执行 4 KiB 块级读写。
+* **主要特点**: 统一了批量请求描述符与两阶段流式提交/回收接口，同时提供两条硬件数据通路：NVIDIA Hopper（SM90+）通过 DOCA GPUNetIO 与 GPUDirect RDMA 驱动 RoCEv2 队列（支持 DRAM/HBM 目标），以及华为昇腾 950 AIV 通过 URMA 端点驱动专用 UDMA 队列。
+* **为何值得关注**: 绕过宿主机文件系统开销实现加速器直通 NVMe 裸盘，并附带完整论文与示例，迅速获得 2,153 颗星。
+
+**[View Repository / 查看仓库](https://github.com/MiniMax-AI/MFlashKV)**
+
+### xikhar/pixelcore - Agent Skill and WebGL2 engine for procedurally lit pixel art games and animations
+* **What it does**: A JavaScript Agent Skill bundled with a zero-dependency WebGL2 and Web Audio engine for building lit, layered pixel art games, seamless loops, films, posters, UI screens, and character sheets from text prompts or visual references—without sprite sheets.
+* **Key features**: Ships 146 plain ES modules implementing depth planes, parallax, haze, a `paintSurface(shape, form, material)` primitive, deferred 2D lighting (key light, lamps, bounce, cast/contact shadows, light shafts, reflections, bloom) snapped to a deliberate palette, motion operators, figure/physics/UI/audio kits, and headless Node/Chrome tools (`refkit`, `round`, `shot`, `record`, `node-run`, `build-single`) for iterative visual checks and MP4/GIF capture.
+* **Why it's notable**: Computes lighting procedurally rather than painting shading into static sprites while giving AI coding agents a complete, verifiable art-direction pipeline, surging to 1,769 stars.
+
+### xikhar/pixelcore - 面向 AI 智能体的程序化光影像素游戏与动画引擎技能
+* **功能介绍**: 一款附带零依赖 WebGL2 + Web Audio 引擎的 JavaScript Agent Skill，可根据文字描述或任意视觉参考生成带动态光影、分层景深的像素风游戏、无缝循环动画、海报、UI 界面及角色设定图，完全不依赖传统精灵表。
+* **主要特点**: 内含 146 个原生 ES 模块，提供景深图层、视差雾效、`paintSurface` 材质绘制原语、自动吸附调色板的 2D 延迟光照（主光、点光源、弹射光、投影/接触阴影、光束与泛光）、运动算子以及角色/物理/UI/音频套件，并配备无头 Node/Chrome 脚本用于构图检查、分通道调试与 MP4/GIF 录制。
+* **为何值得关注**: 用实时光照计算替代手工绘制明暗，并为 AI 智能体打包了可度量、可自检的像素创作工作流，已收获 1,769 颗星。
+
+**[View Repository / 查看仓库](https://github.com/xikhar/pixelcore)**
 
 ## 🤗 Hugging Face Trending / Hugging Face 热门
 
@@ -179,6 +275,66 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/harness-hub/harness-leaderboard)**
 
+### 🤗 baidu/Unlimited-SVG - 0.5B-active MoE vision-language model for image-to-SVG generation
+* **What it does**: Baidu's MIT-licensed multimodal model (built on DeepSeek-OCR) that redraws any input image as a structured, editable SVG while activating only ~0.5B parameters per token.
+* **Key features/capabilities**: Uses DeepEncoder to compress a full 2048×2048 padded image (without tiling) into 1,024 vision tokens preserving fine strokes, small text, and exact coordinates, paired with a sparse MoE decoder capable of real-time generation well past 10,000–30,000 tokens via Transformers or vLLM, with recommended low temperatures (`0–0.3`) for CAD/diagrams and higher temperatures (`0.5–0.8`) for photos.
+* **Why it's notable**: Makes long-horizon, complex image-to-SVG conversion practical on a compact locally deployable model instead of heavy frontier APIs, reaching 2,747 likes and 30,993 downloads.
+
+### 🤗 baidu/Unlimited-SVG - 仅 0.5B 激活参数的 MoE 图像转可编辑 SVG 模型
+* **功能介绍**: 百度基于 DeepSeek-OCR 开源的 MIT 协议多模态模型，能将任意图像重绘为结构化、可编辑的完整 SVG，且每个 Token 仅激活约 0.5B 参数。
+* **主要特点**: 输入端通过 DeepEncoder 将整张 2048×2048 无切片图像压缩为 1,024 个视觉 Token，完整保留小字、细线条与精确坐标；解码端依靠稀疏 MoE 架构在超过 1 万至 3 万 Token 的长序列下保持流畅生成，支持 Transformers 与 vLLM 部署，并可按图纸/自然场景灵活调节采样温度。
+* **为何值得关注**: 无需依赖重型云端前沿 API，在轻量级本地硬件上即可胜任复杂图像的高精度矢量化，已获 2,747 个赞和 30,993 次下载。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/baidu/Unlimited-SVG)**
+
+### 🤗 AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF - Abliterated dynamic GGUF and Safetensors builds of Qwen4-35B-A3B
+* **What it does**: AtomicChat's Apache-2.0 abliterated ("uncensored") GGUF quantizations, Safetensors checkpoints, and LoRA adapters of `Qwen/Qwen4-35B-A3B`, removing refusals via projected per-layer edits for local inference in Atomic Chat and `llama.cpp`.
+* **Key features/capabilities**: Spans dynamic imatrix GGUFs from 23.14 GB (`AD-IQ2_XXS`) to 59.99 GB (`Q8_0`), merged BF16/FP8/NVFP4 Safetensors, and a December 8, 2026 projected 1.5 rebuild (`Q4_K_M`, `IQ3_S`, LoRA) reporting 0/50 harmful and 0/50 benign OR-Bench refusals, accompanied by KL-divergence/top-1 fidelity metrics and a 128k/300k long-context thinking preset.
+* **Why it's notable**: Pairs broad local quantization choices with transparent refusal and logit-fidelity benchmarks, surging past 4.28 million downloads and 1,520 likes.
+
+### 🤗 AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF - Qwen4-35B-A3B 去拒答动态量化 GGUF 与 Safetensors 版
+* **功能介绍**: AtomicChat 基于 `Qwen/Qwen4-35B-A3B` 发布的 Apache-2.0 去拒答（Abliteration）量化模型与 LoRA 适配器，支持在 Atomic Chat 和 `llama.cpp` 中本地运行多模态 MoE 推理。
+* **主要特点**: 提供从 23.14 GB（`AD-IQ2_XXS`）到 59.99 GB（`Q8_0`）的动态 imatrix GGUF 量化档位及 BF16/FP8/NVFP4 Safetensors 权重；12 月 8 日新增逐层投影 1.5 版本（`Q4_K_M`、`IQ3_S` 与 LoRA），在 OR-Bench 上实现 0/50 拒答，同时公开 KL 散度、Top-1 一致率指标及 128k/300k 长上下文推理预设。
+* **为何值得关注**: 兼顾丰富的本地显存档位与详尽的保真度评测数据，下载量已突破 428 万次并收获 1,520 个赞。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF)**
+
+### 🤗 CohereLabs/cohere-transcribe-2.0 - Open-weight 2B multilingual ASR and forced-alignment model
+* **What it does**: Cohere and Cohere Labs' Apache-2.0 open-weight 2B-parameter speech recognition (ASR) and forced-alignment model trained from scratch across 14 European, APAC, and Arabic languages (paired with the 450M `cohere-transcribe-2.0-nano` sibling).
+* **Key features/capabilities**: Combines a FastConformer encoder (RoPE, QK normalization, SwiGLU, RMSNorm) with a lightweight GQA Transformer decoder and two encoder timing heads; supports automatic language detection, verbatim or clean transcripts, 10 ms/80 ms word-level timestamps, encoder-only forced alignment, automatic chunking for audio over 35 seconds, and native `transformers` and vLLM support.
+* **Why it's notable**: Unifies high-accuracy 14-language transcription, forced alignment, and fine-grained word timestamps under an Apache-2.0 license with native `transformers` integration, drawing 352 likes and 3,334 downloads.
+
+### 🤗 CohereLabs/cohere-transcribe-2.0 - 20 亿参数开源 14 语种语音识别与强制对齐模型
+* **功能介绍**: Cohere 与 Cohere Labs 从零训练并开源的 Apache-2.0 协议 2B 参数语音识别与强制对齐模型，覆盖 14 种欧洲、亚太（含中文普通话、日、韩、越）及阿拉伯语（同期提供 450M 的 Nano 轻量版）。
+* **主要特点**: 采用 FastConformer 编码器（RoPE、QK 归一化、SwiGLU、RMSNorm）+ 轻量 GQA 解码器及双时间戳预测头，支持自动语种检测、逐字/整洁双模式输出、10 ms/80 ms 词级时间戳、仅需编码器的强制对齐、超 35 秒音频自动静音切分，并原生集成于 `transformers` 与 vLLM。
+* **为何值得关注**: 在 Apache-2.0 开源协议下将多语种高精度转录与毫秒级时间戳对齐融为一体，开箱即用，获 352 个赞与 3,334 次下载。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/CohereLabs/cohere-transcribe-2.0)**
+
+### 🤗 MiniMaxAI/minimax-h3-image - Interactive 6-step text-to-image and multi-image editing Space
+* **What it does**: An official Gradio Space showcasing MiniMax-H3-Image for fast text-to-image generation and multi-image editing in 6 inference steps.
+* **Key features/capabilities**: Runs MiniMax-H3-Image through the Diffusers modular pipeline paired with a Qwen3-VL text encoder hosted on `multimodalart/minimax-h3-image-encoder`, exposing both generation and multi-image editing workflows in a Gradio web interface.
+* **Why it's notable**: Gives users direct browser access to MiniMax's 6-step image generation and multi-image editing model without local setup, earning 512 likes.
+
+### 🤗 MiniMaxAI/minimax-h3-image - 6 步极速文生图与多图编辑交互式 Space
+* **功能介绍**: MiniMax 官方推出的 Gradio 演示空间，在线体验 MiniMax-H3-Image 仅需 6 步即可完成的文生图与多图编辑能力。
+* **主要特点**: 基于 Diffusers 模块化流水线构建，并结合 `multimodalart/minimax-h3-image-encoder` 上的 Qwen3-VL 文本编码器，在网页端统一提供图像生成与多图联合编辑功能。
+* **为何值得关注**: 无需本地部署即可直观体验 6 步快速生图与多图编辑效果，已收获 512 个赞。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image)**
+
+### 🤗 rdata92/qwen-image-21-uncensored - ZeroGPU demo Space for uncensored Qwen-Image-2.1 generation and editing
+* **What it does**: A Hugging Face ZeroGPU Gradio Space (under the Qwen Research license, 18+ only) demonstrating uncensored text-to-image generation and editing with `Qwen/Qwen-Image-2.1` and no safety checker.
+* **Key features/capabilities**: Loads the official PyTorch/Diffusers `Qwen/Qwen-Image-2.1` weights and applies `qwen-image-2.1-uncensored-lora.safetensors` from `abenzerps/Qwen-Image-2.1-Uncensored-GGUF` for ZeroGPU hosting, while directing local users to companion ComfyUI GGUF builds (`Q4_K_M` recommended).
+* **Why it's notable**: Makes testing the uncensored Qwen-Image-2.1 LoRA accessible directly in the browser on ZeroGPU without configuring a local ComfyUI pipeline, gathering 270 likes.
+
+### 🤗 rdata92/qwen-image-21-uncensored - Qwen-Image-2.1 无审查生图与编辑 ZeroGPU 在线演示
+* **功能介绍**: 运行在 Hugging Face ZeroGPU 上的 Gradio 演示空间（遵循 Qwen Research 许可，限 18+ 用户），提供关闭安全过滤的 `Qwen/Qwen-Image-2.1` 图像生成与编辑体验。
+* **主要特点**: 在线端使用 PyTorch/Diffusers 加载官方 `Qwen/Qwen-Image-2.1` 基础权重并挂载 `qwen-image-2.1-uncensored-lora.safetensors`，同时为本地用户指引了配套的 ComfyUI GGUF 量化方案（推荐 `Q4_K_M`）。
+* **为何值得关注**: 免去了本地搭建 ComfyUI 与下载 GGUF 的门槛，可直接在浏览器中体验该 LoRA 的生成与编辑表现，已获 270 个赞。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/rdata92/qwen-image-21-uncensored)**
+
 ## 🎬 YouTube Tech Videos / YouTube 技术视频
 
 ### 🎬 PHP's biggest defender just rebuilt his life's work in Rust...
@@ -228,3 +384,51 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 * **为何值得关注**: 生动呈现了硬核航天与无线通信的工程突破，展示了低功耗普及型蓝牙技术直连轨道卫星的现实可能。
 
 **[Watch Video / 观看视频](https://www.youtube.com/watch?v=IK9YQrcP9K8)**
+
+### 🎬 Thank you for an amazing time Taipei 🇹🇼
+**Channel:** Y Combinator
+
+* **What the video covers**: Based on the available title and channel metadata (no description or transcript was included in the fetched source), this video is a thank-you or recap message from Y Combinator highlighting a recent visit or event in Taipei, Taiwan.
+* **Key points**: Captures Y Combinator's engagement with the Taipei startup and founder community; specific moments or speakers are not listed without a description or transcript.
+* **Why it's worth watching**: A quick update for founders and builders in Taiwan and APAC following Y Combinator's international community events.
+
+### 🎬 感谢台北带来如此精彩的时光 🇹🇼
+**频道:** Y Combinator
+
+* **视频内容概述**: 仅基于抓取到的标题与频道信息（原始数据未提供简介或字幕），这是 Y Combinator 发布的台北之行或当地活动回顾与致谢视频。
+* **关键要点**: 记录 Y Combinator 在台北与当地创业者及社区的交流互动；由于缺少简介与文字稿，具体活动画面需观看原视频了解。
+* **为何值得观看**: 适合关注 Y Combinator 亚太及台湾地区创业生态活动的创始人与开发者快速了解动态。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=wWvvTEZN1SU)**
+
+### 🎬 Robotics Hype vs. Reality | YC Paper Club
+**Channel:** Y Combinator
+
+* **What the video covers**: Y Combinator's first Paper Club in Cambridge gathers four speakers from academia and industry to examine why today's robotics wave might succeed where a wave of heavily funded robotics startups shut down a decade ago.
+* **Key points**: Covers Yilun Du on building intelligent robot agents via online exploration, Hanming Ye and Vincent Song on a year of lessons controlling robots with LLMs and what comes next for agentic robotics, Josh Gruenstein on training frontier models for dexterous manipulation while deploying in the field, and Nolan Fey on sim-to-real lessons from teaching a humanoid to play soccer—each followed by live Q&A.
+* **Why it's worth watching**: Offers a candid, practitioner-led reality check on what actually works—and what still fails—across LLM robot control, dexterous manipulation, and sim-to-real transfer.
+
+### 🎬 机器人热潮与现实之辩 | YC Paper Club
+**频道:** Y Combinator
+
+* **视频内容概述**: Y Combinator 在剑桥举办的首场 Paper Club 汇聚四位学界与业界讲者，复盘十年前大批高融资机器人公司倒闭的教训，探讨这一轮机器人浪潮究竟有何不同。
+* **关键要点**: 议程涵盖 Yilun Du 分享基于在线探索构建智能机器人代理、Hanming Ye 与 Vincent Song 总结一年来用大模型控制机器人的成败经验及智能体机器人未来方向、Josh Gruenstein 探讨灵巧操作前沿模型训练与一线部署，以及 Nolan Fey 分享训练人形机器人踢足球带来的 Sim-to-Real 启示，每场均附问答环节。
+* **为何值得观看**: 一线研究者与工程师直面炒作与现实落差，深入拆解大模型控机、灵巧操作与虚实迁移的真实进展。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=JPt21ArQ8Ec)**
+
+### 🎬 The Programming Language That Verified the Riemann Proof - Adam Marblestone
+**Channel:** Dwarkesh Patel
+
+* **What the video covers**: Based on the available title and channel metadata (no description or transcript was included in the fetched source), this episode features Adam Marblestone discussing a programming language used to formally verify a proof of the Riemann hypothesis.
+* **Key points**: Focuses on formal verification tooling and its intersection with major mathematical proofs; detailed talking points and specific claims are not available without a description or transcript.
+* **Why it's worth watching**: Relevant to engineers and researchers interested in formal verification, proof assistants, and AI-assisted mathematics.
+
+### 🎬 验证黎曼猜想证明的编程语言 - Adam Marblestone
+**频道:** Dwarkesh Patel
+
+* **视频内容概述**: 仅基于抓取到的标题与频道信息（原始数据未提供简介或字幕），本期 Dwarkesh Patel 访谈由 Adam Marblestone 出镜，探讨用于形式化验证黎曼猜想证明的编程语言。
+* **关键要点**: 围绕形式化验证编程语言及其在重大数学证明验证中的作用展开；因缺少简介与文字稿，具体技术细节与观点需观看原视频获取。
+* **为何值得观看**: 适合对形式化验证、证明辅助工具以及 AI 辅助数学研究感兴趣的开发者与学者关注。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=q89YH3uDUY8)**
