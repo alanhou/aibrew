@@ -1,7 +1,7 @@
 ---
 title: "Daily Tech Digest: December 10, 2026"
 date: 2026-12-10
-description: "Today's digest: 3 Hacker News articles, 3 GitHub trending repos, 2 fast-moving projects, 3 YouTube videos, 5 Hugging Face models. 今日精选：3篇黑客新闻，3个热门项目，2个快速崛起项目，3个YouTube视频，5个Hugging Face模型。"
+description: "Today's digest: 6 Hacker News articles, 6 GitHub trending repos, 4 fast-moving projects, 6 YouTube videos, 10 Hugging Face models. 今日精选：6篇黑客新闻，6个热门项目，4个快速崛起项目，6个YouTube视频，10个Hugging Face模型。"
 categories: [Daily Digest]
 tags: [HackerNews, GitHub, YouTube, HuggingFace]
 pin: false
@@ -53,6 +53,42 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[Read Original / 阅读原文](https://oaklandside.org/2026/12/04/after-oakland-installed-classroom-air-purifiers-kids-missed-less-school/)**
 
+### GitHub Sponsors took a $1k fee on a $1k donation
+* The creator of OpenFreeMap (serving 219 million monthly unique visitors and 2 PB/month) discovered that GitHub Sponsors had never paid out any of the project's one-time donations since September 2024, leaving roughly $5,400 missing.
+* Exported transaction records and donor receipts revealed that GitHub swapped donation amounts with processing fees: on a $1,000 organization donation (6% fee), GitHub charged the sponsor $1,060, paid the maintainer $60, and booked $1,000 as fees; on personal donations (0% fee, over $4,200 total), GitHub paid $0 and booked the entire donation as fees.
+* Warning that other open-source maintainers may be silently affected across GitHub Sponsors' $40M platform, the author urges developers to reconcile their Activity Feed against their Transaction Export CSV and advises donors to use cancelable monthly tiers until the bug is fixed.
+
+### GitHub Sponsors 在一笔 1000 美元捐赠中扣走了 1000 美元手续费
+* OpenFreeMap（月活独立访客 2.19 亿、月流量 2 PB）作者发现，自 2024 年 9 月起 GitHub Sponsors 从未向其结算过任何一次性赞助，累计约 5,400 美元不翼而飞。
+* 通过比对导出账单和赞助者收据，作者发现 GitHub 竟然将捐赠额与手续费填反了：组织捐赠（6% 手续费）向赞助方收取 1,060 美元，却只付给作者 60 美元、把 1,000 美元记作平台手续费；个人捐赠（0% 手续费，累计逾 4,200 美元）则直接结算 0 美元，将整笔捐款计为手续费。
+* 作者担忧在 GitHub Sponsors 累计 4,000 万美元的盘子中还有更多开源项目无声中招，呼吁开发者核对 Sponsors 动态记录与导出 CSV 账单，并建议赞助者在故障修复前改用可随时取消的月度赞助。
+
+**[Read Original / 阅读原文](https://hyperknot.com/blog/github-sponsors-fee-bug/)**
+
+### Danish nonprofit Facebook alternative passed its two-year user goal in two days
+* Theta—a nonprofit, democratically owned Danish social network run by cooperative Os & Data and funded by eight foundations with a 25M+ DKK (~€3.3M) two-year budget—reached 86,000 accounts two days after launch and 98,000 by December 9, nearly doubling its end-of-2028 target of 50,000 users.
+* Focused on groups, events, and private messages with no ads or data harvesting at launch, Danish data hosting, open code, and MitID or video-call verification, Theta has signed up 40 civil society organizations and nine Danish media outlets to build an alternative to the 48,000+ volunteer-run Danish groups on Facebook.
+* Early hurdles remain: a Danish radio show created a fake profile using a third party's MitID (prompting Theta to add voluntary real-name verification), the Facebook group history migration tool is still under development, active-user figures are unpublished, and 98,000 accounts represent roughly 2% of Facebook's ~4.7 million Danish users.
+
+### 丹麦非营利 Facebook 替代平台两天内超额完成两年用户目标
+* 由丹麦合作社 Os & Data 运营、八家基金会资助（两年预算逾 2,500 万丹麦克朗、约 330 万欧元）的非营利社交网络 Theta 上线仅两天便注册 8.6 万用户，截至 12 月 9 日增至 9.8 万，接近其 2028 年底 5 万用户目标的两倍。
+* Theta 主打群组、活动与私信，上线初期无广告且不收集用户数据，数据存储于丹麦本土、代码开源，并采用 MitID 数字身份或视频核验防机器人；目前已有 40 家公民社会组织和 9 家丹麦媒体加入，旨在承接丹麦人在 Facebook 上运营的 4.8 万余个社群。
+* 平台仍面临初期挑战：丹麦电台节目演示可用他人 MitID 注册假冒账号（促使 Theta 紧急规划自愿实名验证），Facebook 群组历史迁移工具尚未完工，活跃用户数尚未披露，且 9.8 万注册量仅约为 Facebook 在丹麦约 470 万用户的 2%。
+
+**[Read Original / 阅读原文](https://maccus.fr/en/theta-danish-social-network/)**
+
+### Cloudflare's forced withdrawal of 1.1.1.1 from Belgium
+* Starting January 2, 2027, Cloudflare will stop answering 1.1.1.1 public DNS queries from IP addresses geolocated to Belgium to avoid €100,000/day noncompliance fines ordered by the French-speaking Commercial Court of Brussels in an anti-piracy case brought by DAZN and The 12th Player against Cloudflare, Google, and Cisco.
+* While appealing the order, Cloudflare argues that rearchitecting an unfiltered global DNS resolver for country-specific website blocking is unworkable and ineffective against piracy; Cloudflare Zero Trust and WARP are unaffected, though users with Belgian-geolocated IPs—including some in northern France or the southern Netherlands—will experience silent failures.
+* Because 1.1.1.1 is used across Belgian homes, hospitals, universities, banks, government networks, EU institutions, and hardcoded routers or IoT sensors, Cloudflare is coordinating with Belgium's cybersecurity authority (CCB) and urging users to test `one.one.one.one/help` and switch resolvers before January 2.
+
+### Cloudflare 被迫在比利时撤出 1.1.1.1 公共 DNS 服务
+* 自 2027 年 1 月 2 日起，Cloudflare 将停止响应地理定位在比利时的 IP 对 1.1.1.1 公共 DNS 的解析请求，以规避布鲁塞尔法语商事法院在版权方 DAZN 和 The 12th Player 诉案中施加的每日 10 万欧元不合规罚款（涉案方还包括 Google 与 Cisco）。
+* Cloudflare 正就该裁定提起上诉，并强调改造无过滤全球 DNS 解析器以执行国别站点屏蔽在技术上不可行且无法有效遏制盗版；Cloudflare Zero Trust 与 WARP 不受影响，但被定位为比利时的 IP（含部分法国北部与荷兰南部用户）届时将遭遇静默断网。
+* 鉴于比利时家庭、医院、高校、银行、政府与欧盟机构网络广泛使用 1.1.1.1，且部分路由器与物联网传感器将其写死，Cloudflare 已联合比利时网络安全中心（CCB）提前预警，呼吁用户尽快通过 `one.one.one.one/help` 自查并在 1 月 2 日前更换 DNS。
+
+**[Read Original / 阅读原文](https://blog.cloudflare.com/1111-withdrawal-from-belgium/)**
+
 ## 🔥 GitHub Trending / GitHub 热门项目
 
 ### hindsightai/hindsight - Agent Memory System That Learns
@@ -91,6 +127,42 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[View Repository / 查看仓库](https://github.com/mksglu/context-mode)**
 
+### langbot-app/LangBot - Production-Grade Agentic IM Bot Platform
+* **What it does**: An open-source, production-grade Python platform for building, debugging, and shipping LLM-powered instant messaging bots across Discord, Telegram, Slack, LINE, QQ, WeChat, WeCom, Lark, DingTalk, KOOK, Matrix, and Email from a single codebase.
+* **Key features**: Combines multi-turn agents, tool calling, multimodal I/O, built-in RAG, a visual workflow canvas (Beta) with a natural-language workspace assistant, MCP support with hundreds of plugins, deep integrations with Dify/Coze/n8n/Langflow/OpenAI/Claude/DeepSeek/Gemini, and a web dashboard with access control and rate limiting.
+* **Why it's notable**: Gained 845 stars today, offering enterprise-ready multi-pipeline orchestration with one-line native install (`lbctl`), Docker Compose, Kubernetes, and managed cloud deployment options.
+
+### langbot-app/LangBot - 生产级多平台智能机器人开发平台
+* **功能介绍**: 一款开源的生产级 Python 智能即时通讯机器人平台，支持用同一套代码构建、调试并部署面向 Discord、Telegram、Slack、LINE、QQ、微信、企业微信、飞书、钉钉、KOOK、Matrix 及邮件的 AI 智能体。
+* **主要特点**: 集多轮对话、工具调用、多模态、内置知识库（RAG）、可视化工作流画布（Beta，支持一句话由助手自动搭建）、MCP 协议与数百款插件于一体，深度对接 Dify、Coze、n8n、Langflow 及主流大模型，并提供免 YAML 配置的 Web 管理面板、权限控制与限流监控。
+* **为何值得关注**: 今日收获 845 颗星，提供 `lbctl` 一键本地部署、Docker Compose、Kubernetes 及云托管等多种交付形态，大幅降低企业级多端 AI 机器人落地门槛。
+
+**[View Repository / 查看仓库](https://github.com/langbot-app/LangBot)**
+
+### forcedotcom/sf-skills - Official Salesforce Agent Skills & Builder Plugins
+* **What it does**: Salesforce's curated open library of agent skills, builder plugins, and sample apps for generating, testing, and deploying Salesforce applications via AI coding tools.
+* **Key features**: Follows the open Agent Skills specification (`agentskills.io`) across Agentforce agents, Lightning apps, Flow, Apex, SOQL, LWC, React UI bundles, custom objects, and permission sets; bundles guided workflows, commands, hooks, and MCP configurations for Agentforce Vibes, Claude Code, Codex CLI, Cursor, and OpenCode (`npx skills add forcedotcom/sf-skills`).
+* **Why it's notable**: Offers an official Salesforce blueprint for end-to-end natural-language enterprise app development, showcased with ~30-second recorded demos of Claude Code and Codex CLI building and deploying live Salesforce Lightning and React apps.
+
+### forcedotcom/sf-skills - Salesforce 官方智能体技能与开发插件库
+* **功能介绍**: Salesforce 官方维护的开源智能体技能、构建器插件与示例应用库，让 AI 编程工具能够端到端生成、测试并部署 Salesforce 应用。
+* **主要特点**: 遵循开放的 Agent Skills 规范（`agentskills.io`），覆盖 Agentforce 智能体、Lightning 应用、Flow、Apex、SOQL、LWC、React UI 包、自定义对象及权限集；提供打包好的命令、钩子与 MCP 配置，针对 Agentforce Vibes 优化并兼容 Claude Code、Codex CLI、Cursor 与 OpenCode（`npx skills add forcedotcom/sf-skills`）。
+* **为何值得关注**: 作为 Salesforce 官方出品的企业级 AI 开发范式，附带约 30 秒的实测演示，展示了 Claude Code 与 Codex CLI 从自然语言需求直达上线部署的完整流程。
+
+**[View Repository / 查看仓库](https://github.com/forcedotcom/sf-skills)**
+
+### NousResearch/hermes-agent - Self-Improving AI Agent with a Learning Loop
+* **What it does**: An MIT-licensed self-improving AI agent built by Nous Research with a closed learning loop that autonomously creates and refines skills from experience, persists curated memory, and models users across sessions.
+* **Key features**: Works model-agnostically with Nous Portal, OpenRouter, OpenAI, or custom endpoints; provides a full terminal TUI plus a single messaging gateway for Telegram, Discord, Slack, WhatsApp, Signal, and CLI, FTS5 session search, Honcho user modeling, natural-language cron automations, parallel subagents/RPC scripts, and six terminal backends (local, Docker, SSH, Modal, Daytona, Vercel Sandbox).
+* **Why it's notable**: Trending with 376 stars today, bridging persistent personal agents (deployable on a $5 VPS, native Windows, Android/Termux, or hibernating serverless sandboxes) with ML research tooling for batch trajectory generation and compression.
+
+### NousResearch/hermes-agent - 带闭环学习能力的自进化 AI 智能体
+* **功能介绍**: Nous Research 采用 MIT 协议开源的自进化 AI 智能体，内置闭环学习机制，可从复杂任务中自主提炼并持续优化技能、沉淀结构化记忆，并在跨会话中不断加深对用户的理解。
+* **主要特点**: 不绑定特定模型（支持 Nous Portal、OpenRouter、OpenAI 及自定义接口）；提供完整终端 TUI 与覆盖 Telegram、Discord、Slack、WhatsApp、Signal 的统一消息网关，内置 FTS5 历史检索、Honcho 用户建模、自然语言定时任务、并行子智能体与 RPC 脚本，以及本地、Docker、SSH、Modal、Daytona、Vercel Sandbox 六种执行后端。
+* **为何值得关注**: 今日新增 376 颗星，既可在 5 美元 VPS、原生 Windows、Android/Termux 或按需休眠的无服务器沙箱上低成本常驻运行，也内置面向下一代工具调用模型训练的批量轨迹生成与压缩能力。
+
+**[View Repository / 查看仓库](https://github.com/NousResearch/hermes-agent)**
+
 ## 🚀 Fast-Moving Repos / 快速崛起项目
 
 ### MiniMax-AI/MFlashKV - Direct Accelerator-to-NVMe Block I/O
@@ -116,6 +188,30 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 * **为何值得关注**: 快速积累 2,392 颗星，公开了详尽的 Trainium2 压测曲线与部署脚本，其中 Qwen3-ASR-1.7B 实现 1.35 倍（P90 提升 34.9%）加速，GLM-5.3-Flash 在 c32 并发下实现 +7.8% 的性价比（tok/$）提升。
 
 **[View Repository / 查看仓库](https://github.com/Covex-Code/covex-neuron)**
+
+### tiann/iDroid - Run Unmodified iOS Natively in an Android App
+* **What it does**: A GPLv3 C++ Android application that runs an unmodified iOS system (using iOS 27.2.1 firmware downloaded directly from Apple during setup) natively on arm64 Android phones without root, flashing, CPU emulation, or a hypervisor.
+* **Key features**: Intercepts iOS syscalls via `seccomp` and services BSD, Mach IPC, and IOKit calls through a custom `ikernel` replacing Apple's XNU; translates Metal to Vulkan for up to 120 FPS hardware-accelerated rendering on supported GPUs (with CPU fallback), exposes touch, edge gestures, volume keys, audio, and outbound networking, and installs unencrypted `.ipa` apps.
+* **Why it's notable**: Rapidly surged to 3,544 stars by booting unmodified iOS to the Home Screen in under a minute inside an ordinary Android app sandbox with clean-room kernel translation and zero bundled Apple code.
+
+### tiann/iDroid - 在普通安卓应用中原生运行未修改的 iOS
+* **功能介绍**: 一款采用 GPLv3 开源的 C++ 安卓应用，无需 Root、无需刷机，也不依赖 CPU 模拟或虚拟机，即可在 arm64 安卓手机上原生运行未修改的 iOS 系统（首次配置时直接从苹果服务器下载 iOS 27.2.1 固件）。
+* **主要特点**: 通过 `seccomp` 拦截系统调用并由自研 `ikernel` 替代苹果 XNU 处理 BSD、Mach IPC 与 IOKit 调用；借助 Vulkan 将 Metal 图形调用转译为最高 120 FPS 的硬件加速渲染（不支持的 GPU 自动回退 CPU 渲染），支持全面屏触控手势、音量键、音频、外网连接以及未加密 `.ipa` 应用安装。
+* **为何值得关注**: 迅速斩获 3,544 颗星，在不含任何苹果代码的前提下，通过纯内核层兼容实现了普通安卓沙箱内不到一分钟启动至 iOS 主屏幕的工程突破。
+
+**[View Repository / 查看仓库](https://github.com/tiann/iDroid)**
+
+### xikhar/pixelcore - Agent Skill & WebGL2 Engine for Procedural Pixel Art
+* **What it does**: An Agent Skill and bundled zero-dependency WebGL2 + Web Audio engine (146 ES modules) that enables AI agents to build lit, layered pixel-art games, seamless loops, stills, posters, UI screens, and animated characters from scratch without sprite sheets.
+* **Key features**: Composes frames from depth planes, procedural surfaces (`paintSurface`), motion operators, and physically computed deferred 2D lighting (key/fill/lamps, cast and contact shadows, haze, light shafts, reflections, bloom, and palette snapping), paired with Node and headless-Chrome scripts for planning, debug passes, look rounds, MP4/GIF recording, and single-HTML bundling.
+* **Why it's notable**: Surged to 2,345 stars by pairing explicit visual-craft guidance with a deterministic procedural graphics engine and automated look-verification harness installable via `npx skills add xikhar/pixelcore`.
+
+### xikhar/pixelcore - 面向 AI 智能体的程序化像素艺术技能与 WebGL2 引擎
+* **功能介绍**: 一套专为 AI 智能体打造的像素艺术创作技能与零依赖 WebGL2 + Web Audio 引擎（含 146 个原生 ES 模块），无需精灵图（sprite sheets）即可从零生成带真实光影层次的像素游戏、无缝循环动画、海报、UI 界面及角色动画。
+* **主要特点**: 通过深度图层、程序化表面绘制（`paintSurface`）、运动算子及延迟 2D 光照管线（主光、辅光、灯具、投射与接触阴影、雾气、光柱、反射、泛光与调色板对齐）实时计算画面光影，并配套 Node 与无头 Chrome 脚本，支持参考规划、分通道调试、多轮视觉验收、MP4/GIF 录制及单 HTML 打包。
+* **为何值得关注**: 迅速攀升至 2,345 颗星，通过 `npx skills add xikhar/pixelcore` 即可为编程智能体注入完整的程序化像素图形管线与可量化视觉迭代工作流。
+
+**[View Repository / 查看仓库](https://github.com/xikhar/pixelcore)**
 
 ## 🤗 Hugging Face Trending / Hugging Face 热门
 
@@ -179,6 +275,66 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/harness-hub/harness-leaderboard)**
 
+### 🤗 baidu/Unlimited-SVG - 0.5B-Active Multimodal Image-to-SVG Model
+* **What it does**: An MIT-licensed multimodal vision-language model (`image-text-to-text`) from Baidu that redraws any input image into a structured, editable SVG while activating only ~0.5B parameters per token.
+* **Key features/capabilities**: Built on DeepSeek-OCR, its DeepEncoder compresses an entire 2048 × 2048 image (without tiling) into 1,024 vision tokens while preserving small text, thin strokes, and exact spatial coordinates, paired with a sparse MoE decoder supporting real-time generation past 10,000–30,000 tokens via Transformers or vLLM with tunable temperature for CAD/charts versus photos.
+* **Why it's notable**: Reached 3,027 likes and 35,075 downloads, making long-horizon, complex image-to-SVG conversion practical on a compact, locally deployable BF16 GPU model rather than heavy frontier APIs.
+
+### 🤗 baidu/Unlimited-SVG - 仅 0.5B 激活参数的多模态图像转 SVG 模型
+* **功能介绍**: 百度采用 MIT 协议开源的多模态视觉语言模型（`image-text-to-text`），可将任意图片重绘为结构化、可编辑的 SVG 矢量代码，每个 token 仅激活约 0.5B 参数。
+* **主要特点**: 基于 DeepSeek-OCR 架构，前端 DeepEncoder 无需切片即可将 2048 × 2048 完整图像压缩至 1,024 个视觉 token，同时保留小字、细线条与精确空间坐标；后端稀疏 MoE 解码器可在超过 1 万至 3 万 token 的长输出下保持高速生成，支持 Transformers 与 vLLM 部署，并可按图纸/照片场景调节采样温度。
+* **为何值得关注**: 已收获 3,027 个点赞与 35,075 次下载，让原本受制于长上下文成本的复杂图像矢量化任务可以在单张支持 BF16 的本地 GPU 上高效完成。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/baidu/Unlimited-SVG)**
+
+### 🤗 Amazon-FMR/Ergo - 1.1T Open-Weights MoE Model for Software Engineering
+* **What it does**: Amazon's frontier open-weights Mixture-of-Experts model tailored for software engineering and long-running agentic workflows, featuring 1.1 trillion total parameters, 55B active parameters, and a 1M-token context window (128K max output).
+* **Key features/capabilities**: Ships in MXFP4 (626 GB), MXFP8 (1.17 TB), and BF16 (2.22 TB) checkpoints with day-one SGLang and vLLM support alongside Amazon Bedrock hosting (400+ output tok/s, $1/$3 per 1M input/output tokens, zero data retention); scores 74.2% on DeepSWE, 31.5% on FrontierSWE v2, 46.2% on Terminal-Bench 4.0, and 65.4% on FMR-Bench AI SWE.
+* **Why it's notable**: Gained 2,911 likes and 39,690 downloads, placing Amazon among the top open-weights coding releases with strong ultra-long-horizon software engineering scores and high-throughput serving.
+
+### 🤗 Amazon-FMR/Ergo - 面向软件工程的 1.1 万亿参数开源权重 MoE 模型
+* **功能介绍**: 亚马逊推出的前沿开源权重混合专家（MoE）大模型，专为复杂软件工程与长周期智能体工作流打造，总参数量达 1.1 万亿（单次激活 55B），支持 1M 上下文窗口与最高 128K 输出。
+* **主要特点**: 提供 MXFP4（626 GB）、MXFP8（1.17 TB）与 BF16（2.22 TB）三种精度权重，首发支持 SGLang 与 vLLM 本地部署，并同步上线 Amazon Bedrock（输出速度超 400 tok/s，输入/输出定价每百万 token 1/3 美元，零数据留存）；在 DeepSWE（74.2%）、FrontierSWE v2（31.5%）、Terminal-Bench 4.0（46.2%）与内部 FMR-Bench AI SWE（65.4%）上表现突出。
+* **为何值得关注**: 收获 2,911 个点赞与 39,690 次下载，凭借强劲的超长程代码任务表现与高吞吐推理效率，成为开源权重编程模型阵营的重要新势力。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/Amazon-FMR/Ergo)**
+
+### 🤗 CohereLabs/cohere-transcribe-2.0 - Open-Weight 2B Multilingual ASR & Forced Aligner
+* **What it does**: An Apache-2.0 open-weight 2B-parameter automatic speech recognition (ASR) and forced-alignment model by Cohere and Cohere Labs covering 14 European, APAC, and MENA languages, alongside a 450M-parameter Nano sibling.
+* **Key features/capabilities**: Pairs a FastConformer encoder and lightweight GQA Transformer decoder with two encoder timestamp heads; supports automatic language detection, verbatim vs. clean transcription modes, 10 ms / 80 ms word-level timestamps, encoder-only forced alignment, automatic quiet-point chunking for audio over 35 s, and native `transformers` integration.
+* **Why it's notable**: Accumulated 727 likes and 15,019 downloads, unifying accurate 14-language transcription, fine-grained word timestamping, and forced alignment in a single permissive Apache-2.0 release.
+
+### 🤗 CohereLabs/cohere-transcribe-2.0 - 2B 开源多语种语音识别与强制对齐模型
+* **功能介绍**: Cohere 与 Cohere Labs 采用 Apache-2.0 协议开源的 2B 参数语音识别（ASR）与强制对齐模型，覆盖欧洲、亚太及中东/北非共 14 种语言（含中文普通话），并同步提供同功能的 450M Nano 轻量版。
+* **主要特点**: 采用 FastConformer 编码器与轻量化 GQA Transformer 解码器架构，并在编码器上附加双时间戳预测头；支持自动语种识别、逐字（保留口语填充词）与干净两种转写模式、10 ms / 80 ms 词级时间戳、纯编码器强制对齐、超 35 秒音频静音点自动切分以及 `transformers` 原生调用。
+* **为何值得关注**: 获赞 727 个、下载 15,019 次，将多语种高精度转写、毫秒级时间戳与强制对齐整合进宽松的 Apache-2.0 开源包中，开箱即用。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/CohereLabs/cohere-transcribe-2.0)**
+
+### 🤗 rdata92/qwen-image-21-uncensored - ZeroGPU Demo of Uncensored Qwen-Image-2.1
+* **What it does**: A Gradio Space on Hugging Face ZeroGPU demonstrating uncensored image generation and editing by combining `Qwen/Qwen-Image-2.1` with a community uncensored LoRA (`abenzerps/Qwen-Image-2.1-Uncensored-GGUF`).
+* **Key features/capabilities**: Loads official PyTorch/Diffusers `Qwen/Qwen-Image-2.1` weights and applies `qwen-image-2.1-uncensored-lora.safetensors` with no safety checker (18+ adult/NSFW prompts permitted), while pointing local ComfyUI users to Q4_K_M GGUF builds under the Qwen Research license.
+* **Why it's notable**: Reached 424 likes by letting users try the uncensored Qwen-Image-2.1 LoRA directly in the browser on ZeroGPU without local ComfyUI setup.
+
+### 🤗 rdata92/qwen-image-21-uncensored - 去限制版 Qwen-Image-2.1 ZeroGPU 在线体验
+* **功能介绍**: 托管于 Hugging Face ZeroGPU 的 Gradio 应用，将官方 `Qwen/Qwen-Image-2.1` 与社区去限制 LoRA（`abenzerps/Qwen-Image-2.1-Uncensored-GGUF`）结合，提供图像生成与编辑演示。
+* **主要特点**: 在 ZeroGPU 上加载 PyTorch/Diffusers 格式的官方 `Qwen/Qwen-Image-2.1` 权重并叠加 `qwen-image-2.1-uncensored-lora.safetensors`，关闭了安全过滤器（面向 18+ 用户），同时为本地用户提供基于 ComfyUI 的 GGUF（推荐 Q4_K_M）部署指引，遵循 Qwen Research 许可。
+* **为何值得关注**: 已获 424 个点赞，无需在本地搭建 ComfyUI 环境即可直接在浏览器中测试 Qwen-Image-2.1 的社区去限制 LoRA 效果。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/rdata92/qwen-image-21-uncensored)**
+
+### 🤗 hf-Asdqqq/wan2-2-i2v-v3 - Wan2.2 14B Fast Preview Image-to-Video Space
+* **What it does**: A Gradio Space titled "Wan2.2 14B Fast Preview [NEW]" hosting an interactive image-to-video (`i2v`) preview demo built around the Wan2.2 14B video model. *(Inferred from Space metadata and title only; no extended README documentation was available.)*
+* **Key features/capabilities**: Built with Gradio 6.0.1 (`app.py`) to offer a quick browser-based preview interface for Wan2.2 14B image-to-video generation.
+* **Why it's notable**: Earned 152 likes on Hugging Face Spaces, reflecting active community demand for fast interactive demos of Wan2.2 14B image-to-video workflows.
+
+### 🤗 hf-Asdqqq/wan2-2-i2v-v3 - Wan2.2 14B 图像生成视频快速预览空间
+* **功能介绍**: 标题为“Wan2.2 14B Fast Preview [NEW]”的 Gradio 在线体验空间，面向 Wan2.2 14B 视频模型提供图像生成视频（I2V）快速预览界面。（注：仓库未提供详细 README，本摘要仅基于 Space 标题与元信息。）
+* **主要特点**: 基于 Gradio 6.0.1（`app.py`）构建，为用户提供免配置的浏览器端 Wan2.2 14B 图生视频快速试用入口。
+* **为何值得关注**: 在 Hugging Face Spaces 获得 152 个点赞，体现了社区对 Wan2.2 14B 快速交互式图生视频体验的浓厚兴趣。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/hf-Asdqqq/wan2-2-i2v-v3)**
+
 ## 🎬 YouTube Tech Videos / YouTube 技术视频
 
 ### 🎬 Anthropic's mathematician is hiding his work from OpenAI...
@@ -228,3 +384,51 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 * **为何值得观看**: 适合对 FDE 岗位感兴趣的工程师与技术型产品建设者，帮助理解面向客户一线交付时产品思维的重要性。
 
 **[Watch Video / 观看视频](https://www.youtube.com/watch?v=wlxIqjlcIBo)**
+
+### 🎬 AI Labs Are Hiding Their Best Models to Build Better Ones
+**Channel:** Dwarkesh Patel
+
+* **What the video covers**: A Dwarkesh Patel video exploring the idea that frontier AI labs withhold their most capable internal models from public release so they can use them to build even stronger successor models. *(Based on video title and channel metadata only; no description or transcript was available.)*
+* **Key points**: Focuses on why labs keep top internal models private—specifically to accelerate research, training, and next-generation model development rather than shipping every capability immediately.
+* **Why it's worth watching**: Relevant for followers of frontier AI scaling and lab strategy looking for Dwarkesh Patel's analysis of internal model advantages and recursive AI progress.
+
+### 🎬 AI 实验室正在隐藏最强模型，用来打造更强的下一代模型
+**频道:** Dwarkesh Patel
+
+* **视频内容概述**: Dwarkesh Patel 频道发布的一期视频，探讨前沿 AI 实验室为何将最强的内部模型秘而不宣，而是将其投入研发以构建能力更强的下一代模型。（注：本摘要仅基于视频标题与频道信息，暂无简介与字幕。）
+* **关键要点**: 聚焦大模型实验室保留内部最强模型的战略动机——利用尚未公开发布的前沿能力加速科研、训练与模型迭代。
+* **为何值得观看**: 适合关注前沿 AI 扩展规律与实验室竞争格局的观众，了解内部模型红利与递归式能力提升的最新讨论。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=lF3RKmMJhHI)**
+
+### 🎬 Thank you for an amazing time Taipei 🇹🇼
+**Channel:** Y Combinator
+
+* **What the video covers**: A thank-you recap video from Y Combinator following its visit and community gatherings in Taipei, Taiwan. *(Based on video title and channel metadata only; no description or transcript was available.)*
+* **Key points**: Expresses Y Combinator's appreciation to the founders, engineers, and startup ecosystem participants it met in Taipei.
+* **Why it's worth watching**: A brief community update for builders and founders keeping an eye on Y Combinator's international outreach and startup events in Asia.
+
+### 🎬 感谢在台北度过的精彩时光 🇹🇼
+**频道:** Y Combinator
+
+* **视频内容概述**: Y Combinator 发布的回顾致谢视频，感谢此次在台北交流与社区活动期间的热情接待。（注：本摘要仅基于视频标题与频道信息，暂无简介与字幕。）
+* **关键要点**: 表达 Y Combinator 对台北当地创业者、开发者及创业生态伙伴的感谢。
+* **为何值得观看**: 适合关注 Y Combinator 全球社区布局及亚洲创业生态动态的开发者与创业者快速浏览。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=wWvvTEZN1SU)**
+
+### 🎬 PHP's biggest defender just rebuilt his life's work in Rust...
+**Channel:** Fireship
+
+* **What the video covers**: Fireship's Code Report examines Laravel creator Taylor Otwell's launch of Laravel Rust (built in two months with cloud agents, followed by Laravel Go) and asks how AI coding agents are accelerating a broader shift of web frameworks and developer tooling toward Rust.
+* **Key points**: Explains that Laravel Rust is a ground-up Axum/Tokio framework compiling to a single binary with strict compile-time safety (dropping Composer, Blade, and Livewire), hitting 1,774 req/s vs. Laravel PHP's 97 req/s (~18× peak throughput) and cutting CPU usage by 52%—at the cost of ~3-minute cold builds vs. PHP's 27 seconds; also weighs counterexamples including Microsoft porting TypeScript's compiler to Go, Prisma moving its query engine from Rust back to TypeScript, and curl creator Daniel Stenberg's finding that only 14 of 81 confirmed curl vulnerabilities were memory-safety bugs Rust might have prevented.
+* **Why it's worth watching**: Delivers a crisp, balanced look at how AI coding agents rewrite the classic developer-ergonomics vs. runtime-efficiency equation—showing why Rust is surging in tooling while still facing real tradeoffs.
+
+### 🎬 PHP 最大捍卫者刚刚用 Rust 重写了他毕生的代表作……
+**频道:** Fireship
+
+* **视频内容概述**: Fireship《Code Report》解析 Laravel 创始人 Taylor Otwell 用云端智能体在两个月内打造 Laravel Rust（并紧接着推出 Laravel Go）的行业震动，探讨 AI 编程智能体如何推动 Web 框架与开发工具全面转向 Rust。
+* **关键要点**: 指出 Laravel Rust 是基于 Axum 与 Tokio 从零编写、编译为单文件二进制的新框架（不再兼容 Composer、Blade 与 Livewire），凭借严苛的编译期检查将峰值吞吐推至 1,774 req/s（对比 PHP 版 97 req/s，约 18 倍性能）并降低 52% CPU 消耗，但冷构建耗时约 3 分钟（PHP 仅 27 秒）；同时客观列举了反例——微软选择用 Go 重写 TypeScript 编译器、Prisma 将查询引擎从 Rust 迁回 TypeScript，以及 curl 作者 Daniel Stenberg 指出今年确认的 81 个 curl 漏洞中仅有 14 个属于 Rust 可预防的内存安全问题。
+* **为何值得观看**: 节奏明快且论据均衡，深刻揭示了当代码越来越多由 AI 编写时，“开发手感”与“运行性能”之间的权衡正如何重塑编程语言版图。
+
+**[Watch Video / 观看视频](https://www.youtube.com/watch?v=ICptdNWO4S0)**
