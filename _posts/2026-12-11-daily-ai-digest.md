@@ -1,7 +1,7 @@
 ---
 title: "Daily Tech Digest: December 11, 2026"
 date: 2026-12-11
-description: "Today's digest: 3 Hacker News articles, 3 GitHub trending repos, 2 fast-moving projects, 3 YouTube videos, 5 Hugging Face models. 今日精选：3篇黑客新闻，3个热门项目，2个快速崛起项目，3个YouTube视频，5个Hugging Face模型。"
+description: "Today's digest: 6 Hacker News articles, 6 GitHub trending repos, 4 fast-moving projects, 3 YouTube videos, 9 Hugging Face models. 今日精选：6篇黑客新闻，6个热门项目，4个快速崛起项目，3个YouTube视频，9个Hugging Face模型。"
 categories: [Daily Digest]
 tags: [HackerNews, GitHub, YouTube, HuggingFace]
 pin: false
@@ -53,6 +53,44 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[Read Original / 阅读原文](https://jetgirl.art/bring-back-netbooks-please/)**
 
+### Is your son an open source AI hacker?
+* A satirical essay on "Web Adequacy.org" by fictional parent "T Reginald Gibbons" (parodying the classic "Is Your Son a Computer Hacker?" satire) recounts discovering that his son Peter downloaded and ran local open-source AI models in his bedroom rather than using corporate-approved subscriptions like "Chat GTP" or "Anthropic's Clod."
+* The piece mocks AI safety fearmongering and cloud lock-in through a list of "warning signs" of illegal AI use: asking to switch away from monitored providers, installing local runners ("Ollamma", "El Em Studdio", "Kobold Cop"), requesting NVIDIA GPUs and VRAM, reading papers/books ("Attention is All You Need", "The Bitter Lesson", works by "Andrei Carpathe"), avoiding token limits via "local inference," and visiting "the Hugging Phase."
+* Alongside mock headlines and a sidebar poll where 58% say they fear open-source AI because "nobody pays for it," the satire lampoons calls for intelligence licenses and regulatory crackdowns on running models locally.
+
+### 你的儿子是开源 AI 黑客吗？
+* 这篇刊登在“Web Adequacy.org”、署名虚构家长“T Reginald Gibbons”的讽刺文章（致敬经典网络讽刺文《你的儿子是电脑黑客吗？》），以一位忧心忡忡的父亲口吻讲述他发现长子 Peter 竟在卧室里下载并本地运行开源 AI 模型，而没有乖乖使用“Chat GTP”或“Anthropic's Clod”等官方认证订阅服务。
+* 文章通过列举“非法使用 AI 的警告信号”来调侃商业闭源锁定与过度监管论调，包括：要求更换不受监控的 AI 提供商、安装本地推理软件（“Ollamma”、“El Em Studdio”、“Kobold Cop”）、索要 NVIDIA 显卡与显存、阅读《Attention is All You Need》《The Bitter Lesson》等资料、靠“本地推理”绕过 Token 限额，以及在“Hugging Phase”下载权重。
+* 搭配一连串荒诞侧栏新闻标题和“58% 的人害怕开源 AI 是因为没人为此付钱”的投票，全文辛辣讽刺了将本地矩阵乘法与开源模型妖魔化的论调。
+
+**[Read Original / 阅读原文](https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html)**
+
+<!-- [Title-Only] -->
+### DeepSeek weighs $250B IPO, filing by February
+* *Summary inferred from the title only (article text was not fetched).*
+* According to the headline, AI company DeepSeek is reportedly weighing an initial public offering (IPO) at a $250 billion valuation.
+* The title also indicates that a potential IPO filing could happen by February, drawing attention on Hacker News (189 points).
+
+### DeepSeek 考虑以 2500 亿美元估值上市，或于二月前递交申请
+* *仅根据标题推断（未抓取到文章正文）。*
+* 标题称，AI 公司 DeepSeek 正考虑以 2500 亿美元的估值推进首次公开募股（IPO）。
+* 标题同时指出其可能最早于二月前提交上市申请，该消息在 Hacker News 上引发关注（189 赞）。
+
+**[Read Original / 阅读原文](https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/)**
+
+<!-- [Title-Only] -->
+### Don McLean, Singer-Songwriter of "American Pie" and "Vincent," Dies at 81
+* *Summary inferred from the title only (article text was not fetched).*
+* According to the headline from his official website, singer-songwriter Don McLean has passed away at the age of 81.
+* The title highlights him as the creator of iconic songs "American Pie" and "Vincent," with the announcement trending on Hacker News (121 points).
+
+### 《American Pie》与《Vincent》创作歌手 Don McLean 逝世，享年 81 岁
+* *仅根据标题推断（未抓取到文章正文）。*
+* 根据其官网发布的标题，知名创作型歌手 Don McLean 已逝世，享年 81 岁。
+* 标题特别提及他的代表作《American Pie》与《Vincent》，该讣告在 Hacker News 受到关注（121 赞）。
+
+**[Read Original / 阅读原文](https://donmclean.com/don-mclean-singer-songwriter-of-american-pie-and-vincent-dies-at-81/)**
+
 ## 🔥 GitHub Trending / GitHub 热门项目
 
 ### magnitudedev/magnitude - Open-source local inference engine spanning GPU, RAM, and SSD
@@ -91,6 +129,42 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 
 **[View Repository / 查看仓库](https://github.com/zed-industries/gpui)**
 
+### cloudflare/security-audit-skill - Multi-phase coding-agent skill for automated codebase security audits
+* **What it does**: Turns coding agents (OpenCode, Claude Code, Codex, and Pi / oh-my-pi) into security auditors capable of auditing entire repositories, reviewing CI diffs against a baseline, drafting threat models (`THREAT-MODEL.md`), and running deep sandboxed reproduction workflows.
+* **Key features**: Provides three structured workflows—Full Audit (`UNIT-REVIEW.md`, using parallel read-only reviewers per file unit plus second checks, cross-unit/lifecycle/entry-point/variant/history passes, and OSV dependency checks), Diff Review (`DIFF-REVIEW.md` for merge requests without re-flagging baselined issues), and a Six-Phase Audit (`SKILL.md`) with isolated hunters, critics, and verifiers—outputting Markdown, JSON, SARIF, and `baseline.json` using only Node.js 18+ and git.
+* **Why it's notable**: Open-sourced by Cloudflare as the single-repo foundation behind its fleet-wide vulnerability discovery harness, gaining 453 stars today as a practical, dependency-light blueprint for agentic security auditing.
+
+### cloudflare/security-audit-skill - 面向编程 Agent 的多阶段代码安全审计技能
+* **功能介绍**: 将编程 Agent（支持 OpenCode、Claude Code、Codex 与 Pi / oh-my-pi）转化为安全审计员，可执行全仓库审计、在 CI 中基于基线审查代码变更、编写威胁模型（`THREAT-MODEL.md`），并支持更深层的沙箱复现审计流程。
+* **主要特点**: 内置三大工作流：全量审计（按文件单元并行只读审查，结合二次复核、跨单元/生命周期/入口点/变体/历史修复回溯及 OSV 依赖排查）、差异审查（结合基线避免重复告警）与六阶段深度审计（隔离的发现、质疑与验证 Agent 及覆盖率台账）；仅依赖 Node.js 18+ 与 git，输出 Markdown、JSON、SARIF 与基线文件。
+* **为何值得关注**: 由 Cloudflare 开源，是其全公司级漏洞发现体系的单仓起点，今日收获 453 颗星，为将编程 Agent 落地到真实安全审计提供了可复用范式。
+
+**[View Repository / 查看仓库](https://github.com/cloudflare/security-audit-skill)**
+
+### koala73/worldmonitor - Open-source real-time global intelligence dashboard, API, and MCP server
+* **What it does**: Delivers a unified real-time situational awareness platform combining AI-powered news aggregation, geopolitical monitoring, conflict tracking, shipping chokepoints, financial markets, and country risk analysis.
+* **Key features**: Pairs a dual map engine (3D globe via `globe.gl` and WebGL flat map via `deck.gl`) with cross-stream signal correlation, the Country Instability Index (CII v14 for 31 Tier-1 countries), a finance radar, local Ollama AI support with no API keys required, and six specialized site variants (world, tech, finance, commodity, happy, energy) shipped from one TypeScript codebase across web, Tauri 2 desktop apps, a terminal dashboard (`npx worldmonitor`), CLI, multi-language SDKs, and an MCP server.
+* **Why it's notable**: Trending with 673 stars today under AGPL v3, it offers an unusually complete multi-surface OSINT and market intelligence stack—from browser and desktop to terminal and AI agent MCP integration.
+
+### koala73/worldmonitor - 开源实时全球情报仪表盘、API 与 MCP 服务
+* **功能介绍**: 提供一体化的实时全球态势感知平台，整合 AI 新闻聚合、地缘政治监测、冲突追踪、航运咽喉要道、金融市场与国家风险评估。
+* **主要特点**: 结合双地图引擎（`globe.gl` 3D 地球与 `deck.gl` WebGL 平面图）、跨数据流信号关联分析、国家不稳定指数（CII v14，覆盖 31 个重点国家）与金融雷达，支持本地 Ollama 免 API Key 运行及多语言/RTL 界面；单一 TypeScript 代码库同时提供六大垂直站、Tauri 2 桌面端、终端仪表盘（`npx worldmonitor`）、CLI、多语言 SDK 与 MCP 服务。
+* **为何值得关注**: 采用 AGPL v3 开源且今日新增 673 颗星，从网页、桌面、终端到 Agent MCP 协议全端覆盖，是目前开源情报与实时态势监测领域完成度极高的项目。
+
+**[View Repository / 查看仓库](https://github.com/koala73/worldmonitor)**
+
+### KKKKhazix/khazix-skills - Curated collection of 7 practical AI Agent Skills
+* **What it does**: Open-sources seven battle-tested structured instruction sets (following the `agentskills.io` open standard) used daily by creator Khazix, compatible with Claude Code, Codex, Gemini CLI, Cursor, and 40+ agents via manual copy or plugin marketplace installation.
+* **Key features**: Includes `agent-cast` (zero-dependency Python 3.9+ multi-model collaboration across 15 CLI/ACP tools), `leader` (turns vague ideas into structured `/goal` task specs with a 7-question framework and anti-cheating guardrails), `storage-analyzer` (cross-platform disk cleanup with a green/yellow/red interactive HTML report), `aihot` (keyless `aihot.news` AI news queries), `neat-freak` (doc/`CLAUDE.md`/memory alignment), `hv-analysis` (deep PDF research reports), and `khazix-writer` (long-form WeChat article writing).
+* **Why it's notable**: Licensed under MIT and gaining 175 stars today, it focuses on pragmatic, script-backed agent workflows—especially multi-model review (`agent-cast`) and long-horizon goal specification (`leader`).
+
+### KKKKhazix/khazix-skills - 数字生命卡兹克开源的 7 款实用 AI Agent Skills 合集
+* **功能介绍**: 开源作者日常高频使用的 7 个结构化 Agent 技能包，遵循 `agentskills.io` 开放标准，支持 Claude Code、Codex、Gemini CLI、Cursor 等 40 余款 Agent，支持手动安装或通过插件市场一键订阅更新。
+* **主要特点**: 涵盖 `agent-cast`（零外部依赖的 Python 3.9+ 多模型协作，自动识别 15 款 CLI/ACP 工具）、`leader`（用“目标七问”与约束边界将模糊想法写成可长程执行的 `/goal` 任务书）、`storage-analyzer`（跨平台三色分级磁盘清理与本地网页报告）、`aihot`（免 Key 查 AI HOT 资讯）、`neat-freak`（文档与记忆对齐审计）、`hv-analysis`（万字 PDF 横纵研报）及 `khazix-writer`（公众号长文写作）。
+* **为何值得关注**: 基于 MIT 协议开源，今日新增 175 颗星，不炫技而是直击多模型协同、长程任务防跑偏和日常效率痛点，配套脚本与跨平台测试完善。
+
+**[View Repository / 查看仓库](https://github.com/KKKKhazix/khazix-skills)**
+
 ## 🚀 Fast-Moving Repos / 快速崛起项目
 
 ### larpcity/larp - Enhanced Windows compatibility layer for running an Xbox Series title natively
@@ -116,6 +190,30 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 * **为何值得关注**: 基于 MIT 协议开源并迅速收获 5,801 颗星，将 Agent 原生开发与游戏化学习深度结合，近期社区迭代与 PR 非常活跃。
 
 **[View Repository / 查看仓库](https://github.com/HKUDS/Game-Anything)**
+
+### RitOnchain/awesome-claude-trading - Open-source quantitative trading course and Claude Code toolkit
+* **What it does**: A free, open-source (MIT + CC BY 4.0) course and practical toolkit inside GitHub that guides learners from quantitative finance fundamentals to designing, backtesting, and running systematic trading strategies with Claude as tutor, coder, and risk manager.
+* **Key features**: Bundles a 7-stage learning map with a 30-day plan, 44 published research strategies rewritten in plain English across equities, multi-asset, commodities, FX, options/volatility, crypto, and HFT/microstructure, 13 runnable offline Python backtests (with no look-ahead bias, realistic costs, and hold-outs), 100 copy-paste Claude prompts, Claude Code workflows/MCP/skills/guardrails, backtesting pitfall checklists, risk sizing guides, on-chain quant topics, interview prep, and one-click "Ask Claude" / "Open in Claude Code" buttons linked to interactive 3D math lessons on `hft.md`.
+* **Why it's notable**: Rapidly accumulating 4,289 stars, it blends structured quant education with honest backtesting discipline and native Claude Code integration.
+
+### RitOnchain/awesome-claude-trading - 结合 Claude 的开源量化交易课程与工具箱
+* **功能介绍**: 一套开源免费（MIT + CC BY 4.0）的量化交易学习课程与实战工具箱，带领学习者从零基础概念一路走向策略设计、回测与风控落地，并在每个页面内置一键调用 Claude 与 Claude Code 的辅导入口。
+* **主要特点**: 包含 7 阶段学习路线图与 30 天计划、44 个源自学术论文的通俗拆解策略（覆盖股票、多资产、大宗商品、外汇、期权波动率、加密与高频微结构）、13 个可离线运行的无未来函数 Python 回测脚本、100 条 Claude 提示词与 Claude Code 护栏工作流、12 大回测陷阱与凯利仓位风控指南、链上量化（资金费率、AMM、MEV、预测市场）及面试准备，并关联 `hft.md` 交互式 3D 数学课程。
+* **为何值得关注**: 迅速斩获 4,289 颗星，将严谨的量化回测方法论与 AI 编程助手工作流深度结合，适合新手入门与开发者搭建个人研究台。
+
+**[View Repository / 查看仓库](https://github.com/RitOnchain/awesome-claude-trading)**
+
+### 51bodila/all-uncensored-ai - One-command installer and tuner for local uncensored AI via Ollama
+* **What it does**: Provides `uai`, a single-command setup tool (Python 3.9+, MIT licensed) that inspects your GPU, RAM, and free disk space, recommends the strongest ranked local uncensored and original models that fit your hardware, installs Ollama, and tunes a private offline model (`my-ai`).
+* **Key features**: Ranks models via UGI and NatInt leaderboards, automatically sizes context windows from 8K to 64K based on free memory (bypassing Ollama's 4K default on cards under 24 GB VRAM), includes `uai list`, `uai chat`, `uai compare`, and `uai test` (20 harmless questions mainstream cloud assistants often refuse), offers a `PHONE.md` 4-step PocketPal AI guide for iOS/Android, supports setup via coding agents (`AGENTS.md`), and includes a key-protected Cloudflare bridge (`uai grokbot`).
+* **Why it's notable**: Reaching 3,367 stars quickly, it removes the manual trial-and-error of matching GGUF quantizations, VRAM limits, and context sizes when running private local LLMs on consumer PCs or phones.
+
+### 51bodila/all-uncensored-ai - 一键检测硬件并部署本地无审查 AI 的工具
+* **功能介绍**: 提供基于 Python 3.9+（MIT 协议）的一键命令行工具 `uai`，自动读取电脑的 GPU 显存、内存与磁盘空间，筛选最适配硬件的高排名本地无审查与原版模型，自动安装 Ollama 并调优为可离线私密运行的 `my-ai`。
+* **主要特点**: 结合 UGI 与 NatInt 榜单对比无审查版与原版模型，按可用内存自动配置 8K–64K 上下文长度（解决 24 GB 以下显卡在 Ollama 中默认仅 4K 上下文的问题）；内置 `uai list`、`uai chat`、`uai compare` 与 20 题拒答测试 `uai test`，附带 iPhone/Android 的 PocketPal AI 手机部署指南（`PHONE.md`），并支持编程 Agent 自动安装与加密的 Cloudflare 桥接（`uai grokbot`）。
+* **为何值得关注**: 快速获得 3,367 颗星，大幅降低了普通用户在本地电脑和手机上挑选量化版本、配置长上下文与验证本地推理速度的门槛。
+
+**[View Repository / 查看仓库](https://github.com/51bodila/all-uncensored-ai)**
 
 ## 🤗 Hugging Face Trending / Hugging Face 热门
 
@@ -178,6 +276,54 @@ Today's highlights include top stories from Hacker News, trending GitHub reposit
 * **为何值得关注**: 已在 Hugging Face 获得 500 个赞，是社区体验音画同步图生视频效果的热门演示应用。
 
 **[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/rdata92/LTX-2.3-10Eros)**
+
+### 🤗 Nanbeige/Nanbeige4.3-3B - Compact 3B Looped Transformer agentic LLM with On-Policy Distillation
+* **What it does**: An Apache 2.0 English/Chinese compact agentic language model built on `Nanbeige4.2-3B` using a Looped Transformer architecture with only 3B non-embedding parameters, targeting coding, tool use, office workflows, deep research, and reasoning.
+* **Key features/capabilities**: Introduces an On-Policy Distillation (OPD) stage between SFT and RL—combining capability-aware trajectory curation (Hybrid-Thinking Mixing and failure-recovery upsampling) with reward-weighted token-level reverse-KL distillation from `Nanbeige4.3-33B`; outperforms all evaluated ≤4B baselines across 41 benchmarks and beats larger 9B–15B models overall (e.g., 68.57 on Terminal-Bench 2.1, 67.85 on SWE-bench Pro, 21.24 on DeepSWE, 64.80 on Toolathlon-verified), generalizes across CodeBuddy Code, DeepSeek Harness, and Claude Code, and offers a low-latency Non-Thinking mode (`enable_thinking=False`).
+* **Why it's notable**: With 680 likes and 5,992 downloads, it shows how On-Policy Distillation plus Looped Transformers can unlock hard, long-horizon agentic capabilities at a 3B local-friendly parameter footprint.
+
+### 🤗 Nanbeige/Nanbeige4.3-3B - 采用在线策略蒸馏的 3B 循环 Transformer Agent 大模型
+* **功能介绍**: 基于 `Nanbeige4.2-3B` 与循环 Transformer（Looped Transformer）架构打造的紧凑型中英双语 Agent 模型，仅含 3B 非嵌入参数（Apache 2.0 协议），覆盖编程、工具调用、专业办公、深度研究与推理等任务。
+* **主要特点**: 在 SFT 与 RL 之间引入来自 33B 教师模型的在线策略蒸馏（OPD），通过混合思考轨迹筛选、错误恢复样本过采样与奖励加权词元级反向 KL 蒸馏弥补跨尺度差距；在 41 项基准中全面超越 ≤4B 对比模型且整体领先 9B–15B 模型（如 Terminal-Bench 2.1 达 68.57、SWE-bench Pro 达 67.85、DeepSWE 达 21.24），跨 Agent 框架（CodeBuddy Code、DeepSeek Harness、Claude Code）泛化表现优异，且关闭思考模式后仍保持高响应速度与强专业能力。
+* **为何值得关注**: 已获 680 个赞和 5,992 次下载，验证了小参数模型通过 OPD 蒸馏在复杂长程 Agent 任务上实现越级突破的潜力。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/Nanbeige/Nanbeige4.3-3B)**
+
+### 🤗 strata-engine/Qwen4-35B-A3B-Strata - Quantization-aware Strata packs for running Qwen4-35B-A3B locally
+* **What it does**: Packages Alibaba's 35B-total / 3B-active `Qwen4-35B-A3B` MoE model into three quantization-aware trained Strata packs so it can run locally on PCs with as little as 6 GB VRAM or Macs with 16 GB+ memory using Strata 0.2.26+.
+* **Key features/capabilities**: Offers Compact (11.49 GB, 2.13 avg bpw, 89.3% next-token match), Balanced (22.64 GB, 4.85 bpw, 96.8% match), and Ultra (28.08 GB, 6.21 bpw, 97.6% match) packs paired with a RAM-resident lookup table (`PLE-Q4` 11.52 GB or `PLE-Q8_0` 21.76 GB) and a 0.16 GiB expert-prefetch guide that streams inactive experts from RAM or disk; also provides optional MTP draft (`0.38 GB`), Loop reasoning (`0.15 GB`), and Vision (`0.89 GB`) add-ons with a compact ~0.32 GiB KV cache for 32K tokens.
+* **Why it's notable**: Boasting 1.45 million+ downloads and 864 likes under Apache 2.0, it makes a flagship 35B MoE model accessible on everyday gaming GPUs and Macs with transparent token-level fidelity benchmarks.
+
+### 🤗 strata-engine/Qwen4-35B-A3B-Strata - 面向本地消费级设备的 Qwen4-35B-A3B Strata 量化包
+* **功能介绍**: 将阿里开源的 35B 总参数（激活 3B）MoE 模型 `Qwen4-35B-A3B` 打包为三档经过量化感知训练的 Strata 模型包，搭配 Strata 0.2.26+ 可在 6 GB 显存显卡或 16 GB 以上内存的 Mac 上本地运行。
+* **主要特点**: 提供 Compact（11.49 GB，平均 2.13 bit，下一词一致率 89.3%）、Balanced（22.64 GB，4.85 bit，一致率 96.8%）与 Ultra（28.08 GB，6.21 bit，一致率 97.6%）三档，配合不占显存的内存查找表（11.52 GB / 21.76 GB）与 0.16 GiB 专家预取索引动态从内存或硬盘加载专家权重；可选配 MTP 加速草稿、Loop 二次推理与视觉模块，32K 对话内存占用仅约 0.32 GiB。
+* **为何值得关注**: 采用 Apache 2.0 协议，下载量突破 145 万次、获赞 864 次，用透明的词元保真度评测让普通游戏本与 Mac 用户也能顺畅体验大型 MoE 模型。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata)**
+
+### 🤗 CohereLabs/cohere-transcribe-2.0 - Interactive 14-language speech recognition demo Space
+* **What it does**: A Gradio demo Space showcasing `Transcribe 2` and `Transcribe 2 Nano`, Cohere's open-weights speech recognition models supporting 14 languages (powered remotely via the Cohere `POST /v2/audio/transcriptions` API).
+* **Key features/capabilities**: Features a unified composer with browser-side 16 kHz mono WAV microphone recording or file upload (up to 25 MB), compact pickers for model selection, transcript style (clean vs. verbatim), and language auto-detection, interactive word-level timestamp playback with clickable word highlighting, a dark-theme audio-reactive Pulse Rings visualization, and bundled `google/fleurs` sample clips for every supported language.
+* **Why it's notable**: Earning 125 likes, it gives developers and users a polished, interactive playground to compare Cohere's latest multilingual ASR models with word-level timing and clean/verbatim output modes.
+
+### 🤗 CohereLabs/cohere-transcribe-2.0 - 支持 14 种语言的 Cohere Transcribe 2.0 语音识别演示
+* **功能介绍**: 面向 Cohere 开源权重语音识别模型 `Transcribe 2` 与 `Transcribe 2 Nano` 的 Gradio 演示 Space，支持 14 种语言转写（界面通过调用 Cohere 转写 API 实现，不在本地加载权重）。
+* **主要特点**: 提供一体化录音/上传栏（浏览器端自动转为 16 kHz 单声道 WAV，文件上限 25 MB），支持模型切换、文本风格（规整/逐字）与自动语种检测，内置词级时间戳高亮与点击跳转回放、随音频脉动的深色主题 Pulse Rings 视觉效果，并附带 `google/fleurs` 各语种示例音频。
+* **为何值得关注**: 已获 125 个赞，提供了交互细腻的多语种语音转写体验，方便快速对比标准版与 Nano 版在不同语言和时间戳粒度下的识别表现。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0)**
+
+### 🤗 MiniMaxAI/minimax-h3-image - 6-step text-to-image and multi-image editing demo Space
+* **What it does**: A Gradio Hugging Face Space demonstrating `MiniMax-H3-Image` for fast text-to-image synthesis and multi-image editing in 6 steps.
+* **Key features/capabilities**: Built with Gradio 6.31.0 and Python 3.12 on top of the `diffusers` modular pipeline, pairing image generation and multi-image editing with a `Qwen3-VL` text encoder hosted at `multimodalart/minimax-h3-image-encoder`.
+* **Why it's notable**: Attracting 603 likes on Hugging Face, it highlights fast 6-step multimodal image generation and editing integrated directly with the `diffusers` ecosystem.
+
+### 🤗 MiniMaxAI/minimax-h3-image - 6 步文生图与多图编辑演示 Space
+* **功能介绍**: 基于 Gradio 构建的 `MiniMax-H3-Image` 演示 Space，展示仅需 6 步即可完成的文本生成图像与多图编辑能力。
+* **主要特点**: 基于 Gradio 6.31.0 与 Python 3.12，依托 `diffusers` 模块化管线运行，并使用部署在 `multimodalart/minimax-h3-image-encoder` 上的 `Qwen3-VL` 作为文本编码器。
+* **为何值得关注**: 在 Hugging Face 上已获得 603 个赞，展现了高效 6 步文生图及多图编辑模型与开源 `diffusers` 生态的快速整合。
+
+**[View on Hugging Face / 在 Hugging Face 查看](https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image)**
 
 ## 🎬 YouTube Tech Videos / YouTube 技术视频
 
